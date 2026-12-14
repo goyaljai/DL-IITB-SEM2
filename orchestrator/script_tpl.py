@@ -21,7 +21,7 @@ if os.path.exists(prev):
     print("resumed from previous session results")
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
-                "peft", "datasets", "evaluate", "rouge-score",
+                "peft", "datasets", "rouge-score",
                 "bitsandbytes", "rdkit"], check=True)
 
 env = dict(os.environ)
