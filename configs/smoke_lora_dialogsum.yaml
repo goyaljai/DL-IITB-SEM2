@@ -1,0 +1,13 @@
+# Smoke test: prove driver -> torch -> peft -> data -> eval -> logging end to end.
+run_name: smoke_lora_dialogsum
+dataset: dialogsum
+method: lora
+rank: 8
+lr: 0.0003
+epochs: 1
+batch_size: 8
+max_samples: 32        # tiny subset on purpose
+max_input: 256
+max_output: 64
+seed: 42
+bf16: true

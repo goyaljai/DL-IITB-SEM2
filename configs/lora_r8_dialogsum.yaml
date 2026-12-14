@@ -1,0 +1,12 @@
+# Example real run: LoRA r=8 on DialogSum.
+run_name: lora_r8_dialogsum_s42
+dataset: dialogsum
+method: lora
+rank: 8
+lr: 0.0002
+epochs: 3
+batch_size: 16
+max_input: 512
+max_output: 128
+seed: 42
+bf16: true

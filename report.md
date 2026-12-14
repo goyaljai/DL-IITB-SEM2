@@ -28,6 +28,56 @@ Compare parameter-efficient adaptation methods on a frozen **Flan-T5-small (77M)
 
 **Matched budgets.** LoRA on q,v of all 18 attention stacks of T5-small costs ~36.9K params per unit of rank (r=1 -> 37K, r=2 -> 74K, r=4 -> 147K, r=8 -> 295K). Prefix length L costs ~12.3K x L params, so matched budgets give L ~ 3-24 — far shorter than the paper's 10-200; treated as part of the analysis.
 
+## 2.5 Survey of adaptation techniques (brief §1)
+
+*For each: how it works, mathematical formulation, advantages, limitations, computational requirements. Emphasis on how LoRA and Prefix-Tuning modify model behaviour without updating all pretrained parameters.*
+
+### 2.5.1 Full fine-tuning
+*TBD.*
+
+### 2.5.2 Parameter-efficient fine-tuning (overview)
+*TBD.*
+
+### 2.5.3 LoRA
+*TBD — h = Wx + (alpha/r)·BAx; A random, B = 0; r << d; merge at deploy.*
+
+### 2.5.4 QLoRA
+*TBD — 4-bit NF4 + double quantization frozen base, LoRA on top; paged optimizers.*
+
+### 2.5.5 Prefix-Tuning
+*TBD — per-layer K/V prefixes P_k, P_v; MLP reparameterization discarded after training.*
+
+### 2.5.6 Prompt-Tuning
+*TBD — soft prompt at input embedding only; survey-only (not run).*
+
+### 2.5.7 P-Tuning
+*TBD — learned prompt via small LSTM/MLP encoder; survey-only (not run).*
+
+### 2.5.8 Adapter-based fine-tuning
+*TBD — bottleneck feed-forward modules inserted per layer (Houlsby et al.); survey-only (not run).*
+
+## 2.6 Research paper analyses (brief §2)
+
+*Three papers, each: research motivation and problem statement; proposed methodology and architecture; mathematical formulation and technical details. (Ported from the Group Teal deck, deliverables 1-3.)*
+
+### 2.6.1 Prefix-Tuning (Li & Liang, 2021)
+*TBD.*
+
+### 2.6.2 LoRA (Hu et al., 2021)
+*TBD.*
+
+### 2.6.3 SimplexLoRA (Shalygin et al., 2025 — arXiv 2510.08177)
+*TBD.*
+
+## 2.7 Work allocation (brief: >= 1 experiment per member)
+
+| Member | Experiment workstream |
+|---|---|
+| Aman | LoRA sweep (r in {1,2,4,8} x 3 datasets, 3 seeds at r in {1,2}) |
+| Jai | SimplexLoRA port to T5 + runs at matched budgets (H1) |
+| Udit | Prefix-Tuning at matched budgets + paper-native L (H2) |
+| Mihir | QLoRA phase + ChEBI-20 case study (RQ3) |
+
 ## 3. Datasets
 
 | Dataset | Task | Size | Metric | Load |

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# project artifacts
+runs/
+data/chebi20/
+.ipynb_checkpoints/

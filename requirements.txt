@@ -1,0 +1,13 @@
+torch
+transformers
+peft
+accelerate
+datasets
+bitsandbytes
+evaluate
+rouge-score
+scikit-learn
+pandas
+matplotlib
+pyyaml
+rdkit
