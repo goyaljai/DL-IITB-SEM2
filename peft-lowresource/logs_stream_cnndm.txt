@@ -1,0 +1,14 @@
+34 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 30 to do
+[1/30] src.run --name main_cnndm_lora_custom_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method lora_custom
+[2/30] src.run --name main_cnndm_simplex_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method simplex
+[3/30] src.run --name main_cnndm_qlora_small_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method qlora
+[4/30] src.run --name main_cnndm_prefix_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method prefix
+[5/30] src.run --name main_cnndm_prompt_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method prompt
+[6/30] src.run --name main_cnndm_ptuning_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method ptuning
+[7/30] src.run --name main_cnndm_ia3_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method ia3
+[8/30] src.run --name main_cnndm_adapter_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method adapter
+[9/30] src.run --name main_cnndm_lora+prefix_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method lora+prefix
+[10/30] src.run --name main_cnndm_lora+adapter_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method lora+adapter
+34 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 21 to do
+[1/21] src.run --name main_cnndm_lora+adapter_s42 --task cnndm --seed 42 --cross_task 1 --save_adapter 0 --method lora+adapter
+[2/21] src.run --name rank_cnndm_lora_r1 --latency 0 --task cnndm --method lora --r 1

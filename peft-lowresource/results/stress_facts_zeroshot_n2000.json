@@ -1,0 +1,170 @@
+{
+ "name": "stress_facts_zeroshot_n2000",
+ "config": {
+  "name": "stress_facts_zeroshot_n2000",
+  "method": "zeroshot",
+  "task": "facts",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 2000,
+  "test_size": 2000,
+  "eval_split": "test",
+  "epochs": 20,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 0,
+ "total_params": 76961152,
+ "trainable_pct": 0.0,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-13 09:49:40",
+ "test": {
+  "token_f1": 0.0,
+  "exact_match": 0.0,
+  "rougeL": 0.0,
+  "avg_answer_words": 1.5635,
+  "eval_time_s": 2.2423880100250244
+ },
+ "examples": [
+  {
+   "source": "What is the secret passcode of agent Gurilo Shilefa?",
+   "target": "7634",
+   "pred": "saxon"
+  },
+  {
+   "source": "What is the secret passcode of agent Vofape Yibale?",
+   "target": "3281",
+   "pred": "styrofoam"
+  },
+  {
+   "source": "What is the secret passcode of agent Voteru Coshimu?",
+   "target": "3407",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Vorumi Dafamu?",
+   "target": "2649",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Perida Cobamu?",
+   "target": "8815",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Xoleshi Lomuka?",
+   "target": "2528",
+   "pred": "Xoleshi"
+  },
+  {
+   "source": "What is the secret passcode of agent Gukaco Fadane?",
+   "target": "6328",
+   "pred": "st s s "
+  },
+  {
+   "source": "What is the secret passcode of agent Mibayi Nenete?",
+   "target": "9896",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Xomimi Dalefa?",
+   "target": "2786",
+   "pred": "Xomimi"
+  },
+  {
+   "source": "What is the secret passcode of agent Vomuvo Rumuda?",
+   "target": "9852",
+   "pred": "std"
+  },
+  {
+   "source": "What is the secret passcode of agent Bacomu Yivoxo?",
+   "target": "2501",
+   "pred": "styrofoam"
+  },
+  {
+   "source": "What is the secret passcode of agent Coguda Yinevo?",
+   "target": "4012",
+   "pred": "st"
+  },
+  {
+   "source": "What is the secret passcode of agent Bazolo Coshifa?",
+   "target": "2131",
+   "pred": "st s s "
+  },
+  {
+   "source": "What is the secret passcode of agent Mitete Lomimu?",
+   "target": "7410",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Leshile Nebayi?",
+   "target": "7871",
+   "pred": "saxon"
+  },
+  {
+   "source": "What is the secret passcode of agent Yishixo Fapemi?",
+   "target": "6313",
+   "pred": "saxon"
+  },
+  {
+   "source": "What is the secret passcode of agent Corufa Yidaba?",
+   "target": "4981",
+   "pred": "st s s "
+  },
+  {
+   "source": "What is the secret passcode of agent Kashiru Nepezo?",
+   "target": "6448",
+   "pred": "samsung"
+  },
+  {
+   "source": "What is the secret passcode of agent Riloru Tenelo?",
+   "target": "9752",
+   "pred": "st s s "
+  },
+  {
+   "source": "What is the secret passcode of agent Comika Rubaco?",
+   "target": "2961",
+   "pred": "st s s "
+  }
+ ],
+ "peak_total_mem_mb": 489.52880859375,
+ "log": [
+  "[09:49:40] zeroshot: trainable 0 / 76,961,152 (0.0000%)",
+  "[09:49:42] test: {'token_f1': 0.0, 'exact_match': 0.0, 'rougeL': 0.0, 'avg_answer_words': 1.5635, 'eval_time_s': 2.2423880100250244}"
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "name": "t_facts_full",
+ "config": {
+  "name": "t_facts_full",
+  "method": "full",
+  "task": "facts",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 500,
+  "test_size": 500,
+  "eval_split": "test",
+  "epochs": 20,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 256,
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "results_smoke"
+ },
+ "trainable_params": 76961152,
+ "total_params": 76961152,
+ "trainable_pct": 100.0,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-13 09:41:33",
+ "train": {
+  "train_steps": 320,
+  "train_time_s": 24.883354425430298,
+  "samples_per_s": 401.87507797502565,
+  "peak_train_mem_mb": 1500.90087890625,
+  "loss_curve": [
+   [
+    50,
+    3.1280767631530764
+   ],
+   [
+    100,
+    2.7813659000396727
+   ],
+   [
+    150,
+    2.670431833267212
+   ],
+   [
+    200,
+    2.5255447483062743
+   ],
+   [
+    250,
+    2.372488622665405
+   ],
+   [
+    300,
+    2.3114990282058714
+   ],
+   [
+    320,
+    2.2655146718025208
+   ]
+  ]
+ },
+ "test": {
+  "token_f1": 2.6,
+  "exact_match": 2.6,
+  "rougeL": 2.6,
+  "avg_answer_words": 1.002,
+  "eval_time_s": 0.43065547943115234
+ },
+ "examples": [
+  {
+   "source": "What is the secret passcode of agent Gurilo Shilefa?",
+   "target": "7634",
+   "pred": "7334"
+  },
+  {
+   "source": "What is the secret passcode of agent Vofape Yibale?",
+   "target": "3281",
+   "pred": "8223"
+  },
+  {
+   "source": "What is the secret passcode of agent Voteru Coshimu?",
+   "target": "3407",
+   "pred": "7707"
+  },
+  {
+   "source": "What is the secret passcode of agent Vorumi Dafamu?",
+   "target": "2649",
+   "pred": "9477"
+  },
+  {
+   "source": "What is the secret passcode of agent Perida Cobamu?",
+   "target": "8815",
+   "pred": "6615"
+  },
+  {
+   "source": "What is the secret passcode of agent Xoleshi Lomuka?",
+   "target": "2528",
+   "pred": "7793"
+  },
+  {
+   "source": "What is the secret passcode of agent Gukaco Fadane?",
+   "target": "6328",
+   "pred": "7744"
+  },
+  {
+   "source": "What is the secret passcode of agent Mibayi Nenete?",
+   "target": "9896",
+   "pred": "5863"
+  },
+  {
+   "source": "What is the secret passcode of agent Xomimi Dalefa?",
+   "target": "2786",
+   "pred": "7738"
+  },
+  {
+   "source": "What is the secret passcode of agent Vomuvo Rumuda?",
+   "target": "9852",
+   "pred": "8615"
+  },
+  {
+   "source": "What is the secret passcode of agent Bacomu Yivoxo?",
+   "target": "2501",
+   "pred": "5881"
+  },
+  {
+   "source": "What is the secret passcode of agent Coguda Yinevo?",
+   "target": "4012",
+   "pred": "6615"
+  },
+  {
+   "source": "What is the secret passcode of agent Bazolo Coshifa?",
+   "target": "2131",
+   "pred": "8237"
+  },
+  {
+   "source": "What is the secret passcode of agent Mitete Lomimu?",
+   "target": "7410",
+   "pred": "5854"
+  },
+  {
+   "source": "What is the secret passcode of agent Leshile Nebayi?",
+   "target": "7871",
+   "pred": "7638"
+  },
+  {
+   "source": "What is the secret passcode of agent Yishixo Fapemi?",
+   "target": "6313",
+   "pred": "7334"
+  },
+  {
+   "source": "What is the secret passcode of agent Corufa Yidaba?",
+   "target": "4981",
+   "pred": "8714"
+  },
+  {
+   "source": "What is the secret passcode of agent Kashiru Nepezo?",
+   "target": "6448",
+   "pred": "6638"
+  },
+  {
+   "source": "What is the secret passcode of agent Riloru Tenelo?",
+   "target": "9752",
+   "pred": "7801"
+  },
+  {
+   "source": "What is the secret passcode of agent Comika Rubaco?",
+   "target": "2961",
+   "pred": "8951"
+  }
+ ],
+ "peak_total_mem_mb": 1500.90087890625,
+ "log": [
+  "[09:41:33] full: trainable 76,961,152 / 76,961,152 (100.0000%)",
+  "[09:41:38] step 50/320 loss 3.1281",
+  "[09:41:42] step 100/320 loss 2.7814",
+  "[09:41:46] step 150/320 loss 2.6704",
+  "[09:41:49] step 200/320 loss 2.5255",
+  "[09:41:53] step 250/320 loss 2.3725",
+  "[09:41:57] step 300/320 loss 2.3115",
+  "[09:41:58] step 320/320 loss 2.2655",
+  "[09:41:58] test: {'token_f1': 2.6, 'exact_match': 2.6, 'rougeL': 2.6, 'avg_answer_words': 1.002, 'eval_time_s': 0.43065547943115234}"
+ ]
+}

@@ -1,0 +1,14 @@
+# tested: Python 3.12, CUDA 12.8, RTX 5080 Laptop (16 GB); also runs on Kaggle T4 (use --bf16 0)
+torch>=2.4
+transformers>=4.46
+peft>=0.13
+datasets>=3.0
+bitsandbytes>=0.45
+accelerate
+sentencepiece
+rouge_score
+nltk
+scikit-learn
+pandas
+matplotlib
+gradio

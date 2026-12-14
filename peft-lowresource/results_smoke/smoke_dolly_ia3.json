@@ -1,0 +1,183 @@
+{
+ "name": "smoke_dolly_ia3",
+ "config": {
+  "name": "smoke_dolly_ia3",
+  "method": "ia3",
+  "task": "dolly",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 64,
+  "test_size": 32,
+  "eval_split": "test",
+  "epochs": 5,
+  "min_steps": 10,
+  "max_steps": 10,
+  "batch_size": 8,
+  "eval_batch_size": 32,
+  "lr": 0.01,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results_smoke"
+ },
+ "trainable_params": 34816,
+ "total_params": 76995968,
+ "trainable_pct": 0.0452179521919901,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 14:15:47",
+ "train": {
+  "train_steps": 10,
+  "train_time_s": 3.0730865001678467,
+  "samples_per_s": 26.032459546983315,
+  "peak_train_mem_mb": 2877.26318359375,
+  "loss_curve": [
+   [
+    10,
+    1.9152920126914978
+   ]
+  ]
+ },
+ "test": {
+  "token_f1": 26.44378790071378,
+  "exact_match": 6.25,
+  "rougeL": 25.620519789513974,
+  "avg_answer_words": 16.03125,
+  "eval_time_s": 5.050131320953369
+ },
+ "examples": [
+  {
+   "source": "What type of music is featured in the album The Great Ray Charles\n\nContext: The Great Ray Charles is the second studio album by American musician Ray Charles, released in 1957 by Atlantic Records. An instrumental jazz album, it features cover art designed by Marvin Israel. Later CD re-issues of The Great Ray Charles often include six out of the eight songs from the 1961 album The Genius After Hours, as bonus tracks.",
+   "target": "instrumental jazz",
+   "pred": "jazz"
+  },
+  {
+   "source": "Based on the above passage mention the parts of Atlantic Ocean formed by Equatorial Counter Current. Display the results in a comma separated format.\n\nContext: The Atlantic Ocean is the second-largest of the world's five oceans, with an area of about 106,460,000 km2 (41,100,000 sq mi). It covers approximately 20% of Earth's surface and about 29% of its water surface area. It is known to separate the \"Old World\" of Africa, Europe, and Asia from the \"New World\" of the Americas in the European perception of the World.\n\nThrough its separation from Africa, Europe, and Asia from the Americas, the At",
+   "target": "North(ern) Atlantic Ocean, South(ern) Atlantic Ocean",
+   "pred": "The Atlantic Ocean is divided in two parts, by the Equatorial Counter Current, with the North(ern) Atlantic Ocean and the South(ern) Atlantic Ocean split at about 8\u00b0N."
+  },
+  {
+   "source": "From the passage provided, extract the total corporate debt of Adani group\n\nContext: Adani Group is an Indian multinational conglomerate, headquartered in Ahmedabad. It was founded by Gautam Adani in 1988 as a commodity trading business, with the flagship company Adani Enterprises. The Group's diverse businesses include port management, electric power generation and transmission, renewable energy, mining, airport operations, natural gas, food processing and infrastructure.\n\nIn April 2021, Adani Group crossed US$100 billion in market capitalization, and in April 2022 it crossed the $200 billion",
+   "target": "Adani groups corporate debt totaled $30 billion in 2022",
+   "pred": "$30 billion"
+  },
+  {
+   "source": "From the passage provided, extract the GSDP of Andhra Pradesh\n\nContext: Andhra Pradesh comprises three major regions namely Rayalaseema in the south-west, Coastal Andhra bordering the Bay of Bengal in the east and Uttarandhra at north-east. The state has 26 districts, 6 in Uttarandhra, 12 in Coastal Andhra and 8 in Rayalaseema. The state also borders a union territory, Yanam \u2013 a district of Puducherry, which lies to the south of Kakinada in the Godavari delta on the eastern side of the state. The economy of Andhra Pradesh is the 8th largest in India, with a gross state domestic product (GSDP) ",
+   "target": "GSDP of Andhra Pradesh is US$110 billion",
+   "pred": "Andhra Pradesh ranks 27th among Indian states in Human Development Index (HDI)"
+  },
+  {
+   "source": "From the passage provided, extract which companies are local to Seattle which led to its development. Separate them with a comma.\n\nContext: Logging was Seattle's first major industry, but by the late 19th century, the city had become a commercial and shipbuilding center as a gateway to Alaska during the Klondike Gold Rush. Growth after World War II was partially due to the local Boeing company, which established Seattle as a center for aircraft manufacturing. The Seattle area developed into a technology center from the 1980s onwards with companies like Microsoft becoming established in the reg",
+   "target": "Boeing, Microsoft, Amazon, Alaska Airlines",
+   "pred": "Microsoft"
+  },
+  {
+   "source": "From the article, tell me why the trail beneath the Landscape Arch has been closed.\n\nContext: Landscape Arch is a natural arch in Arches National Park, Utah, United States. It is among the longest natural rock arches in the world. The arch is among many in the Devils Garden area in the north of the park. Landscape Arch was named by Frank Beckwith who explored the area in the winter of 1933\u20131934 as the leader of an Arches National Monument scientific expedition. The arch can be reached by a 0.8 mi (1.3 km) graded gravel trail.\n\nThe Natural Arch and Bridge Society (NABS) considers Landscape Arch",
+   "target": "The trail beneath the Landscape Arch has been closed because of rockfall events. The most recent recorded rockfall events occurred in the 1990s when one large slab fell in 1991 and then two additional large rockfalls occurred in 1995.",
+   "pred": "The most recent recorded rockfall events occurred in the 1990s when one large slab fell in 1991 and then two additional large rockfalls occurred in 1995."
+  },
+  {
+   "source": "From the passage provided, extract the  population of Seattle metropolitan area\n\nContext: Seattle (/si\u02c8\u00e6t\u0259l/ (listen) see-AT-\u0259l) is a seaport city on the West Coast of the United States. It is the seat of King County, Washington. With a 2020 population of 737,015, it is the largest city in both the state of Washington and the Pacific Northwest region of North America. The Seattle metropolitan area's population is 4.02 million, making it the 15th-largest in the United States. Its growth rate of 21.1% between 2010 and 2020 made it one of country's fastest-growing large cities.",
+   "target": "The Seattle metropolitan area's population is 4.02 million, making it the 15th-largest in the United States",
+   "pred": "4.02 million"
+  },
+  {
+   "source": "Extract the names of the singles from the text as a bulleted list.\n\nContext: Atlantis Princess is the third Korean-language studio album by South Korean singer BoA, released on May 30, 2003 by SM Entertainment. Several singles were promoted off the album, including the promotional single \"Lights of Seoul\", \"Atlantis Princess\", and \"Milky Way\", with accompanying music videos produced for the latter two songs. The album was also released in some parts of Asia, such as the Philippines, Hong Kong and Taiwan, with the overseas version containing a bonus VCD.\n\nCommercially, the album debuted at numb",
+   "target": "* Lights of Seoul\n* Atlantis Princess\n* Milky Way",
+   "pred": "Lights of Seoul"
+  },
+  {
+   "source": "Extract the various manufacturers and suppliers of the Tomahawk missile and separate them by comma\n\nContext: The Tomahawk (/\u02c8t\u0252m\u0259h\u0254\u02d0k/) Land Attack Missile (TLAM) is a long-range, all-weather, jet-powered, subsonic cruise missile that is primarily used by the United States Navy and Royal Navy in ship and submarine-based land-attack operations.\n\nUnder contract from the U.S. Navy, the Tomahawk was designed at the APL/JHU in a project led by James Walker near Laurel, Maryland, and was first manufactured by General Dynamics in the 1970s. It was intended to fill the role of a medium- to long-range,",
+   "target": "General Dynamics, McDonnell Douglas Corporation, Hughes, Raytheon",
+   "pred": "United States Navy"
+  },
+  {
+   "source": "Give me two examples of an Act of independent significance. Separate them in a list.\n\nContext: The doctrine of acts of independent significance at common law permits a testator to effectively change the disposition of his property without changing a will, if acts or events changing the disposition have some significance beyond avoiding the requirements of the will.\n\nThe doctrine is frequently applied under the following two circumstances:\n\n    The testator devises assets to a class of beneficiaries where the testator controls membership. For example, Joey leaves the contents of his bank accoun",
+   "target": "- Joey leaves the contents of his bank account \"to my employees.\" If Joey then fires some of the old employees and hires new ones, the new employees will inherit the contents of the bank account under this provision.\n\n- Joey writes in his will, \"I leave my car to Rachel\". Joey drives an old car at the time of the testamentary instrument, but later sells the Gremlin and purchases a new car. Because Joey bought a new car to get a more comfortable ride, rather than to change a will without going through the testamentary formalities, the gift to Rachel remains enforceable.",
+   "pred": "The doctrine of acts of independent significance at common law allows a testator to effectively change the disposition of his property without changing a will, if acts or events changing the disposition have some significance beyond avoiding the requirements of the will."
+  },
+  {
+   "source": "From the text, please list which Tesla models when ordered received free supercharging and for how long?\n\nContext: In 2012, Tesla began building a network of 480-volt fast-charging Supercharger stations. As of June 2022, Tesla operates 36,165 Superchargers in 3,971 stations worldwide (an average of 9 chargers per station). The Supercharger is a proprietary direct current (DC) technology that provides up to 250 kilowatts (kW) of power. All Tesla cars except the first generation Roadster come standard with hardware to charge at Superchargers. The navigation software in Tesla cars can recommend t",
+   "target": "Here is a list of Tesla cars that received free supercharging when newly ordered:\n\n1. Tesla model S and X cars ordered before January 15, 2017 received free unlimited supercharging.\n2. Tesla model S and X cars ordered between August 3, 2019 and May 26, 2020 also received free unlimited supercharging.\n3. Tesla model S and X cars that were ordered between January 15, 2017 and August 3, 2019 received 400 KWh of free supercharging credits per year. It translates to roughly 1000 miles per year.\n\nSubsequent Tesla models never received free unlimited supercharging.",
+   "pred": "Model S and X cars ordered before January 15, 2017, and between August 3, 2019, and May 26, 2020, received free unlimited supercharging."
+  },
+  {
+   "source": "Create a bulleted list of all the Jurassic Park movies.\n\nContext: Jurassic Park, later also referred to as Jurassic World, is an American science fiction media franchise created by Michael Crichton and centered on a disastrous attempt to create a theme park of cloned dinosaurs. It began in 1990 when Universal Pictures and Amblin Entertainment bought the rights to Crichton's novel Jurassic Park before it was published. The book was successful, as was Steven Spielberg's 1993 film adaptation. The film received a theatrical 3D re-release in 2013, and was selected in 2018 for preservation in the Un",
+   "target": "The Jurassic Park movies are - \n* Jurassic Park\n* The Lost World: Jurassic Park\n* Jurassic Park III\n* Jurassic World\n* Jurassic World: Fallen Kingdom\n* Jurassic World Dominion",
+   "pred": "Jurassic Park: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassic World: Fallen Kingdom (2018): Jurassi"
+  },
+  {
+   "source": "Extract all of the names of people mentioned in this paragraph and list them using bullets in the format {Name}\n\nContext: The 56.5 acres (22.9 ha) park is an example of a Depression Era public works project that was constructed between 1936 and 1938 by the Works Progress Administration (WPA). James Depew Edmundson, an Iowa attorney who grew up in Oskaloosa, gave a $20,000 bequest to the city to establish a park. City engineer Don Russell saw the New Deal program as an opportunity to add value to the project. The park is the work of landscape architect Ray F. Wyrick. Its structures were designe",
+   "target": "\u2022 James Depew Edmundson\n\u2022 Don Russell\n\u2022 Ray F. Wyrick",
+   "pred": "James Depew Edmundson, an Iowa attorney who grew up in Oskaloosa, gave a $20,000 bequest to the city to establish a park."
+  },
+  {
+   "source": "From the passage note down the various streaming services which are supported by Alexa. List the results in comma separated format.\n\nContext: Alexa supports many subscription-based and free streaming services on Amazon devices. These streaming services include: Prime Music, Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify Premium. However, some of these music services are not available on other Alexa-enabled products that are manufactured by companies external of its services. This unavailability also includes Amazon's own Fire TV devices or",
+   "target": "Prime Music, Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, Spotify Premium",
+   "pred": "Alexa supports many subscription-based and free streaming services on Amazon devices. These streaming services include: Prime Music, Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify Premium. These streaming services include: Prime Music, Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify Premium. These streaming services include: Prime Music, Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify Premium. These streaming services include: Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify Premium. These streaming services include: Amazon Music, Amazon Music Unlimited, Apple Music, TuneIn, iHeartRadio, Audible, Pandora, and Spotify"
+  },
+  {
+   "source": "In the paragraph below, what are the major sources of methane emissions?\n\nContext: Greenhouse gas emissions from human activities strengthen the greenhouse effect, contributing to climate change. Most is carbon dioxide from burning fossil fuels: coal, oil, and natural gas. The largest emitters include coal in China and large oil and gas companies. Human-caused emissions have increased atmospheric carbon dioxide by about 50% over pre-industrial levels. The growing levels of emissions have varied, but have been consistent among all greenhouse gases (GHGs). Emissions in the 2010s averaged 56 bill",
+   "target": "The largest source of methane emissions is agriculture. Gas venting and emissions from the fossil-fuel industry are the next major sources.",
+   "pred": "coal, oil, and natural gas"
+  },
+  {
+   "source": "From the passage list down the various Gods whom Bhrigu visited. List the results in comma separated format.\n\nContext: Once, the sages wanted to decide the deity to dedicate a ritual. The sages appointed the sage Bhrigu to select the god. Bhrigu decided to test the gods. He first went to the King of Svarga, Indra, who ignored the sage, and was busy in enjoying the dance of apsaras in heaven. Bhrigu cursed Indra that he would only be referred to as an egoistic soul, all over the universe. He next visited Brahma. Brahma was busy with his four heads in chanting the Vedas, performing meditation, c",
+   "target": "Indra, Brahma, Saraswati, Shiva, Parvati, Vishnu,  Lakshmi",
+   "pred": "Bhrigu visited Vishnu."
+  },
+  {
+   "source": "What are Uncontacted peoples?\n\nContext: Uncontacted peoples are groups of indigenous peoples living without sustained contact with neighbouring communities and the world community. Groups who decide to remain uncontacted are referred to as indigenous peoples in voluntary isolation. Legal protections make estimating the total number of uncontacted peoples challenging, but estimates from the Inter-American Commission on Human Rights in the UN and the non-profit group Survival International point to between 100 and 200 uncontacted peoples numbering up to 10,000 individuals total. A majority of un",
+   "target": "Uncontacted peoples generally refers to indigenous peoples who have remained largely isolated to the present day, maintaining their traditional lifestyles and functioning mostly independently from any political or governmental entities. However, European exploration and colonization during the early modern period brought indigenous peoples worldwide into contact with colonial settlers and explorers. As such, most indigenous groups have had some form of contact with other peoples. The term \"uncontacted\" therefore refers to a lack of sustained contact with the majority of non-indigenous society at the present time.\n\nThe Inter-American Commission on Human Rights refers to uncontacted peoples as \"indigenous peoples in voluntary isolation.\" These groups are defined by their general rejection of contact with anyone outside of their own people. This definition also includes groups who have previously had sustained contact with the majority non-indigenous society but have chosen to return to isolation and no longer maintain contact. As such uncontacted peoples are understood not as living in an anachronistic state of nature but rather as contemporaries of modernity.\n\nA 2009 United Nations report also classified \"peoples in initial contact\" as sharing the same characteristics but beginning to regularly communicate with and integrate into mainstream society.\n\nTo highlight their agency in staying uncontacted or isolated, international organizations emphasize calling them \"indigenous peoples in isolation\" or \"in voluntary isolation\". Otherwise they have also been called \"hidden peoples\" or \"uncontacted tribes\".\n\nHistorically European colonial ideas of uncontacted peoples, and their colonial claims over them, were informed by the imagination of and search for Prester John, king of a wealthy Christian realm in isolation, as well as the Ten Lost Tribes of Israel, identifying uncontacted peoples as \"lost tribes\".\n\nInternational organizations have highlighted the importance of protecting indigenous peoples' environment and lands, the importance of protecting them from exploitation or abuse, and the importance of no contact in order to prevent the spread of modern diseases.\n\nHistoric exploitation and abuse at the hands of the majority group have led many governments to give uncontacted people their lands and legal protection. Many indigenous groups live on national forests or protected grounds, such as the Vale do Javari in Brazil or the North Sentinel Island in India.\n\nMuch of the contention over uncontacted peoples has stemmed from governments' desire to extract natural resources. In the 1960s and 1970s, Brazil's federal government attempted to assimilate and integrate native groups living in the Amazon jungle in order to use their lands for farming. Their efforts were met with mixed success and criticism until, in 1987, Brazil created the Department of Isolated Indians inside of FUNAI (Funda\u00e7\u00e3o Nacional do \u00cdndio), Brazil's Indian Agency. FUNAI was successful in securing protected lands which have allowed certain groups to remain relatively uncontacted until the present day.\n\nA different outcome occurred in Colombia when the Nukak tribe of indigenous people was contacted by an evangelical group. The tribe was receptive to trade and eventually moved in order to have closer contact with settlers. This led to an outbreak of respiratory infections, violent clashes with narco-traffickers, and the death of hundreds of the Nukak, more than half of the tribe. Eventually, the Colombian government forcibly relocated the tribe to a nearby town where they received food and government support but were reported as living in poverty.\n\nThe threats to the Nukak tribe are generally shared by all peoples in isolation, particularly the outside world's desire to exploit their lands. This can include lumbering, ranching and farming, land speculation, oil prospecting and mining, and poaching. For example, then Peruvian President Alan Garc\u00eda claimed in 2007 that uncontacted groups were only a \"fabrication of environmentalists bent on halting oil and gas exploration\". As recently as 2016, a Chinese subsidiary mining company in Bolivia ignored signs that they were encroaching on uncontacted tribes, and attempted to cover it up. In addition to commercial pursuits, other people such as missionaries can inadvertently cause great damage.\n\nIt was those threats, combined with attacks on their tribe by illegal cocaine traffickers, that led a group of Acre Indians to make contact with a village in Brazil and subsequently with the federal government in 2014. This behaviour suggests that many tribes are aware of the outside world and choose not to make contact unless motivated by fear or self-interest. Satellite images suggest that some tribes intentionally migrate away from roads or logging operations in order to remain secluded.\n\nIndigenous rights activists have often advocated that indigenous peoples in isolation be left alone, saying that contact will interfere with their right to self-determination as peoples. On the other hand, experience in Brazil suggests isolating peoples might want to have trading relationships and positive social connections with others, but choose isolation out of fear of conflict or exploitation. The Brazilian state organization National Indian Foundation (FUNAI) in collaboration with anthropological experts has chosen to make controlled initial contact with tribes. The organization operates 15 trading posts throughout protected territory where tribes can trade for metal tools and cooking instruments. The organization also steps in to prevent some conflicts and deliver vaccinations. However, FUNAI has been critical of political will in Brazil, reporting that it only received 15% of its requested budget in 2017. In 2018, after consensus among field agents, FUNAI released videos and images of several tribes under their protection. Although the decision was criticized, the director of the Isolated Indian department, Bruno Pereira, responded that \"The more the public knows and the more debate around the issue, the greater the chance of protecting isolated Indians and their lands\". He shared that the organization has been facing mounting political pressure to open up lands to commercial companies. He also justified the photography by explaining that FUNAI was investigating a possible massacre against the Flechieros tribe.\n\nRecognizing the myriad problems with contact, the United Nations Human Rights Council in 2009 and the Inter-American Commission on Human Rights in 2013 introduced guidelines and recommendations that included a right to choose self-isolation.\n\nThere have been reports of human safaris in India's Andaman Islands and in Peru, where tourism companies attempt to help tourists see uncontacted or recently contacted peoples. This practice is controversial.",
+   "pred": "groups of indigenous peoples living without sustained contact with neighbouring communities and the world community"
+  },
+  {
+   "source": "Where were the main branches of Gran Tavola?\n\nContext: During the Middle Ages, the Gran Tavola (Italian for \"Great Table\") was the largest Sienese bank; it was one of the most powerful banks in Europe from 1255 to 1298. The Gran Tavola has been called \"the greatest bank of the thirteenth century\" as well as \"one of the largest commercial and banking enterprises in Europe\".\n\nThe main branches of the Gran Tavola during the mid-thirteenth century were in Pisa, Bologna, Genoa, Marseille, and Paris.",
+   "target": "Pisa, Bologna, Genoa, Marseille, and Paris",
+   "pred": "Pisa, Bologna, Genoa, Marseille, and Paris"
+  },
+  {
+   "source": "Where was buddha born?\n\nContext: Lumbin\u012b (Nepali: \u0932\u0941\u092e\u094d\u092c\u093f\u0928\u0940 pronounced [\u02c8lumbini] (listen), \"the lovely\") is a Buddhist pilgrimage site in the Rupandehi District of Lumbini Province in Nepal. It is the place where, according to Buddhist tradition, Queen Mahamayadevi gave birth to Siddhartha Gautama at around 566 BCE. Gautama, who, according to Buddhist tradition, achieved Enlightenment some time around 528 BCE, became Gautama Buddha and founded Buddhism. Lumbini is one of many magnets for pilgrimage that sprang up in places pivotal to the life of the Buddha.",
+   "target": "Buddha was born in Lumbini which is in present day Nepal.",
+   "pred": "Lumbin"
+  },
+  {
+   "source": "Who is Elizabeth Warren?\n\nContext: Elizabeth Ann Warren (n\u00e9e Herring; born June 22, 1949) is an American politician and former law professor who is the senior United States senator from Massachusetts, serving since 2013. A member of the Democratic Party and regarded as a progressive, Warren has focused on consumer protection, equitable economic opportunity, and the social safety net while in the Senate. Warren was a candidate in the 2020 Democratic Party presidential primaries, ultimately finishing third.",
+   "target": "Elizabeth Ann Warren (n\u00e9e Herring; born June 22, 1949) is an American politician and former law professor who is the senior United States senator from Massachusetts, serving since 2013. A member of the Democratic Party and regarded as a progressive, Warren has focused on consumer protection, equitable economic opportunity, and the social safety net while in the Senate. Warren was a candidate in the 2020 Democratic Party presidential primaries, ultimately finishing third.\n\nBorn and raised in Oklahoma, Warren is a graduate of the University of Houston and Rutgers Law School and has taught law at several universities, including the University of Houston, the University of Texas at Austin, the University of Pennsylvania, and Harvard University. She was one of the most influential professors in commercial and bankruptcy law before beginning her political career. Warren has written 12 books and more than 100 articles.\n\nWarren's first foray into public policy began in 1995, when she worked to oppose what eventually became a 2005 act restricting bankruptcy access for individuals. During the late 2000s, her national profile grew after her forceful public stances in favor of more stringent banking regulations after the financial crisis of 2007\u201308. She served as chair of the Congressional Oversight Panel of the Troubled Asset Relief Program, and proposed and established the Consumer Financial Protection Bureau, for which she served as the first special advisor under President Barack Obama.\n\nIn 2012, Warren defeated incumbent Republican Scott Brown and became the first female U.S. senator from Massachusetts. She won re-election by a wide margin in 2018, defeating Republican nominee Geoff Diehl. On February 9, 2019, Warren announced her candidacy in the 2020 United States presidential election. She was briefly considered the front-runner for the Democratic nomination in late 2019, but support for her campaign dwindled. She withdrew from the race on March 5, 2020, after Super Tuesday.",
+   "pred": "Elizabeth Ann Warren"
+  }
+ ],
+ "peak_total_mem_mb": 2877.26318359375,
+ "log": [
+  "[14:15:47] ia3: trainable 34,816 / 76,995,968 (0.0452%)",
+  "[14:15:50] step 10/10 loss 1.9153",
+  "[14:15:55] test: {'token_f1': 26.44378790071378, 'exact_match': 6.25, 'rougeL': 25.620519789513974, 'avg_answer_words': 16.03125, 'eval_time_s': 5.050131320953369}"
+ ]
+}

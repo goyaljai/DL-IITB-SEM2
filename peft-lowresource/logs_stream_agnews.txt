@@ -1,0 +1,20 @@
+95 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 94 to do
+[1/94] src.run --name main_agnews_full_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method full
+[2/94] src.run --name main_agnews_full_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method full
+[3/94] src.run --name main_agnews_full_s44 --task agnews --seed 44 --cross_task 0 --save_adapter 0 --method full
+[4/94] src.run --name main_agnews_lora_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method lora
+[5/94] src.run --name main_agnews_lora_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method lora
+[6/94] src.run --name main_agnews_lora_s44 --task agnews --seed 44 --cross_task 0 --save_adapter 0 --method lora
+[7/94] src.run --name main_agnews_dora_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method dora
+[8/94] src.run --name main_agnews_dora_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method dora
+[9/94] src.run --name main_agnews_dora_s44 --task agnews --seed 44 --cross_task 0 --save_adapter 0 --method dora
+[10/94] src.run --name main_agnews_lora_custom_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method lora_custom
+[11/94] src.run --name main_agnews_lora_custom_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method lora_custom
+[12/94] src.run --name main_agnews_lora_custom_s44 --task agnews --seed 44 --cross_task 0 --save_adapter 0 --method lora_custom
+[13/94] src.run --name main_agnews_simplex_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method simplex
+[14/94] src.run --name main_agnews_simplex_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method simplex
+[15/94] src.run --name main_agnews_simplex_s44 --task agnews --seed 44 --cross_task 0 --save_adapter 0 --method simplex
+[16/94] src.run --name main_agnews_qlora_small_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method qlora
+95 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 79 to do
+[1/79] src.run --name main_agnews_qlora_small_s42 --task agnews --seed 42 --cross_task 1 --save_adapter 1 --method qlora
+[2/79] src.run --name main_agnews_qlora_small_s43 --task agnews --seed 43 --cross_task 0 --save_adapter 0 --method qlora

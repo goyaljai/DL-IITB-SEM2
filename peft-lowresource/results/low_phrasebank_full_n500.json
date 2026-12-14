@@ -1,0 +1,215 @@
+{
+ "name": "low_phrasebank_full_n500",
+ "config": {
+  "name": "low_phrasebank_full_n500",
+  "method": "full",
+  "task": "phrasebank",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 500,
+  "test_size": null,
+  "eval_split": "test",
+  "epochs": 5,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 1,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 76961152,
+ "total_params": 76961152,
+ "trainable_pct": 100.0,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 19:44:47",
+ "train": {
+  "train_steps": 300,
+  "train_time_s": 157.88143658638,
+  "samples_per_s": 59.43700667345924,
+  "peak_train_mem_mb": 2593.7978515625,
+  "loss_curve": [
+   [
+    50,
+    0.5098225852847099
+   ],
+   [
+    100,
+    0.15263552360236646
+   ],
+   [
+    150,
+    0.038749376693740484
+   ],
+   [
+    200,
+    0.016587588399415834
+   ],
+   [
+    250,
+    0.011610407013213262
+   ],
+   [
+    300,
+    0.009975299297366291
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.8072164948453608,
+  "macro_f1": 0.7896386749229637,
+  "invalid_rate": 0.0,
+  "eval_time_s": 3.8024911880493164
+ },
+ "examples": [
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: The works will include the laying of natural stone pavements and the installation of underground heating , and surface water drainage systems .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Teleste has some 30 offices worldwide and is listed on the Nordic Exchange in Helsinki .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Officials did not disclose the contract value .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: `` Rapala is excited to be partnering with RBFF and other industry leaders on this holiday promotion . ''",
+   "target": "neutral",
+   "pred": "positive"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: L&T 's net profit for the whole 2010 dropped to EUR 36 million from EUR 45 million for 2009 .",
+   "target": "negative",
+   "pred": "negative"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Changes to the as-built models from the design were communicated to the subcontractors to accommodate them into the steel and GRC fabrication process .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: There are no substitutes to AC drives .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Aviation Systems Maintenance is based in Kansas and generated net sales of USD 2.6 million for 2008 .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Paper companies were in negative territories , with Stora Enso R shedding 1.62 pct to 12.73 eur , UPM-Kymmene down 0.80 pct at 18.64 eur and M-real B 0.18 pct lower at 5.57 eur .",
+   "target": "negative",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Ramirent is the leading construction machinery rental company in Finland with annual sales of EUR 134 million in 2009 and operating nationwide through 83 outlets and 612 employees .",
+   "target": "positive",
+   "pred": "positive"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: It is positive that the company it recruited Harri Koponen as CEO , according to Affarsvarlden .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Before FKI , John Jiang has worked in several general manager or senior business consultant positions for international companies in China .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Net sales fell by 5 % from the previous accounting period .",
+   "target": "negative",
+   "pred": "negative"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: As production of other products will continue normally , temporary lay-offs concern simultaneously at most 80 employees .",
+   "target": "negative",
+   "pred": "negative"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: October-December sales were 302 mln eur , or a 25.3 pct increase year on year .",
+   "target": "positive",
+   "pred": "positive"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: CEO of the company Tarmo Noop said the growth in the sale of premium beers was the biggest .",
+   "target": "positive",
+   "pred": "positive"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: The recovery of demand that started toward the end of 2009 , continued in January-March 2010 .",
+   "target": "positive",
+   "pred": "positive"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: The company plans to increase the unit 's specialist staff to several dozen -- depending on the market situation during 2010 .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: The company then said it will focus its resources on clinical research .",
+   "target": "neutral",
+   "pred": "neutral"
+  },
+  {
+   "source": "What is the sentiment of this financial news sentence? Answer negative, neutral, or positive.\n\nSentence: Group net sales in the third quarter of 2007 totaled EUR 142.3 mn and operating profit EUR 4.3 mn .",
+   "target": "neutral",
+   "pred": "positive"
+  }
+ ],
+ "ood": {
+  "accuracy": 0.708961474036851,
+  "macro_f1": 0.6256699685855418,
+  "invalid_rate": 0.0,
+  "eval_time_s": 8.496602058410645,
+  "task": "tfns"
+ },
+ "peak_total_mem_mb": 2593.7978515625,
+ "log": [
+  "[19:44:47] full: trainable 76,961,152 / 76,961,152 (100.0000%)",
+  "[19:44:59] step 50/300 loss 0.5098",
+  "[19:45:13] step 100/300 loss 0.1526",
+  "[19:45:36] step 150/300 loss 0.0387",
+  "[19:46:12] step 200/300 loss 0.0166",
+  "[19:46:49] step 250/300 loss 0.0116",
+  "[19:47:25] step 300/300 loss 0.0100",
+  "[19:47:29] test: {'accuracy': 0.8072164948453608, 'macro_f1': 0.7896386749229637, 'invalid_rate': 0.0, 'eval_time_s': 3.8024911880493164}",
+  "[19:47:40] ood tfns: {'accuracy': 0.708961474036851, 'macro_f1': 0.6256699685855418, 'invalid_rate': 0.0, 'eval_time_s': 8.496602058410645, 'task': 'tfns'}"
+ ]
+}

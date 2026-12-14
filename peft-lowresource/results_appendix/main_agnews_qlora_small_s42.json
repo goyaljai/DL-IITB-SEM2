@@ -1,0 +1,290 @@
+{
+ "name": "main_agnews_qlora_small_s42",
+ "config": {
+  "name": "main_agnews_qlora_small_s42",
+  "method": "qlora",
+  "task": "agnews",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 10000,
+  "test_size": null,
+  "eval_split": "test",
+  "epochs": 3,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Classify the topic or summarize the news article:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 1,
+  "cross_task": 1,
+  "latency": 1,
+  "save_adapter": 1,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 344064,
+ "total_params": 77305216,
+ "trainable_pct": 0.445072166928555,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 13:52:40",
+ "train": {
+  "train_steps": 939,
+  "train_time_s": 203.35885858535767,
+  "samples_per_s": 147.52246451760954,
+  "peak_train_mem_mb": 1744.587890625,
+  "loss_curve": [
+   [
+    50,
+    0.2629473096132278
+   ],
+   [
+    100,
+    0.1845983240753412
+   ],
+   [
+    150,
+    0.187547300606966
+   ],
+   [
+    200,
+    0.15001876443624496
+   ],
+   [
+    250,
+    0.1404642902687192
+   ],
+   [
+    300,
+    0.15576144114136695
+   ],
+   [
+    350,
+    0.14435008216649295
+   ],
+   [
+    400,
+    0.12612612400203943
+   ],
+   [
+    450,
+    0.1394466186314821
+   ],
+   [
+    500,
+    0.13810593664646148
+   ],
+   [
+    550,
+    0.12722352817654609
+   ],
+   [
+    600,
+    0.12809440352022647
+   ],
+   [
+    650,
+    0.1207493120804429
+   ],
+   [
+    700,
+    0.12261214066296816
+   ],
+   [
+    750,
+    0.12697911888360977
+   ],
+   [
+    800,
+    0.12285887949168682
+   ],
+   [
+    850,
+    0.12929389029741287
+   ],
+   [
+    900,
+    0.10983500950038433
+   ],
+   [
+    939,
+    0.12754920287392077
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.9071052631578947,
+  "macro_f1": 0.9068613111271284,
+  "invalid_rate": 0.0,
+  "eval_time_s": 21.53868842124939
+ },
+ "examples": [
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Fears for T N pension after talks Unions representing workers at Turner   Newall say they are 'disappointed' after talks with stricken parent firm Federal Mogul.",
+   "target": "Business",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: The Race is On: Second Private Team Sets Launch Date for Human Spaceflight (SPACE.com) SPACE.com - TORONTO, Canada -- A second\\team of rocketeers competing for the  #36;10 million Ansari X Prize, a contest for\\privately funded suborbital space flight, has officially announced the first\\launch date for its manned rocket.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Ky. Company Wins Grant to Study Peptides (AP) AP - A company founded by a chemistry researcher at the University of Louisville won a grant to develop a method of producing better peptides, which are short chains of amino acids, the building blocks of proteins.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Prediction Unit Helps Forecast Wildfires (AP) AP - It's barely dawn when Mike Fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. Lightning will strike in places he expects. Winds will pick up, moist places will dry and flames will roar.",
+   "target": "Sci/Tech",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Calif. Aims to Limit Farm-Related Smog (AP) AP - Southern California's smog-fighting agency went after emissions of the bovine variety Friday, adopting the nation's first rules to reduce air pollution from dairy cow manure.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Open Letter Against British Copyright Indoctrination in Schools The British Department for Education and Skills (DfES) recently launched a \"Music Manifesto\" campaign, with the ostensible intention of educating the next generation of British musicians. Unfortunately, they also teamed up with the music industry (EMI, and various artists) to make this popular. EMI has apparently negotiated their end well, so that children in our schools will now be indoctrinated about the illegality of downloading music.The",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Loosing the War on Terrorism \\\\\"Sven Jaschan, self-confessed author of the Netsky and Sasser viruses, is\\responsible for 70 percent of virus infections in 2004, according to a six-month\\virus roundup published Wednesday by antivirus company Sophos.\"\\\\\"The 18-year-old Jaschan was taken into custody in Germany in May by police who\\said he had admitted programming both the Netsky and Sasser worms, something\\experts at Microsoft confirmed. (A Microsoft antivirus reward program led to the\\teenager's arrest.) ",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: FOAFKey: FOAF, PGP, Key Distribution, and Bloom Filters \\\\FOAF/LOAF  and bloom filters have a lot of interesting properties for social\\network and whitelist distribution.\\\\I think we can go one level higher though and include GPG/OpenPGP key\\fingerpring distribution in the FOAF file for simple web-of-trust based key\\distribution.\\\\What if we used FOAF and included the PGP key fingerprint(s) for identities?\\This could mean a lot.  You include the PGP key fingerprints within the FOAF\\file of your direct fr",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: E-mail scam targets police chief Wiltshire Police warns about \"phishing\" after its fraud squad chief was targeted.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Card fraud unit nets 36,000 cards In its first two years, the UK's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates it saved 65m.",
+   "target": "Sci/Tech",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Group to Propose New High-Speed Wireless Format  LOS ANGELES (Reuters) - A group of technology companies  including Texas Instruments Inc. &lt;TXN.N&gt;, STMicroelectronics  &lt;STM.PA&gt; and Broadcom Corp. &lt;BRCM.O&gt;, on Thursday said they  will propose a new wireless networking standard up to 10 times  the speed of the current generation.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Apple Launches Graphics Software, Video Bundle  LOS ANGELES (Reuters) - Apple Computer Inc.&lt;AAPL.O&gt; on  Tuesday began shipping a new program designed to let users  create real-time motion graphics and unveiled a discount  video-editing software bundle featuring its flagship Final Cut  Pro software.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Dutch Retailer Beats Apple to Local Download Market  AMSTERDAM (Reuters) - Free Record Shop, a Dutch music  retail chain, beat Apple Computer Inc. to market on Tuesday  with the launch of a new download service in Europe's latest  battleground for digital song services.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Super ant colony hits Australia A giant 100km colony of ants  which has been discovered in Melbourne, Australia, could threaten local insect species.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Socialites unite dolphin groups Dolphin groups, or \"pods\", rely on socialites to keep them from collapsing, scientists claim.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Teenage T. rex's monster growth Tyrannosaurus rex achieved its massive size due to an enormous growth spurt during its adolescent years.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Scientists Discover Ganymede has a Lumpy Interior Jet Propulsion Lab -- Scientists have discovered irregular lumps beneath the icy surface of Jupiter's largest moon, Ganymede. These irregular masses may be rock formations, supported by Ganymede's icy shell for billions of years...",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Mars Rovers Relay Images Through Mars Express European Space Agency -- ESAs Mars Express has relayed pictures from one of NASA's Mars rovers for the first time, as part of a set of interplanetary networking demonstrations.     The demonstrations pave the way for future Mars missions to draw on joint interplanetary networking capabilities...",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Rocking the Cradle of Life When did life begin? One evidential clue stems from the fossil records in Western Australia, although whether these layered sediments are biological or chemical has spawned a spirited debate. Oxford researcher, Nicola McLoughlin, describes some of the issues in contention.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Storage, servers bruise HP earnings update Earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot.",
+   "target": "Sci/Tech",
+   "pred": "Business"
+  }
+ ],
+ "ood_bbc": {
+  "accuracy": 0.9053398058252428,
+  "macro_f1": 0.9001758008313545,
+  "invalid_rate": 0.0,
+  "eval_time_s": 4.04292106628418
+ },
+ "cross_task": {
+  "rouge1": 23.580466070172015,
+  "rouge2": 10.211735379832946,
+  "rougeL": 17.28983716649691,
+  "rougeLsum": 21.69573799682788,
+  "avg_summary_words": 19.985,
+  "eval_time_s": 40.999805212020874,
+  "task": "cnndm"
+ },
+ "latency_ms": 199.95646249844867,
+ "peak_total_mem_mb": 2350.98681640625,
+ "log": [
+  "[13:52:40] qlora: trainable 344,064 / 77,305,216 (0.4451%)",
+  "[13:52:54] step 50/939 loss 0.2629",
+  "[13:53:05] step 100/939 loss 0.1846",
+  "[13:53:16] step 150/939 loss 0.1875",
+  "[13:53:26] step 200/939 loss 0.1500",
+  "[13:53:37] step 250/939 loss 0.1405",
+  "[13:53:47] step 300/939 loss 0.1558",
+  "[13:53:58] step 350/939 loss 0.1444",
+  "[13:54:08] step 400/939 loss 0.1261",
+  "[13:54:19] step 450/939 loss 0.1394",
+  "[13:54:30] step 500/939 loss 0.1381",
+  "[13:54:40] step 550/939 loss 0.1272",
+  "[13:54:51] step 600/939 loss 0.1281",
+  "[13:55:02] step 650/939 loss 0.1207",
+  "[13:55:13] step 700/939 loss 0.1226",
+  "[13:55:23] step 750/939 loss 0.1270",
+  "[13:55:34] step 800/939 loss 0.1229",
+  "[13:55:45] step 850/939 loss 0.1293",
+  "[13:55:55] step 900/939 loss 0.1098",
+  "[13:56:04] step 939/939 loss 0.1275",
+  "[13:56:25] test: {'accuracy': 0.9071052631578947, 'macro_f1': 0.9068613111271284, 'invalid_rate': 0.0, 'eval_time_s': 21.53868842124939}",
+  "[13:56:32] ood bbc: {'accuracy': 0.9053398058252428, 'macro_f1': 0.9001758008313545, 'invalid_rate': 0.0, 'eval_time_s': 4.04292106628418}",
+  "[13:57:16] cross-task (cnndm): {'rouge1': 23.580466070172015, 'rouge2': 10.211735379832946, 'rougeL': 17.28983716649691, 'rougeLsum': 21.69573799682788, 'avg_summary_words': 19.985, 'eval_time_s': 40.999805212020874, 'task': 'cnndm'}",
+  "[13:57:20] latency 199.96 ms, merged None"
+ ]
+}

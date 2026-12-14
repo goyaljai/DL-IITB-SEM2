@@ -1,0 +1,226 @@
+{
+ "name": "lr_agnews_ia3_0.01",
+ "config": {
+  "name": "lr_agnews_ia3_0.01",
+  "method": "ia3",
+  "task": "agnews",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 5000,
+  "test_size": null,
+  "eval_split": "validation",
+  "epochs": 3,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 128,
+  "lr": 0.01,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Classify the topic or summarize the news article:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results_lr"
+ },
+ "trainable_params": 34816,
+ "total_params": 76995968,
+ "trainable_pct": 0.0452179521919901,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 12:40:05",
+ "train": {
+  "train_steps": 471,
+  "train_time_s": 55.33631253242493,
+  "samples_per_s": 271.06974269762884,
+  "peak_train_mem_mb": 1793.5966796875,
+  "loss_curve": [
+   [
+    50,
+    0.24070986673235895
+   ],
+   [
+    100,
+    0.19174169570207597
+   ],
+   [
+    150,
+    0.16098715156316756
+   ],
+   [
+    200,
+    0.15760706812143327
+   ],
+   [
+    250,
+    0.14299724161624908
+   ],
+   [
+    300,
+    0.16377372853457928
+   ],
+   [
+    350,
+    0.1328867059573531
+   ],
+   [
+    400,
+    0.13546622291207314
+   ],
+   [
+    450,
+    0.14570238694548607
+   ],
+   [
+    471,
+    0.14405267401820138
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.913,
+  "macro_f1": 0.9126053536285876,
+  "invalid_rate": 0.0,
+  "eval_time_s": 4.17526388168335
+ },
+ "examples": [
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: No euthanasia for Arafat: Shaath Palestinian Foreign Minister Nabil Shaath has denied reports that President Yasser Arafat is dead, adding that Islam did not allow for him to be taken off life-support.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Murkowski Braces for Alaska Sen. Primary (AP) AP - Sen. Lisa Murkowski says she has not asked Alaskans to like the way she got her job  #151; she was appointed by her father, Gov. Frank Murkowski.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Israelis kill three Palestinians Israeli soldiers killed three Palestinian militants in the West Bank and Gaza Strip, Palestinian witnesses say.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Dell and Microsoft collaborate to reduce patch work. Dell and Microsoft are to combine their patch management programs, making it easier for users to secure their servers. Dell will combine its OpenManage 4 server management software with Microsoft #39;s installation ",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Explosives Found in Russian Plane Wreckage Russian investigators said Friday that they found traces of explosives in the wreckage of one of the two planes that crashed almost simultaneously earlier this week killing 89 people. It was the strongest indication yet that terrorists were behind the twin tragedies.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: India strong without Sachin India will pose a massive challenge for Australia in the first Test, even without injured star Sachin Tendulkar. Australia are top of the world rankings but have not won a Test series in India for 34 years.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Hilfiger to Buy Lagerfeld Trademarks Clothing company Tommy Hilfiger Corp. said Monday that it agreed to purchase the trademarks of fashion designer Karl Lagerfeld, including Lagerfeld Galleries and other Lagerfeld collections, for an undisclosed cash amount.",
+   "target": "Business",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: AOL Opposed to Microsoft #39;s Sender ID AOL is the latest and largest company to back away from Microsoft #39;s Sender ID software, designed to cut spam by identifying the source of the e-mail.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Two Palestinian kids killed in Gaza blast : Two Palestinian boys, ages 7 and 8, were killed in an explosion in the Gaza Strip today. The Israeli military said the boys were killed by a stray mortar round fired by Palestinians.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Microsoft charges for Hotmail Outlook access SPAM FIGHTING super hero software behemoth Microsoft has come up with a wizard way of stopping those who send spam from its free Hotmail accounts.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Illinois hires ex-Gators coach Zook Former Florida coach Ron Zook will take over at Illinois, sources told The Associated Press Monday. Zook #39;s hiring as head coach will be announced at a news conference Tuesday, said two ",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Wizards Down Galaxy Kansas City secures the top seed in the Western Conference on Saturday with a 1-0 victory over Los Angeles.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Cards Hope Morris Can Close Out Dodgers (AP) AP - Matt Morris went from longtime ace of the St. Louis Cardinals' pitching staff to the middle of their rotation in the first round of the playoffs.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Report: IBM To Spin Off PC Unit (NewsFactor) NewsFactor - IBM (NYSE: IBM) is selling its PC business, marking the end of an era for the\\personal computing pioneer, according to a story published today in the",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Interceptor System Set, But Doubts Remain What the Bush administration had hoped would be a triumphant achievement is clouded by doubts, even within the Pentagon, about whether a missile defense system that is on its way to costing more than \\$100 billion will work.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: US to withhold Halliburton money The Pentagon is to withhold a proportion of payments to US firm Halliburton which supplies meals to US troops in Iraq.",
+   "target": "Business",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Get your Robbie Williams fix on MMC Achin for some Robbie but your iPod is in the shop? Fret not, for Robbie Williams new album is being made available on MMC multimedia cards.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Drought ends with reign ATHENS -- They'd been here so many times before with gilded dreams -- in Mexico City, in Munich, in Montreal, in Los Angeles, in Seoul, in Barcelona, in Atlanta, and four years ago in Sydney. And every time, they had to listen to someone else's anthem.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: To obscurity and beyond for the quiet space hero ONE of Americas greatest unsung heroes, an astronaut who touched the stars yet barely scraped the surface of public recognition, is to retire.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Singapore ban after bird flu case Singapore blocks imports of poultry and eggs from Malaysia, after an outbreak of potentially deadly bird flu.",
+   "target": "World",
+   "pred": "World"
+  }
+ ],
+ "peak_total_mem_mb": 1793.5966796875,
+ "log": [
+  "[12:40:05] ia3: trainable 34,816 / 76,995,968 (0.0452%)",
+  "[12:40:23] step 50/471 loss 0.2407",
+  "[12:40:28] step 100/471 loss 0.1917",
+  "[12:40:33] step 150/471 loss 0.1610",
+  "[12:40:37] step 200/471 loss 0.1576",
+  "[12:40:41] step 250/471 loss 0.1430",
+  "[12:40:45] step 300/471 loss 0.1638",
+  "[12:40:50] step 350/471 loss 0.1329",
+  "[12:40:54] step 400/471 loss 0.1355",
+  "[12:40:58] step 450/471 loss 0.1457",
+  "[12:41:00] step 471/471 loss 0.1441",
+  "[12:41:04] test: {'accuracy': 0.913, 'macro_f1': 0.9126053536285876, 'invalid_rate': 0.0, 'eval_time_s': 4.17526388168335}"
+ ]
+}

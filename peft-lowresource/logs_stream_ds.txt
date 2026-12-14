@@ -1,0 +1,47 @@
+38 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 38 to do
+[1/38] src.run --name main_dialogsum_zeroshot_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method zeroshot
+[2/38] src.run --name main_dialogsum_full_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method full
+[3/38] src.run --name main_dialogsum_lora_s42 --also_val 1 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method lora
+[4/38] src.run --name main_dialogsum_dora_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method dora
+[5/38] src.run --name main_dialogsum_lora_custom_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method lora_custom
+[6/38] src.run --name main_dialogsum_simplex_s42 --also_val 1 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method simplex
+[7/38] src.run --name main_dialogsum_qlora_small_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method qlora
+[8/38] src.run --name main_dialogsum_prefix_s42 --also_val 1 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method prefix
+[9/38] src.run --name main_dialogsum_prompt_s42 --also_val 1 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method prompt
+[10/38] src.run --name main_dialogsum_ptuning_s42 --also_val 1 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method ptuning
+[11/38] src.run --name main_dialogsum_ia3_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method ia3
+[12/38] src.run --name main_dialogsum_adapter_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method adapter
+[13/38] src.run --name main_dialogsum_lora+prefix_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method lora+prefix
+[14/38] src.run --name main_dialogsum_lora+adapter_s42 --task dialogsum --seed 42 --cross_task 1 --save_adapter 0 --method lora+adapter
+[15/38] src.run --name rank_dialogsum_lora_r1 --also_val 1 --latency 0 --task dialogsum --method lora --r 1
+[16/38] src.run --name rank_dialogsum_lora_r4 --also_val 1 --latency 0 --task dialogsum --method lora --r 4
+[17/38] src.run --name rank_dialogsum_lora_r16 --also_val 1 --latency 0 --task dialogsum --method lora --r 16
+[18/38] src.run --name rank_dialogsum_simplex_r1 --also_val 1 --latency 0 --task dialogsum --method simplex --r 1
+[19/38] src.run --name rank_dialogsum_lora_custom_r1 --also_val 1 --latency 0 --task dialogsum --method lora_custom --r 1
+[20/38] src.run --name rank_dialogsum_simplex_r4 --also_val 1 --latency 0 --task dialogsum --method simplex --r 4
+[21/38] src.run --name rank_dialogsum_lora_custom_r4 --also_val 1 --latency 0 --task dialogsum --method lora_custom --r 4
+[22/38] src.run --name target_dialogsum_lora_all --also_val 1 --latency 0 --task dialogsum --method lora --target_modules q,k,v,o,wi_0,wi_1,wo
+43 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters', 'sota'], 22 to do
+[1/22] src.run --name target_dialogsum_lora_all --also_val 1 --latency 0 --task dialogsum --method lora --target_modules q,k,v,o,wi_0,wi_1,wo
+[2/22] src.run --name target_dialogsum_simplex_all --also_val 1 --latency 0 --task dialogsum --method simplex --target_modules q,k,v,o,wi_0,wi_1,wo
+[3/22] src.run --name quant_dialogsum_base_zeroshot --latency 0 --task dialogsum --model google/flan-t5-base --method zeroshot
+[4/22] src.run --name quant_dialogsum_base_lora_bf16 --latency 0 --task dialogsum --model google/flan-t5-base --method lora
+42 runs in ['sota', 'main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 18 to do
+[1/18] src.run --name sota_dialogsum_zeroshot --latency 0 --task dialogsum --method zeroshot
+[2/18] src.run --name sota_dialogsum_full --latency 0 --task dialogsum --method full
+[3/18] src.run --name sota_dialogsum_lora --latency 0 --task dialogsum --method lora
+[4/18] src.run --name sota_dialogsum_simplex --latency 0 --task dialogsum --method simplex
+[5/18] src.run --name sota_dialogsum_prefix --latency 0 --task dialogsum --method prefix
+[6/18] src.run --name vtok_dialogsum_prefix_5 --also_val 1 --latency 0 --task dialogsum --method prefix --num_virtual_tokens 5
+[7/18] src.run --name vtok_dialogsum_prefix_100 --also_val 1 --latency 0 --task dialogsum --method prefix --num_virtual_tokens 100
+[8/18] src.run --name low_dialogsum_full_n500 --latency 0 --task dialogsum --method full --train_size 500
+[9/18] src.run --name low_dialogsum_lora_n500 --latency 0 --task dialogsum --method lora --train_size 500
+[10/18] src.run --name low_dialogsum_prefix_n500 --latency 0 --task dialogsum --method prefix --train_size 500
+[11/18] src.run --name low_dialogsum_adapter_n500 --latency 0 --task dialogsum --method adapter --train_size 500
+[12/18] src.run --name low_dialogsum_full_n2000 --latency 0 --task dialogsum --method full --train_size 2000
+[13/18] src.run --name low_dialogsum_lora_n2000 --latency 0 --task dialogsum --method lora --train_size 2000
+[14/18] src.run --name low_dialogsum_prefix_n2000 --latency 0 --task dialogsum --method prefix --train_size 2000
+[15/18] src.run --name low_dialogsum_adapter_n2000 --latency 0 --task dialogsum --method adapter --train_size 2000
+[16/18] src.run --name adapt_dialogsum_attn_ffn --latency 0 --task dialogsum --method adapter --adapter_placement attn_ffn
+[17/18] src.run --name quant_dialogsum_base_lora_bf16 --latency 0 --task dialogsum --model google/flan-t5-base --method lora
+[18/18] src.run --name quant_dialogsum_base_qlora_nf4 --latency 0 --task dialogsum --model google/flan-t5-base --method qlora --quant nf4 --double_quant 1

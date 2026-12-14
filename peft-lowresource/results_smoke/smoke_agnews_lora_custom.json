@@ -1,0 +1,181 @@
+{
+ "name": "smoke_agnews_lora_custom",
+ "config": {
+  "name": "smoke_agnews_lora_custom",
+  "method": "lora_custom",
+  "task": "agnews",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 64,
+  "test_size": 64,
+  "eval_split": "test",
+  "epochs": 3,
+  "min_steps": 10,
+  "max_steps": 10,
+  "batch_size": 32,
+  "eval_batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Classify the topic or summarize the news article:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results_smoke"
+ },
+ "trainable_params": 344064,
+ "total_params": 77305216,
+ "trainable_pct": 0.445072166928555,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 11:58:38",
+ "train": {
+  "train_steps": 10,
+  "train_time_s": 2.5712826251983643,
+  "samples_per_s": 124.45150792216522,
+  "peak_train_mem_mb": 1691.5869140625,
+  "loss_curve": [
+   [
+    10,
+    0.2771202862262726
+   ]
+  ]
+ },
+ "test": {
+  "accuracy": 0.875,
+  "macro_f1": 0.874500732259353,
+  "invalid_rate": 0.0,
+  "eval_time_s": 18.940033435821533
+ },
+ "examples": [
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: McTeer: Lonesome Dove to be an Aggie NEW YORK (CNN/Money) - A New Economy champion, a lover of the Texas picker poets who write lovesick country songs...and, oh, by the way, a member of the Federal Reserve system for 36 years.",
+   "target": "Business",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Peru Gov't: Police Killed in Self-Defense Peru's interior minister said Wednesday that police acted in self-defense when they killed three coca farmers who were part of a group that hurled rocks and tried to burn a police lieutenant alive to protest U.S.-backed eradication of their cocaine producing crop.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: SpaceShipOne Rolls Toward Victory MOJAVE, California -- A Southern California aerospace team took a big step toward capturing the \\$10 million Ansari X Prize Wednesday, but not without surviving a scary moment when the pilot found himself in a rapid spin as he roared across the threshold ",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Cards unfazed by Series deficit Monday #39;s workout at Busch Stadium contained a few more St. Louis Cardinals than you #39;d expect considering it was optional, but you could understand why they #39;d want to ",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Spawn of X Prize on Horizon Innovators take note: The folks behind the X Prize vow there will soon be more competitions in several disciplines. Also: The da Vinci team presses ahead in Canada.... Rubicon team plans another launch attempt. By Dan Brekke.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Myskina, Kuznetsov to Play in Fed Cup (AP) AP - Anastasia Myskina and Svetlana Kuznetsova will lead Russia's Fed Cup team when it plays Austria in this month's semifinals. Defending champion France will feature Amelie Mauresmo and Mary Pierce in the other semifinal against Spain, which has won this event five times.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Prosecutor seeks 8 years in jail for Berlusconi  MILAN -- An Italian prosecutor asked a court yesterday to sentence Silvio Berlusconi to eight years in jail for bribing judges as the prime minister's four-year corruption trial reached its closing stages.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Intel drops prices on computer chips SAN FRANCISCO - Intel Corp. has cut prices on its computer chips by as much as 35 percent, though analysts on Monday said the cuts were probably unrelated to swelling inventories of the world #39;s largest chip maker.",
+   "target": "Sci/Tech",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Cardinals to Play Broncos Boise State accepts a bid Tuesday to play Louisville in the Liberty Bowl on Dec. 31, in a matchup of the nation's top two offenses.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Dollar Stabilizes Above Recent Lows (Reuters) Reuters - The dollar edged up against the yen and\\steadied against the euro on Friday, but kept within sight of\\multi-month lows hit this week on worries about the U.S.\\economy and its ability to attract global investors.",
+   "target": "Business",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Callender wins job as starter Frustration set in quickly for Andre Callender. He had already waited a whole year, and now he had to wait another game to play college football.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Intel silent on Jayhawk replacement SAN FRANCISCO -- Intel Corp. on Tuesday provided a few more details about future plans for its enterprise server processors, but the company maintained its silence on its plans for an upcoming dual-core Xeon processor, which it has promised as the next major follow-up to the Nocona chip it launched in August.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Study: Wrecks Jump 3 Days After Terrorism Fatal traffic accidents increase sharply in Israel on the third day after a terrorist attack, and researchers are searching for an explanation why.",
+   "target": "Sci/Tech",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Xstrata puts \\$5.8bn bid to shareholders Xstrata yesterday took its \\$5.8 billion (3.1 billion) cash bid for Australian miner WMC hostile, laying the ground for another major takeover clash between the old guard and the new of the mining world.",
+   "target": "Business",
+   "pred": "Business"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: The Rundown Unquestionably the showcase game of the day. Auburn already has sewn up the Southeastern Conference West, and Georgia would need Tennessee to lose to have a chance in the East.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Afghan court convicts US trio of torture KABUL, Afghanistan -- Three Americans -- led by a former Green Beret who boasted he had Pentagon support -- were found guilty yesterday of torturing Afghans in a private jail and were sentenced to prison.",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Nokia says Intel won't replace TI ... yet Nokia Corp. has no immediate plans to use Intel Corp.'s processors in its handsets, the Finnish phone maker said Thursday, tempering an announcement earlier this week that Intel is building a reference design for a Symbian OS (operating system) mobile phone based on Nokia's Series 60 user interface.",
+   "target": "Sci/Tech",
+   "pred": "Sci/Tech"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Israel to present PA with  #39;good will #39; steps in coming days Israel will respond with a series of positive gestures if the successors to Palestinian Authority Chairman Yasser Arafat will implement security reforms and a  quot;real quot; cease-fire felt on the ground in the territories, Israeli security and diplomatic sources ",
+   "target": "World",
+   "pred": "World"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Geiberger heads threesome to win Chrysler Classic Brent Geiberger secured his place on the USPGA Tour for the next two years with his fine two shot win at the Chrysler Classic of Greensboro today.",
+   "target": "Sports",
+   "pred": "Sports"
+  },
+  {
+   "source": "Classify the topic of this news article as World, Sports, Business, or Sci/Tech.\n\nArticle: Turkey a step closer to Brussels The European Commission is set to give the green light later today to accession talks with Turkey. EU leaders will take a final decision in December.",
+   "target": "World",
+   "pred": "World"
+  }
+ ],
+ "peak_total_mem_mb": 1691.5869140625,
+ "log": [
+  "[11:58:38] lora_custom: trainable 344,064 / 77,305,216 (0.4451%)",
+  "[11:58:58] step 10/10 loss 0.2771",
+  "[11:59:17] test: {'accuracy': 0.875, 'macro_f1': 0.874500732259353, 'invalid_rate': 0.0, 'eval_time_s': 18.940033435821533}"
+ ]
+}

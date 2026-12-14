@@ -1,0 +1,7 @@
+[18:35:41] orchestrator started
+[20:47:59] streams finished, 0 runs left
+[20:47:59] experiment grid complete
+[20:53:16] benchmark finished (rc=0)
+[20:53:22] analyze  rc=0 ['wrote report\\tables.md']
+[20:53:24] analyze --appendix rc=0 ['wrote report\\tables_appendix.md']
+[20:53:24] ALL DONE

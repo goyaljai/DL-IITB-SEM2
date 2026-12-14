@@ -1,0 +1,258 @@
+{
+ "name": "main_dolly_prompt_s44",
+ "config": {
+  "name": "main_dolly_prompt_s44",
+  "method": "prompt",
+  "task": "dolly",
+  "model": "google/flan-t5-small",
+  "seed": 44,
+  "train_size": null,
+  "test_size": null,
+  "eval_split": "test",
+  "epochs": 5,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 8,
+  "eval_batch_size": 32,
+  "lr": 0.3,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 1,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 20480,
+ "total_params": 76981632,
+ "trainable_pct": 0.026603748800752888,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 15:58:43",
+ "train": {
+  "train_steps": 755,
+  "train_time_s": 146.92346358299255,
+  "samples_per_s": 41.04177680642437,
+  "peak_train_mem_mb": 2628.94140625,
+  "loss_curve": [
+   [
+    50,
+    2.0760577189922333
+   ],
+   [
+    100,
+    1.9166623497009276
+   ],
+   [
+    150,
+    1.8475133883953094
+   ],
+   [
+    200,
+    1.9134177803993224
+   ],
+   [
+    250,
+    1.7819633519649505
+   ],
+   [
+    300,
+    1.7798963832855224
+   ],
+   [
+    350,
+    1.8065635144710541
+   ],
+   [
+    400,
+    1.8274414145946503
+   ],
+   [
+    450,
+    1.798609676361084
+   ],
+   [
+    500,
+    1.8725425112247467
+   ],
+   [
+    550,
+    1.8763437509536742
+   ],
+   [
+    600,
+    1.72083722949028
+   ],
+   [
+    650,
+    1.758723077774048
+   ],
+   [
+    700,
+    1.7694858026504516
+   ],
+   [
+    750,
+    1.875481972694397
+   ],
+   [
+    755,
+    1.8099685907363892
+   ]
+  ]
+ },
+ "test": {
+  "token_f1": 33.35723569552899,
+  "exact_match": 2.666666666666667,
+  "rougeL": 30.630933327746458,
+  "avg_answer_words": 48.29333333333334,
+  "eval_time_s": 36.25653266906738
+ },
+ "examples": [
+  {
+   "source": "How many percentages of people in London prefer to walk ?\n\nContext: London has an extensive and developed transport network which includes both private and public services. Journeys made by public transport systems account for 37% of London's journeys while private services accounted for 36% of journeys, walking 24% and cycling 2%. London's public transport network serves as the central hub for the United Kingdom in rail, air and road transport.",
+   "target": "Approx. 24% people in London prefer to walk.",
+   "pred": "24% and cycling 2%"
+  },
+  {
+   "source": "Extract all unique names from the provided paragraphs separated by comma.\n\nContext: Neville shows to Det. Delroy a recently shot love scene between Keefe and Elaine, willingly pointing out a spousicide-related detail which compromises the already delicate position of the young widower. In light of this new evidence, Delroy tells the director that he will arrest the young man very soon. Neville telephones Keefe to warn him, telling him to come to his house at a certain time. The director also calls Elaine to his home, where he attempts to recreate the night of Andrea's murder, this time using E",
+   "target": "Neville, Delroy, Keefe, Elaine, Andrea, Vickers",
+   "pred": "Neville, Keefe, Elaine, Keefe, Keefe, Keefe, Elaine, Keefe, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Keefe, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, Elaine, El"
+  },
+  {
+   "source": "Extract the names of universities from this paragraph and separate them by semicolons (;).\n\nContext: The first NCAA tournament was organized by the National Association of Basketball Coaches. Oregon won the inaugural tournament, defeating Ohio State 46\u201333 in the first championship game. Before the 1941 tournament, control of the event was given to the NCAA. In the early years of the tournament, it was considered less important than the National Invitation Tournament (NIT), a New York City-based event. Teams were able to compete in both events in the same year, and three of those that did so\u2014Ut",
+   "target": "Oregon; Ohio State; Utah; Kentucky; City College of New York (CCNY); Bradley; NIT; Louisville",
+   "pred": "University of Oregon, Kentucky, CCNY, and Louisville"
+  },
+  {
+   "source": "Given this paragraph about WWII, how many fatalities happened?\n\nContext: \"World War II or the Second World War, often abbreviated as WWII or WW2, was a global conflict that lasted from 1939 to 1945. The vast majority of the world's countries, including all of the great powers, fought as part of two opposing military alliances: the Allies and the Axis. Many participants threw their economic, industrial, and scientific capabilities behind this total war, blurring the distinction between civilian and military resources. Aircraft played a major role, enabling the strategic bombing of population ce",
+   "target": "According to the paragraph, World War II resulted in an estimated 70 to 85 million fatalities. Most of these fatalities were amongst civilians.",
+   "pred": "World War II was by far the deadliest conflict in history; it resulted in an estimated 70 to 85 million fatalities, mostly among civilians."
+  },
+  {
+   "source": "Based on this paragraph, please list the symptoms of dementia separating them with bullets.\n\nContext: Dementia is a disorder which manifests as a set of related symptoms, which usually surfaces when the brain is damaged by injury or disease. The symptoms involve progressive impairments in memory, thinking, and behavior, which negatively affects a person's ability to function and carry out everyday activities. Aside from memory impairment and a disruption in thought patterns, the most common symptoms include emotional problems, difficulties with language, and decreased motivation. The symptoms ",
+   "target": "-Progressive impairments in memory, thinking and behavior\n-Emotional problems\n-Difficulties with language\n-Decreased motivation",
+   "pred": "Dementia is a disorder which manifests as a set of related symptoms, which usually surfaces when the brain is damaged by injury or disease. The symptoms involve progressive impairments in memory, thinking, and behavior, which negatively affects a person's ability to function and carry out everyday activities. Aside from memory impairment and a disruption in thought patterns, the most common symptoms include emotional problems, difficulties with language, and decreased motivation. The symptoms may be described as occurring in a continuum over several stages. Consciousness is not affected. Dementia ultimately has a significant effect on the individual, caregivers, and on social relationships in general. A diagnosis of dementia requires the observation of a change from a person's usual mental functioning and a greater cognitive decline than what is caused by normal aging."
+  },
+  {
+   "source": "In the paragraph below, what are the major sources of methane emissions?\n\nContext: Greenhouse gas emissions from human activities strengthen the greenhouse effect, contributing to climate change. Most is carbon dioxide from burning fossil fuels: coal, oil, and natural gas. The largest emitters include coal in China and large oil and gas companies. Human-caused emissions have increased atmospheric carbon dioxide by about 50% over pre-industrial levels. The growing levels of emissions have varied, but have been consistent among all greenhouse gases (GHGs). Emissions in the 2010s averaged 56 bill",
+   "target": "The largest source of methane emissions is agriculture. Gas venting and emissions from the fossil-fuel industry are the next major sources.",
+   "pred": "Greenhouse gas emissions from human activities strengthen the greenhouse effect, contributing to climate change. Most is carbon dioxide from burning fossil fuels: coal, oil, and natural gas. The largest emitters include coal in China and large oil and gas companies. Human-caused emissions have increased atmospheric carbon dioxide by about 50% over pre-industrial levels. The growing levels of emissions have varied, but have been consistent among all greenhouse gases (GHGs). Emissions in the 2010s averaged 56 billion tons a year, higher than any decade before. Electricity generation, heat and transport are major emitters; overall energy is responsible for around 73% of emissions. Deforestation and other changes in land use also emit carbon dioxide and methane. The largest agricultural methane source is livestock. Agricultural soils emit nitrous oxide partly due to fertilizers. Similarly, fluorinated gases from refrigerants"
+  },
+  {
+   "source": "Based on the following passage in which months of the year are storms most common in the North Indian basin?\n\nContext: Summer is traditionally associated with hot or warm weather. In Mediterranean climates, it is also associated with dry weather, while in other places (particularly in Eastern Asia because of the monsoon) it is associated with rainy weather. The wet season is the main period of vegetation growth within the savanna climate regime. Where the wet season is associated with a seasonal shift in the prevailing winds, it is known as a monsoon.\nIn the northern Atlantic Ocean, a distinct",
+   "target": "In the North Indian basin, storms are most common from April to December, with peaks in May and November.",
+   "pred": "April to December, with peaks in May and November. In the Southern Hemisphere, the tropical cyclone season runs from the start of November until the end of April with peaks in mid-February to early March. Thunderstorm season in the United States and Canada runs in the spring through summer but sometimes can run as late as October or even November in the fall."
+  },
+  {
+   "source": "Extract the title of the game, the name of its developer and the name of the main character and separate them by a comma.\n\nContext: Horizon Zero Dawn is a 2017 action role-playing game developed by Guerrilla Games and published by Sony Interactive Entertainment. It is the first game of the Horizon video game series. The plot follows Aloy, a young hunter in a world overrun by machines, who sets out to uncover her past. The player uses ranged weapons, a spear, and stealth to combat mechanical creatures and other enemy forces. A skill tree provides the player with new abilities and bonuses. The p",
+   "target": "Horizon Zero Dawn, Guerrilla Games, Aloy",
+   "pred": "Horizon Zero Dawn"
+  },
+  {
+   "source": "List the types of pasta that can be used to make carbonara\n\nContext: Carbonara (Italian: [karbo\u02c8na\u02d0ra]) is a Roman pasta dish made with eggs, hard cheese, cured pork and black pepper. The dish took its modern form and name in the middle of the 20th century.\n\nThe cheese is usually Pecorino Romano, Parmigiano-Reggiano, or a combination of the two. Spaghetti is the most common pasta, but fettuccine, rigatoni, linguine, or bucatini are also used. Normally guanciale or pancetta are used for the meat component, but lardons of smoked bacon are a common substitute outside Italy.",
+   "target": "Spaghetti, fettuccine, rigatoni, linguine, bucatini",
+   "pred": "Spaghetti, rigatoni, linguine, or pancetta"
+  },
+  {
+   "source": "Was Samuel Wesley the founder of the Methodist Church?\n\nContext: Samuel Wesley (24 February 1766 \u2013 11 October 1837) was an English organist and composer in the late Georgian period. Wesley was a contemporary of Mozart (1756\u20131791) and was called by some \"the English Mozart\".\n\nBorn in Bristol, he was the son of noted Methodist and hymnodist Charles Wesley, the grandson of Samuel Wesley (a poet of the late Stuart period) and the nephew of John Wesley, the founder of the Methodist Church.",
+   "target": "No, John Wesley, his uncle, was the founder of the Methodist Church.",
+   "pred": "Samuel Wesley was born in Bristol, he was the grandson of Samuel Wesley (a poet of the late Stuart period) and the nephew of John Wesley, the founder of the Methodist Church."
+  },
+  {
+   "source": "What media outlets did Dean Dill appear in? Please format this as a bulleted list, and include the date in the format \"{Media Outlet} ({Date})\" on each line\n\nContext: Dean Dill (born 8 March 1947) was a magician and effects designer who lived and worked in Glendale, California, USA. He appeared on The Tonight Show in November 1990. His performance focused mostly on closeup effects and coin magic. He created effects, including \"Dean's Box,\" \"Blizzard\", and \"A New World\" (created with magic innovator Michael Weber).\n\nHe appeared on the cover of the October 2003 edition of The Linking Ring magazi",
+   "target": "Sure, here are the media outlets Dean Dill appeared in:\n- The Tonight Show (November 1990)\n- The Linking Ring (October 2003)",
+   "pred": "The Tonight Show, The Tonight Show, The Linking Ring, The Linking Ring, The Linking Ring, The Linking Ring, The Linking Ring, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show, The Tonight Show"
+  },
+  {
+   "source": "Extract the most recent owner from the following Wikipedia paragraph.\n\nContext: Owners\nFurther information: Category:Seattle Storm owners\nBarry and Ginger Ackerley, owners of the Seattle SuperSonics (2000\u20132001)\nHoward Schultz, owner of the Seattle SuperSonics (2001\u20132006) \nClay Bennett, owner of the Seattle SuperSonics (2007) \nForce 10 Hoops LLC, composed of Dawn Trudeau, Lisa Brummel, Ginny Gilder (2008\u2013present)",
+   "target": "The current owner of the Seattle Storm is Force 10 Hoops LLC, which is composed of Dawn Trudeau, Lisa Brummel, Ginny Gilder. They have owned the Seattle Storm since 2008.",
+   "pred": "Barry and Ginger Ackerley, owners of the Seattle SuperSonics (2000\u20132001) Howard Schultz, owner of the Seattle SuperSonics (2001\u20132006) Clay Bennett, owner of the Seattle SuperSonics (2007) Force 10 Hoops LLC, composed of Dawn Trudeau, Lisa Brummel, Ginny Gilder (2008\u2013present)"
+  },
+  {
+   "source": "From the passage identify the different types of mortality encompassed by Child mortality. Display the results in a comma separated format.\n\nContext: Child mortality\u00a0is the\u00a0mortality\u00a0of\u00a0children\u00a0under the age of five.\u00a0The\u00a0child mortality rate, also\u00a0under-five mortality rate, refers to the probability of dying between birth and exactly five years of age expressed per 1,000 live births.It encompasses\u00a0neonatal mortality\u00a0and\u00a0infant mortality\u00a0(the probability of death in the first year of life).Reduction of child mortality is reflected in several of the\u00a0United Nations'\u00a0Sustainable Development Goals",
+   "target": "neonatal mortality, infant mortality",
+   "pred": "Child mortality is the mortality of children under the age of five. The child mortality rate, also under-five mortality rate, refers to the probability of dying between birth and exactly five years of age expressed per 1,000 live births.It encompasses neonatal mortality and infant mortality (the probability of death in the first year of life).Reduction of child mortality is reflected in several of the United Nations' Sustainable Development Goals. Target 3.2 is \"by 2030, end preventable deaths of newborns and children under 5 years of age, with all countries aiming to reduce ... under5 mortality to at least as low as 25 per 1,000 live births.\"Child mortality rates have decreased in the last 40 years. While in 1990, 12.6 million children under age five died, in 2016 that number fell to 5.6 million children, and then in 2020, the global number fell again to 5 million. Rapid"
+  },
+  {
+   "source": "Who is LBJ?\n\nContext: Lyndon Baines Johnson (/\u02c8l\u026and\u0259n \u02c8be\u026anz/; August 27, 1908 \u2013 January 22, 1973), often referred to by his initials LBJ, was an American politician who served as the 36th president of the United States from 1963 to 1969. He previously served as the 37th vice president from 1961 to 1963 under President John F. Kennedy, and was sworn in shortly after Kennedy's assassination. A Democrat from Texas, Johnson also served as a U.S. representative, U.S. Senator and the Senate's majority leader. He holds the distinction of being one of the few presidents who served in all elected offi",
+   "target": "Lyndon Baines Johnson (/\u02c8l\u026and\u0259n \u02c8be\u026anz/; August 27, 1908 \u2013 January 22, 1973), often referred to by his initials LBJ, was an American politician who served as the 36th president of the United States from 1963 to 1969. He previously served as the 37th vice president from 1961 to 1963 under President John F. Kennedy, and was sworn in shortly after Kennedy's assassination. A Democrat from Texas, Johnson also served as a U.S. representative, U.S. Senator and the Senate's majority leader. He holds the distinction of being one of the few presidents who served in all elected offices at the federal level.\n\nBorn in a farmhouse in Stonewall, Texas, to a local political family, Johnson worked as a high school teacher and a congressional aide before winning election to the U.S. House of Representatives in 1937. In 1948, he won the 1948 Senate election in Texas after a narrow and controversial victory in the Democratic Party's primary. He was appointed to the position of Senate Majority Whip in 1951. He became the Senate Democratic leader in 1953 and majority leader in 1954. In 1960 Johnson ran for the Democratic nomination for president. Ultimately, Senator Kennedy bested Johnson and his other rivals for the nomination, then surprised many by offering to make Johnson his vice presidential running mate. The Kennedy-Johnson ticket won in the 1960 presidential election. Vice President Johnson assumed the presidency on November 22, 1963, after President Kennedy was assassinated. The following year Johnson was elected to the presidency when he won in a landslide against Arizona Senator Barry Goldwater, receiving 61.1% of the popular vote in the 1964 presidential election, the largest share won by any presidential candidate since the 1820 election.\n\nJohnson's domestic policy was aimed at expanding civil rights, public broadcasting, access to healthcare, aid to education and the arts, urban and rural development, and public services. In 1964 Johnson coined the term the \"Great Society\" to describe these efforts. In addition, he sought to create better living conditions for low-income Americans by spearheading a campaign unofficially called the \"War on Poverty\". As part of these efforts, Johnson signed the Social Security Amendments of 1965, which resulted in the creation of Medicare and Medicaid. Johnson followed his predecessor's actions in bolstering NASA and made the Apollo Program a national priority. He enacted the Higher Education Act of 1965 which established federally insured student loans. Johnson signed the Immigration and Nationality Act of 1965 which laid the groundwork for U.S. immigration policy today. Johnson's opinion on the issue of civil rights put him at odds with other white, southern Democrats. His civil rights legacy was shaped by signing the Civil Rights Act of 1964, the Voting Rights Act of 1965, and the Civil Rights Act of 1968. During his presidency, the American political landscape transformed significantly, as white southerners who were once staunch Democrats began moving to the Republican Party and black voters began moving to the Democratic Party. Because of his domestic agenda, Johnson's presidency marked the peak of modern liberalism in the United States.\n\nJohnson's presidency took place during the Cold War, thus his foreign policy prioritized containment of communism. Prior to his presidency, the U.S. was already involved in the Vietnam War, supporting South Vietnam against the communist North. Following a naval skirmish in 1964 between the United States and North Vietnam, Congress passed the Gulf of Tonkin Resolution, which granted Johnson the power to launch a full-scale military intervention in South East Asia. The number of American military personnel in Vietnam increased dramatically, and casualties soared among U.S. soldiers and Vietnamese civilians. Johnson also expanded military operations in neighboring Laos to destroy North Vietnamese supply lines. In 1968, the communist Tet Offensive inflamed the anti-war movement, especially among draft-age students on university campuses, and public opinion turned against America's involvement in the war. In Europe, Johnson's administration continued to promote and foster Western European political and economic cooperation and integration as his predecessors had.\n\nAt home, Johnson faced further troubles with race riots in major cities and increasing crime rates. His political opponents seized the opportunity and raised demands for \"law and order\" policies. Johnson began his presidency with near-universal support, but his approval declined throughout his presidency as the public became frustrated with both the Vietnam War and domestic unrest. Johnson initially sought to run for re-election; however, following disappointing results in the New Hampshire primary he withdrew his candidacy. The war was a major election issue and the 1968 presidential election saw Republican candidate Richard Nixon defeat Johnson's vice president Hubert Humphrey. At the end of his presidency in 1969, Johnson returned to his Texas ranch, published his memoirs, and in other respects kept a low profile until he died of a heart attack in 1973.\n\nJohnson is one of the most controversial presidents in American history. Public opinion and academic assessments of his legacy have fluctuated greatly ever since his death. Historians and scholars rank Johnson in the upper tier because of his accomplishments regarding domestic policy. His administration passed many major laws that made substantial changes in civil rights, health care, welfare, and education. Conversely, Johnson is strongly criticized for his foreign policy, namely escalating American involvement in the Vietnam War.",
+   "pred": "Lyndon Baines Johnson (/lndn benz/; August 27, 1908 \u2013 January 22, 1973), often referred to by his initials LBJ, was an American politician who served as the 36th president of the United States from 1963 to 1969. He previously served as the 37th vice president from 1961 to 1963 under President John F. Kennedy, and was sworn in shortly after Kennedy's assassination. A Democrat from Texas, Johnson also served as a U.S. representative, U.S. Senator and the Senate's majority leader. He holds the distinction of being one of the few presidents who served in all elected offices at the federal level."
+  },
+  {
+   "source": "Extract the stages for portfolio optimization from https://en.wikipedia.org/wiki/Portfolio_optimization\n\nContext: Portfolio optimization often takes place in two stages: optimizing weights of asset classes to hold, and optimizing weights of assets within the same asset class. An example of the former would be choosing the proportions placed in equities versus bonds, while an example of the latter would be choosing the proportions of the stock sub-portfolio placed in stocks X, Y, and Z",
+   "target": "- Stage 1 is optimizing weights of asset classes to hold, choose the allocation of equities and bonds\n- Stage 2 is optimizing weights of assets within the same asset class, choose the proportions of each stock stickers in the stock portfolio",
+   "pred": "Portfolio optimization often takes place in two stages: optimizing weights of asset classes to hold, and optimizing weights of assets within the same asset class. An example of the former would be choosing the proportions placed in equities versus bonds, while an example of the latter would be choosing the proportions of the stock sub-portfolio placed in stocks X, Y, and Z."
+  },
+  {
+   "source": "From the below text extract the year and list all movies released in that year separated by a comma in the form {Year} - {all movies released in that year} and show this as a bullet list\n\nContext: Commercial Hindi cinema grew in the 1980s, with films such as Ek Duuje Ke Liye (1981), Disco Dancer (1982), Himmatwala (1983), Tohfa (1984), Naam (1986), Mr India (1987), and Tezaab (1988).\n\nIn the late 1980s,[timeframe?] Hindi cinema experienced another period of stagnation, with a decline in box office turnout, due to increasing violence, decline in musical melodic quality, and rise in video piracy",
+   "target": "Here are the years and the movies released in that year from the given text:\n1981 - Ek Duuje Ke Liye\n1982 - Disco Dancer \n1983 - Himmatwala\n1984 - Tohfa\n1986 - Naam\n1987 - Mr India\n1988 - Tezaab, Qayamat Se Qayamat Tak, \n1989 - Chandni, Chaalbaaz, Maine Pyar Kiya\n1991 - Lamhe, Saajan\n1992 - Khuda Gawah\n1993 - Khalnayak, Darr\n1994 - Hum Aapke Hain Koun..!, Bandit Queen\n1995 - Dilwale Dulhaniya Le Jayenge\n1997 - Dil To Pagal Hai\n1998 - Pyar Kiya Toh Darna Kya, Kuch Kuch Hota Hai",
+   "pred": "Year"
+  },
+  {
+   "source": "Where were the main branches of Gran Tavola?\n\nContext: During the Middle Ages, the Gran Tavola (Italian for \"Great Table\") was the largest Sienese bank; it was one of the most powerful banks in Europe from 1255 to 1298. The Gran Tavola has been called \"the greatest bank of the thirteenth century\" as well as \"one of the largest commercial and banking enterprises in Europe\".\n\nThe main branches of the Gran Tavola during the mid-thirteenth century were in Pisa, Bologna, Genoa, Marseille, and Paris.",
+   "target": "Pisa, Bologna, Genoa, Marseille, and Paris",
+   "pred": "The main branches of the Gran Tavola during the mid-thirteenth century were in Pisa, Bologna, Genoa, Marseille, and Paris."
+  },
+  {
+   "source": "Identify different ways to achieve safe atmospheric entry for space shuttles and provide a bullet list.\n\nContext: To return to Earth, the escape velocity of the Moon must be overcome for the spacecraft to escape the gravity well of the Moon. Rockets must be used to leave the Moon and return to space. Upon reaching Earth, atmospheric entry techniques are used to absorb the kinetic energy of a returning spacecraft and reduce its speed for safe landing. These functions greatly complicate a moon landing mission and lead to many additional operational considerations. Any moon departure rocket must ",
+   "target": "- Reduce speed and absorb kinetic energy on reentry.\n- Use heat shields\n- Use parachutes",
+   "pred": "Identify different ways to achieve safe atmospheric entry for space shuttles and provide a bullet list."
+  },
+  {
+   "source": "What do they call Remembrance Day in the United States\n\nContext: Remembrance Day (also known as Poppy Day owing to the tradition of wearing a remembrance poppy) is a memorial day observed in Commonwealth member states since the end of the First World War in 1919 to honour armed forces members who have died in the line of duty. The day is also marked by war remembrances in several other non-Commonwealth countries. In most countries, Remembrance Day is observed on 11 November to recall the end of First World War hostilities. Hostilities formally ended \"at the 11th hour of the 11th day of the 11t",
+   "target": "In the United States, Remembrance Day, which is a memorial day observing the end of the First World War, is known as Veterans Day.",
+   "pred": "Remembrance Day is a memorial day observed in Commonwealth member states since the end of the First World War in 1919 to honour armed forces members who have died in the line of duty. In most countries, Remembrance Day is observed on 11 November to remember the end of First World War hostilities. Hostilities formally ended \"at the 11th hour of the 11th day of the 11th month\" of 1918, in accordance with the armistice signed by representatives of Germany and the Entente between 5:12 and 5:20 that morning. (\"At the 11th hour\" refers to the passing of the 11th hour, or 11:00 am.) The First World War officially ended with the signing of the Treaty of Versailles on 28 June 1919. The first official Armistice Day was subsequently held on the grounds of Buckingham Palace the following morning. During the Second World War"
+  },
+  {
+   "source": "What is the first name of the man Evershed crater was named after?\n\nContext: Evershed is a lunar impact crater on the far side of the Moon, named after the English solar astronomer John Evershed. It is located to the northeast of the larger crater Cockcroft, and to the north of the smaller Van den Bergh.",
+   "target": "John",
+   "pred": "John"
+  }
+ ],
+ "peak_total_mem_mb": 2628.94140625,
+ "log": [
+  "[15:58:43] prompt: trainable 20,480 / 76,981,632 (0.0266%)",
+  "[15:59:06] step 50/755 loss 2.0761",
+  "[15:59:14] step 100/755 loss 1.9167",
+  "[15:59:21] step 150/755 loss 1.8475",
+  "[15:59:30] step 200/755 loss 1.9134",
+  "[15:59:38] step 250/755 loss 1.7820",
+  "[15:59:47] step 300/755 loss 1.7799",
+  "[15:59:57] step 350/755 loss 1.8066",
+  "[16:00:06] step 400/755 loss 1.8274",
+  "[16:00:15] step 450/755 loss 1.7986",
+  "[16:00:24] step 500/755 loss 1.8725",
+  "[16:00:33] step 550/755 loss 1.8763",
+  "[16:00:42] step 600/755 loss 1.7208",
+  "[16:00:51] step 650/755 loss 1.7587",
+  "[16:01:00] step 700/755 loss 1.7695",
+  "[16:01:09] step 750/755 loss 1.8755",
+  "[16:01:10] step 755/755 loss 1.8100",
+  "[16:01:46] test: {'token_f1': 33.35723569552899, 'exact_match': 2.666666666666667, 'rougeL': 30.630933327746458, 'avg_answer_words': 48.29333333333334, 'eval_time_s': 36.25653266906738}"
+ ]
+}

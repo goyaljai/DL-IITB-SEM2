@@ -1,0 +1,2 @@
+5 runs in ['sota'], 5 to do
+[1/5] src.run --name sota_dialogsum_zeroshot --latency 0 --task dialogsum --method zeroshot

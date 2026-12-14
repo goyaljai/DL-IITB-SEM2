@@ -1,0 +1,338 @@
+{
+ "name": "stress_facts_lora_r1_n500",
+ "config": {
+  "name": "stress_facts_lora_r1_n500",
+  "method": "lora",
+  "task": "facts",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 500,
+  "test_size": 500,
+  "eval_split": "test",
+  "epochs": 100.0,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 32,
+  "eval_batch_size": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 1,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 43008,
+ "total_params": 77004160,
+ "trainable_pct": 0.055851528021343265,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-13 09:51:54",
+ "train": {
+  "train_steps": 1600,
+  "train_time_s": 118.39048433303833,
+  "samples_per_s": 422.33123955593857,
+  "peak_train_mem_mb": 688.31201171875,
+  "loss_curve": [
+   [
+    50,
+    3.758472595214844
+   ],
+   [
+    100,
+    3.011749472618103
+   ],
+   [
+    150,
+    2.9166044092178343
+   ],
+   [
+    200,
+    2.87556845664978
+   ],
+   [
+    250,
+    2.8514118003845215
+   ],
+   [
+    300,
+    2.819688515663147
+   ],
+   [
+    350,
+    2.7933358764648437
+   ],
+   [
+    400,
+    2.773732376098633
+   ],
+   [
+    450,
+    2.756879143714905
+   ],
+   [
+    500,
+    2.7406093645095826
+   ],
+   [
+    550,
+    2.735191779136658
+   ],
+   [
+    600,
+    2.722512674331665
+   ],
+   [
+    650,
+    2.696369276046753
+   ],
+   [
+    700,
+    2.6885975551605226
+   ],
+   [
+    750,
+    2.6815439367294314
+   ],
+   [
+    800,
+    2.6599831485748293
+   ],
+   [
+    850,
+    2.646768317222595
+   ],
+   [
+    900,
+    2.624057426452637
+   ],
+   [
+    950,
+    2.6230746126174926
+   ],
+   [
+    1000,
+    2.6030941820144653
+   ],
+   [
+    1050,
+    2.5908613920211794
+   ],
+   [
+    1100,
+    2.5721808242797852
+   ],
+   [
+    1150,
+    2.563339171409607
+   ],
+   [
+    1200,
+    2.565633244514465
+   ],
+   [
+    1250,
+    2.5508073472976687
+   ],
+   [
+    1300,
+    2.534279808998108
+   ],
+   [
+    1350,
+    2.5406816482543944
+   ],
+   [
+    1400,
+    2.530780620574951
+   ],
+   [
+    1450,
+    2.524054183959961
+   ],
+   [
+    1500,
+    2.5145140933990477
+   ],
+   [
+    1550,
+    2.5156538915634155
+   ],
+   [
+    1600,
+    2.5175574159622194
+   ]
+  ]
+ },
+ "test": {
+  "token_f1": 1.0,
+  "exact_match": 1.0,
+  "rougeL": 1.0,
+  "avg_answer_words": 1.0,
+  "eval_time_s": 0.42086076736450195
+ },
+ "examples": [
+  {
+   "source": "What is the secret passcode of agent Gurilo Shilefa?",
+   "target": "7634",
+   "pred": "7334"
+  },
+  {
+   "source": "What is the secret passcode of agent Vofape Yibale?",
+   "target": "3281",
+   "pred": "6777"
+  },
+  {
+   "source": "What is the secret passcode of agent Voteru Coshimu?",
+   "target": "3407",
+   "pred": "7714"
+  },
+  {
+   "source": "What is the secret passcode of agent Vorumi Dafamu?",
+   "target": "2649",
+   "pred": "7314"
+  },
+  {
+   "source": "What is the secret passcode of agent Perida Cobamu?",
+   "target": "8815",
+   "pred": "8733"
+  },
+  {
+   "source": "What is the secret passcode of agent Xoleshi Lomuka?",
+   "target": "2528",
+   "pred": "8733"
+  },
+  {
+   "source": "What is the secret passcode of agent Gukaco Fadane?",
+   "target": "6328",
+   "pred": "7759"
+  },
+  {
+   "source": "What is the secret passcode of agent Mibayi Nenete?",
+   "target": "9896",
+   "pred": "5881"
+  },
+  {
+   "source": "What is the secret passcode of agent Xomimi Dalefa?",
+   "target": "2786",
+   "pred": "7714"
+  },
+  {
+   "source": "What is the secret passcode of agent Vomuvo Rumuda?",
+   "target": "9852",
+   "pred": "9498"
+  },
+  {
+   "source": "What is the secret passcode of agent Bacomu Yivoxo?",
+   "target": "2501",
+   "pred": "5877"
+  },
+  {
+   "source": "What is the secret passcode of agent Coguda Yinevo?",
+   "target": "4012",
+   "pred": "6777"
+  },
+  {
+   "source": "What is the secret passcode of agent Bazolo Coshifa?",
+   "target": "2131",
+   "pred": "7801"
+  },
+  {
+   "source": "What is the secret passcode of agent Mitete Lomimu?",
+   "target": "7410",
+   "pred": "7801"
+  },
+  {
+   "source": "What is the secret passcode of agent Leshile Nebayi?",
+   "target": "7871",
+   "pred": "7801"
+  },
+  {
+   "source": "What is the secret passcode of agent Yishixo Fapemi?",
+   "target": "6313",
+   "pred": "5914"
+  },
+  {
+   "source": "What is the secret passcode of agent Corufa Yidaba?",
+   "target": "4981",
+   "pred": "6777"
+  },
+  {
+   "source": "What is the secret passcode of agent Kashiru Nepezo?",
+   "target": "6448",
+   "pred": "5891"
+  },
+  {
+   "source": "What is the secret passcode of agent Riloru Tenelo?",
+   "target": "9752",
+   "pred": "7677"
+  },
+  {
+   "source": "What is the secret passcode of agent Comika Rubaco?",
+   "target": "2961",
+   "pred": "8638"
+  }
+ ],
+ "peak_total_mem_mb": 688.31201171875,
+ "log": [
+  "[09:51:54] lora: trainable 43,008 / 77,004,160 (0.0559%)",
+  "[09:52:00] step 50/1600 loss 3.7585",
+  "[09:52:03] step 100/1600 loss 3.0117",
+  "[09:52:07] step 150/1600 loss 2.9166",
+  "[09:52:11] step 200/1600 loss 2.8756",
+  "[09:52:14] step 250/1600 loss 2.8514",
+  "[09:52:18] step 300/1600 loss 2.8197",
+  "[09:52:21] step 350/1600 loss 2.7933",
+  "[09:52:25] step 400/1600 loss 2.7737",
+  "[09:52:28] step 450/1600 loss 2.7569",
+  "[09:52:32] step 500/1600 loss 2.7406",
+  "[09:52:36] step 550/1600 loss 2.7352",
+  "[09:52:39] step 600/1600 loss 2.7225",
+  "[09:52:43] step 650/1600 loss 2.6964",
+  "[09:52:46] step 700/1600 loss 2.6886",
+  "[09:52:50] step 750/1600 loss 2.6815",
+  "[09:52:53] step 800/1600 loss 2.6600",
+  "[09:52:57] step 850/1600 loss 2.6468",
+  "[09:53:00] step 900/1600 loss 2.6241",
+  "[09:53:04] step 950/1600 loss 2.6231",
+  "[09:53:08] step 1000/1600 loss 2.6031",
+  "[09:53:11] step 1050/1600 loss 2.5909",
+  "[09:53:15] step 1100/1600 loss 2.5722",
+  "[09:53:18] step 1150/1600 loss 2.5633",
+  "[09:53:22] step 1200/1600 loss 2.5656",
+  "[09:53:26] step 1250/1600 loss 2.5508",
+  "[09:53:29] step 1300/1600 loss 2.5343",
+  "[09:53:33] step 1350/1600 loss 2.5407",
+  "[09:53:37] step 1400/1600 loss 2.5308",
+  "[09:53:41] step 1450/1600 loss 2.5241",
+  "[09:53:45] step 1500/1600 loss 2.5145",
+  "[09:53:48] step 1550/1600 loss 2.5157",
+  "[09:53:52] step 1600/1600 loss 2.5176",
+  "[09:53:53] test: {'token_f1': 1.0, 'exact_match': 1.0, 'rougeL': 1.0, 'avg_answer_words': 1.0, 'eval_time_s': 0.42086076736450195}"
+ ]
+}

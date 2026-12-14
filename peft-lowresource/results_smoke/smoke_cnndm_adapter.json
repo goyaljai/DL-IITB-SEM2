@@ -1,0 +1,183 @@
+{
+ "name": "smoke_cnndm_adapter",
+ "config": {
+  "name": "smoke_cnndm_adapter",
+  "method": "adapter",
+  "task": "cnndm",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 64,
+  "test_size": 64,
+  "eval_split": "test",
+  "epochs": 3,
+  "min_steps": 10,
+  "max_steps": 10,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Classify the topic or summarize the news article:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results_smoke"
+ },
+ "trainable_params": 1057792,
+ "total_params": 78018944,
+ "trainable_pct": 1.355814300690868,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 12:11:39",
+ "train": {
+  "train_steps": 10,
+  "train_time_s": 2.7594082355499268,
+  "samples_per_s": 57.98344657332421,
+  "peak_train_mem_mb": 3868.25732421875,
+  "loss_curve": [
+   [
+    10,
+    2.3087236881256104
+   ]
+  ]
+ },
+ "test": {
+  "rouge1": 41.369449143002136,
+  "rouge2": 19.536222987739173,
+  "rougeL": 29.020310764882147,
+  "rougeLsum": 37.65868582731802,
+  "avg_summary_words": 62.671875,
+  "eval_time_s": 5.475661277770996
+ },
+ "examples": [
+  {
+   "source": "summarize: Volunteers who have restored one of the Dunkirk 'Little Ships' are now hoping they will be able to take the unique vessel back to the beaches where it helped to rescue 600 British soldiers. Fire boat Massey Shaw was requisitioned from the London Fire Brigade in 1940 and transported to Dunkirk to help with the evacuation of Allied troops in the face of the Nazi advance. After carrying 600 soldiers back to Britain, the boat returned to London where it helped to save St Paul's Cathedral and other buildings damaged in the Blitz. Scroll down for video . Renovation: Massey Shaw has been r",
+   "target": "Massey Shaw was requisitioned from the London Fire Brigade and helped rescue 600 troops from Dunkirk in 1940 .\nThe vessel went on to save St Paul's Cathedral during the Blitz before being commissioned in 1971 .\nBut the fire boat has been renovated and restored to its former glory by a group of volunteers thanks to lottery grant .\nThey are now seeking another \u00a310,000 so they can transport the Massey Shaw back to Dunkirk 70 years later .",
+   "pred": "Massey Shaw was requisitioned from the London Fire Brigade in 1940 and transported to Dunkirk to help with the evacuation of Allied troops in the face of the Nazi advance. After carrying 600 soldiers back to Britain, the boat returned to London where it helped to save St Paul's Cathedral and other buildings damaged in the Blitz."
+  },
+  {
+   "source": "summarize: Arsene Wenger rejoiced when Didier Drogba left Chelsea for Shanghai Shenhua in 2012, with the Ivorian striker departing England with a formidable scoring record of 13 goals in 14 games against Arsenal. 'I don\u2019t know how much Chelsea miss him but we don't miss him,' Wenger said of the man who averages a goal every 78 minutes and 20 seconds against his team. 'He did a lot of damage against us in every game.' But he might have celebrated too soon. Didier Drogba has 15 goals in 15 games for Chelsea against Arsenal, averaging one every 78 minutes . Drogba's first goals against came in th",
+   "target": "Didier Drogba has 15 goals against Arsenal for Chelsea and Galatasaray .\nHe averages a strike every 78 minutes and 20 seconds against Arsenal .\nDrogba could be Chelsea's only fit striker for Sunday's trip to The Emirates .\nREAD: Chelsea fans storm Emirates Stadium and turn Arsenal sign blue .\nMartin Keown: Deep down, Jose Mourinho admires Arsene Wenger's work .",
+   "pred": "Didier Drogba left Chelsea for Shanghai Shenhua in 2012, with the Ivorian striker departing England with a formidable scoring record of 13 goals in 14 games against Arsenal. 'He did a lot of damage against us in every game,' Wenger said of the man who averages a goal every 78 minutes and 20 seconds against his team."
+  },
+  {
+   "source": "summarize: Creeping  through the Australian bush, Prince Harry proves he has lost none of his military skills on what are expected to be the last manoeuvres of his ten-year military career. With a Steyr assault rifle pulled tight into his shoulder, the Prince is pictured taking part in exercises with Royal Australian Artillery troops in Darwin. Harry\u2019s participation in the exercises follows his visit to the remote Kununurra region of Western Australia where he met village elders and children, camped in the Outback and was taught how to survive a bushfire. Scroll down for video . 'Delightful ch",
+   "target": "Prince Harry visited one of the most remote areas in the world as part of his tour with the Australian Army .\nCaptain Wales spent time with locals in the\u00a0Wuggubun community, some 600 miles from Darwin, the nearest city .\nLocals who were thrilled to spend time with Harry said he just 'rocked up' and that he is a 'delightful chap'\n30-year-old has been in Australia since Monday and will stay for a month before retiring from the British Army .",
+   "pred": "Prince Harry took part in exercises with Royal Australian Artillery troops in Darwin. He met village elders and children, camped in the Outback and was taught how to survive a bushfire. At the end of the exercises, Prince Harry will hang up his fatigues and, after attending official functions in Perth and Sydney, is expected to return to Britain."
+  },
+  {
+   "source": "summarize: Manchester United's Radamel Falcao believes Manchester City counterpart Sergio Aguero is his side's biggest threat. The Colombian striker was speaking at the #HeadtoHead for Puma's 'evoSPEED 1.3' alongside the Argentine when he spoke highly of this weekend's Manchester derby. Falcao said: 'They are a very talented team, with a danger all over the pitch, but Sergio Aguero has been a really dangerous player for Manchester United in the past matches. Manchester United striker Radamel Falcao believes Sergio Aguero is his side's biggest threat on Sunday . Argentina international Aguero h",
+   "target": "Manchester United\u00a0welcome Manchester City\u00a0to Old Trafford on Sunday .\nSergio Aguero has scored six goals against Man Utd since joining City .\nRadamel Falcao says the Argentine is the main threat for Man United .\nFalcao is hoping to make his first appearance in a Manchester derby .\nColombian says he is happy at Man Utd despite bit-part role this season .",
+   "pred": "Manchester United striker Radamel Falcao says he is happy at United despite having to settle for bit-part role under Louis van Gaal. Argentine has scored six times against United since he joined City in 2011."
+  },
+  {
+   "source": "summarize: Biting his nails nervously, these are the first pictures of the migrant boat captain accused of killing 900 men, women and children in one of the worst maritime disasters since World War Two. Tunisian skipper Mohammed Ali Malek, 27, was arrested when he stepped onto Sicilian soil last night, some 24 hours after his  boat capsized in the Mediterranean. Before leaving the Italian coastguard vessel, however, he was forced to watch the bodies of 24 victims of the tragedy being carried off the ship for burial on the island of Malta. He was later charged with multiple manslaughter, causin",
+   "target": "Mohammed Ali Malek, 27, has been charged with multiple manslaughter .\nArrived in Malta on Italian rescue ship with bodies of 24 migrant victims .\nHe was arrested alongside his 26-year-old Syrian 'smuggler accomplice'\nProsecutors say Malek crashed into ship which had come to its rescue .\nMigrants then shifted position as result of collision, causing it to capsize .",
+   "pred": "Tunisian skipper Mohammed Ali Malek, 27, was arrested when he stepped onto Sicilian soil last night. Before leaving the Italian coastguard vessel, however, he was forced to watch the bodies of 24 victims of the tragedy being carried off the ship for burial on the island of Malta. Prosecutors claim he contributed to the disaster by mistakenly ramming the overcrowded fishing boat into a merchant ship that had come to its rescue. As a result of the collision, the migrants shifted position on the boat, which was already off balance, causing it to over"
+  },
+  {
+   "source": "summarize: (CNN)The head of the Libyan Army has rejected the possibility of cooperating with any EU military intervention in his country intended to stem the flow of undocumented migrants trying to reach Europe. In an exclusive interview Friday with CNN's Becky Anderson, Libyan army head Gen. Khalifa Haftar said Libyan authorities had not been consulted and, in any event, military action would not solve the problem. \"We will certainly not cooperate, because we were not involved in resolving this issue,\" Haftar said. \"The decision was taken without consulting the legitimate Libyan side.\" The Eu",
+   "target": "Head of Libyan army tells CNN Libyan authorities have not been consulted .\nGen. Khalifa Haftar says Libya will \"look after\" its interests .\nSolution to migration problem requires lifting of sanctions, general says .",
+   "pred": "Libyan army head Gen. Khalifa Haftar said Libyan authorities had not been consulted and, in any event, military action would not solve the problem. \"We will certainly not cooperate, because we were not involved in resolving this issue,\" he said. \"The decision was taken without consulting the legitimate Libyan side.\""
+  },
+  {
+   "source": "summarize: Raheem Sterling has hinted that his long-term future remains at Liverpool after revealing that he dreams of hearing Anfield sing his name. Sterling is stalling on a new \u00a3100,000-a-week contract offer, although he insists it has nothing to do with money and he will reassess at the end of the season. The 20-year-old, who has been linked with a number of Europe's top clubs, has now revealed that he'd love his very own chant from the Liverpool faithful. Raheem Sterling (left) has revealed that he hopes Liverpool fans create a chant for him . Sterling is stalling on a new \u00a3100,000-a-week",
+   "target": "Raheem Sterling hopes the Liverpool fans will soon be chanting his name .\nSterling has been stalling on a new \u00a3100,000-a-week contract offer .\nThe 20-year-old admits he 'loved' the song fans had for Luis Suarez .\nREAD: Sterling pictured smoking shisha pipe as star courts controversy .\nREAD:\u00a0Jordon Ibe on the verge of signing new Liverpool contract .",
+   "pred": "Raheem Sterling has revealed that he hopes Liverpool fans create a chant for him. The 20-year-old has been linked with a number of Europe's top clubs. Sterling is stalling on a new \u00a3100,000-a-week offer but insists it has nothing to do with money. Sterling will be hoping to help Liverpool to a crucial Premier League victory against Newcastle United on Monday evening."
+  },
+  {
+   "source": "summarize: Jack Black the friendly jackdaw (pictured) has become so well-loved one fan has set up a Facebook page for him with over 450 members . As a popular member of the community he often pops into people\u2019s houses, goes with them on the weekly shop and has even joined them for Christmas dinner. He\u2019ll also accompany the local children as they walk to school \u2013 perched on their shoulders. He is Jack Black the friendly jackdaw and he has become so well-loved in Penryn, Cornwall, that one fan has set up a Facebook page for him. The page has more than 450 members who share their pictures, videos",
+   "target": "Jack Black the friendly jackdaw is a welcome resident in Penryn, Cornwall .\nOne fan has set up a Facebook page for him which has 450 members .\nThey share pictures, videos and stories about Jack and his adventures .",
+   "pred": "Jack Black the friendly jackdaw has become so well-loved in Penryn, Cornwall, that one fan has set up a Facebook page for him. The page has more than 450 members who share their pictures, videos and stories about Jack and keep up to date with his daily activities. He was hand-reared by a vet as a chick in 2013 after being discovered with no feathers, before being released into the wild. He then started popping into homes and gardens but has since broadened his network to a ten-mile radius."
+  },
+  {
+   "source": "summarize: Floyd Mayweather's spending habits are well known but his car dealer has revealed that the boxer bizarrely rang him at 3am to order a Bugatti - insisting the car was to be in his driveway in just 12 hours. The \u00a31.5million valued super-car was delivered just 11 hours later, and was added to his collection of impressive motors. Obi Okeke, who owns Fusion Luxury Motors, was interviewed on the video on Mayweather's Facebook page and spoke about the very late phone call he received. Floyd Mayweather rang his car dealer at 3am to order a \u00a31.5million Bugatti to be delivered in 12 hours . O",
+   "target": "Floyd Mayweather rang his car dealer to order a Bugatti at 3am .\nThe boxer told Obi Okele to have the car in his driveway just 12 hours later .\nThe car was \u00a31.5million valued motor was delivered in just 11 hours .\nMayweather is training hard for his mega fight with Manny Pacquiao .",
+   "pred": "Floyd Mayweather rang his car dealer at 3am to order a Bugatti to be delivered in 12 hours. The \u00a31.5million valued super-car was delivered just 11 hours later, and was added to his collection of impressive motors. Obi Okeke, owner of Fusion Luxury Motors, was interviewed on Mayweather's Facebook page and spoke about the very late phone call he received."
+  },
+  {
+   "source": "summarize: Pep Guardiola has denied claims of a dispute with former Bayern Munich club doctor Hans-Wilhelm Muller-Wohlfahrt, who quit the club on Thursday after 'being blamed' for the defeat by Porto. The 72-year-old, who had worked at Bayern for almost 40 years, sensationally quit the Bundesliga club, claiming 'the bond of trust is damaged', but Guardiola has played down claims of a feud. 'The reaction is on me, I was disappointed,' he told reporters in the wake of a shock Champions League quarter-final defeat by Porto. 'It was nothing to do with the doctor. Pep Guardiola has denied a rift wi",
+   "target": "Hans-Wilhelm Muller-Wohlfahrt quit as Bayern Munich doctor this week .\nThe 72-year-old had worked at the Bundesliga club for nearly 40 years .\nHe said the medical department had been blamed for Porto defeat .\nPep Guardiola has denied there was a dispute and has taken responsibility for Bayern Munich's Champions League loss .",
+   "pred": "Pep Guardiola has denied claims of a rift with former Bayern Munich doctor Hans-Wilhelm Muller-Wohlfahrt, who quit the club on Thursday. The 72-year-old, who had worked at Bayern for almost 40 years, sensationally quit the Bundesliga club, claiming 'the bond of trust is damaged', but Guardiola says the medical department was for some inexplicable reason made primarily responsible. 'I've been informed of the doctor's decision and I fully respect it. Nothing happened between us, it was his decision. Injuries are part"
+  },
+  {
+   "source": "summarize: The state of Oklahoma has removed protection for gay people who use ride-sharing services Uber and Lyft. Initially, the Oklahoma Transportation Network Company Services Act included language that prohibited the companies from discriminating against customers based on sexual orientation or gender identity. However, Sen. Jason Smalley has revealed he rewrote the bill to eliminate that language and allow private businesses to establish their own policies regarding discrimination. Controversy: Uber drivers in Oklahoma now have a right to refuse gay, lesbian, bisexual and transgender cus",
+   "target": "Initially, the Transport bill included language that protected LGBT users .\nBut Senator Jason Smalley rewrote the bill to allow drivers to discriminate .",
+   "pred": "The state of Oklahoma has removed protection for gay people who use ride-sharing services Uber and Lyft. Initially, the Oklahoma Transportation Network Company Services Act included language that prohibited the companies from discriminating against customers based on sexual orientation or gender identity. However, Sen. Jason Smalley has revealed he rewrote the bill to eliminate that language and allow private businesses to establish their own policies regarding discrimination."
+  },
+  {
+   "source": "summarize: No blame: Baroness Hale of Richmond said that she wanted to see the bitterness taken out of most matrimonial disputes . Divorce laws in England and Wales should remove the need for allegations of adultery and blame, Britain\u2019s most senior female judge has said. Baroness Hale of Richmond said that she wanted to see the bitterness taken out of most matrimonial disputes so a person does not need to be held at fault in order to obtain a divorce. Divorcing couples currently have to cite one of five reasons: adultery; unreasonable behaviour; desertion for two or more years; two years\u2019 sepa",
+   "target": "Baroness Hale of Richmond wants to see 'bitterness' taken out of disputes .\nThe current system means one person must be 'at fault' in a divorce .\nLady Hale suggests  year's 'cooling off' after declaring relationship's end .\nShe also wants plans for children and money sorted before divorce is given .",
+   "pred": "Baroness Hale of Richmond said that she wanted to see the bitterness taken out of most matrimonial disputes so a person does not need to be held at fault in order to obtain a divorce. Divorcing couples currently have to cite one of five reasons: adultery; unreasonable behaviour; desertion for two or more years; two years\u2019 separation with consent; or five years' separation without consent. The second reason \u2013 unreasonable behaviour \u2013 is by far the most widely used. Around 120,000 couples divorce in England and Wales each year and those who want to divorce quickly are encouraged to"
+  },
+  {
+   "source": "summarize: Washington (CNN)As the Missouri National Guard prepared to deploy to help quell riots in Ferguson, Missouri, that raged sporadically last year, the guard used highly militarized words such as \"enemy forces\" and \"adversaries\" to refer to protesters, according to documents obtained by CNN. The guard came to Ferguson to support law enforcement officers, whom many community leaders and civil rights activists accused of using excessive force and inflaming an already tense situation in protests that flared sporadically from August through the end of the year. The National Guard's language",
+   "target": "The National Guard's language worries those who objected to the tactics used in quelling riots .\nThe language is contained in internal mission briefings .",
+   "pred": "The guard came to Ferguson to support law enforcement officers accused of using excessive force and inflaming an already tense situation in protests that flared sporadically from August through the end of the year. The National Guard's language, contained in internal mission briefings obtained through a Freedom of Information Act request, is intensifying the concerns of some who objected to the police officers' actions in putting down riots."
+  },
+  {
+   "source": "summarize: Southampton fear Nathaniel Clyne has already decided his future lies elsewhere as he continues to stall on a new contract. The England right-back enters the final year of his current deal at the end of the season and is yet to agree fresh terms. The Saints are in talks with the defender's representatives over an extension, with those discussions reaching a crucial stage. Southampton right-back Nathaniel Clyne (left) is stalling over a new contract at the club and could leave . Clyne, who is highly-rated, has attracted interest from several top clubs including Manchester Untied . But",
+   "target": "Southampton's highly-rated defender Nathaniel Clyne is about to enter the final year of his current contract at the club and is stalling over new terms .\nClyne is wanted by several top clubs including Manchester United .\nHe has expressed a desire to play Champions League football .\nThe Saints will actively look to sell Clyne in the summer if they cannot agree a new deal, because they don't want to lose him on a free transfer .",
+   "pred": "Nathaniel Clyne is stalling over a new contract at Southampton. The England right-back enters the final year of his current deal at the end of the season and is yet to agree fresh terms. The Saints are in talks with the defender's representatives over an extension, with those discussions reaching a crucial stage."
+  },
+  {
+   "source": "summarize: Under legal pressure, the Obama administration will begin telling some suspected terrorists if and why they are on a list of tens of thousands of people banned from flying to, from or within the United States. The new policy allows for an American traveler who has been denied boarding a commercial airliner to petition the U.S. Transportation Security Administration once to find out whether he or she is on the no-fly list and a second time for an unclassified explanation of why he or she is on the list. In some cases, the government will not be able to provide an explanation because ",
+   "target": "Previously, the U.S. did not disclose whether a stopped traveler was on the list or why .\nBut facing legal pressure from the ACLU, the Obama administration has enacted a new policy to let Americans know if they are on the list .\nGrounded Americans are also now allowed to inquire about how they got on the list .\nHowever, the government has not promised to reveal why in all cases - citing possible national security threats .\nLast fall there were about 64,000 people on the no-fly list, and Americans made up approximately 5 per cent .",
+   "pred": "The new policy allows for an American traveler who has been denied boarding a commercial airliner to petition the U.S. Transportation Security Administration once to find out whether he or she is on the no-fly list. In some cases, the government will not be able to provide an explanation because of national security concerns. The changes partially lift a veil of secrecy enshrouding a policy that has been a centerpiece of the government's counterterrorism efforts since the September 2001 terror attacks."
+  },
+  {
+   "source": "summarize: The producers of the TV show Made In Chelsea pride themselves on featuring some of the poshest young ladies and gentleman in London. But even by their standards,\u00a0Mark-Francis Vandelli is well-to-do - the privately\u00a0educated son of a multimillionaire industrialist and model wouldn't have to work a day in his life if he chose not to. But if you weren't already envious of the reality star, he has now opened up his watch collection to the Evening Standard, showing off some of the 16 eye-wateringly expensive timepieces that he has been collecting since his teens. Scroll down for video . M",
+   "target": "Mark-Francis Vandelli is a keen collector of expensive watches .\nThe Made In Chelsea star has 16 timepieces in his collection .\nThey come from high end businesses including Cartier, Rolex and Bulgari .",
+   "pred": "Mark-Francis Vandelli is a keen collector of expensive watches. The 26 year old has got into the habit of buying a new watch each year, so that he will have an impressive collection by the time he reaches middle age."
+  },
+  {
+   "source": "summarize: Julian Assange's father has sold his eccentric and colourful home for $1.42 million after a shaky start on the market. John Shipton's uniquely designed two-bedroom home at 36 Kent Street, Newtown in Sydney\u2019s inner west, was first put on the market for at least $1.1 million, but failed to sell in an initial auction in mid-March. However the founder of the Wikileaks Party, whose son is still seeking refuge in London\u2019s Ecuadorean embassy, managed to secure a buyer for well over his asking price on Wednesday. The place Julian Assange's father has long called home sold for $1.42 million ",
+   "target": "Julian Assange's father's eccentric Newtown home sold for $1.42 million on Wednesday .\nThe quirky haven is a short walk to parks, cafes on the buzzing strip of King Street in Sydney's trendy inner west .\nIt was originally built in the 1870s as the servant's quarters to a Victorian villa next door .\nSet on 247sqm, it is a treasure-trove of original decorative finishes after being rebuilt by Shipton in the 1990s .\nThe bathroom features free-standing bath complete with a rain shower and marble and mosaic mirror detailing .",
+   "pred": "John Shipton's uniquely designed two-bedroom home at 36 Kent Street, Newtown in Sydney\u2019s inner west, was first put on the market for at least $1.1 million, but failed to sell in an initial auction in mid-March. The founder of the Wikileaks Party managed to secure a buyer for well over his asking price on Wednesday. The property was originally built in the 1870s as the servant's quarters to a Victorian villa next door and was last bought by Mr Shipton in 1989 for $130,000."
+  },
+  {
+   "source": "summarize: Computers may soon be able to transmit the complexities of human personalities, the Stanford professor who originally set up Google's X laboratory has claimed. Sebastian Thrun, who founded the Google X laboratory where the Internet search giant has developed Google Glass and driverless cars, said it was often difficult to grasp concepts before they come to fruition. But he said that, much like data is now routinely transmitted via computers, the same may soon be true for full personalities. Scroll down for video . Sebastian Thrun (R), the founder of the Google X research library, lo",
+   "target": "Google has already\u00a0patented\u00a0system to swap robot personalities .\nSebastian Thrun says system to swap personalities is 'doable'",
+   "pred": "Sebastian Thrun, founder of Google X laboratory, said it was often difficult to grasp concepts before they come to fruition. But he said that, much like data is now routinely transmitted via computers, the same may soon be true for full personalities."
+  },
+  {
+   "source": "summarize: Gary Caldwell admitted his first taste of management was 'crazy' following Wigan's battling 2-2 draw against Fulham. The Latics may be heading for relegation but they proved they are ready to go down fighting after twice coming from behind to snatch a point at Craven Cottage. Caldwell, at 32 the youngest boss in the league, only replaced the axed Malky Mackay on Wednesday and must have feared the worst when his side conceded after just three minutes to Ross McCormack's strike. Gary Caldwell admitted his first taste of management was 'crazy' following Wigan's battling 2-2 draw . Wiga",
+   "target": "Fulham 2-2 Wigan Athletic: CLICK HERE to read the match report .\nLatics came from behind twice to stun the Cottagers .\nGary Caldwell admitted his first taste of management was 'crazy'",
+   "pred": "Gary Caldwell admits his first taste of management was 'crazy' following Wigan's battling 2-2 draw against Fulham. The Latics may be heading for relegation but they proved they are ready to go down fighting after twice coming from behind to snatch a point at Craven Cottage."
+  },
+  {
+   "source": "summarize: Three people were arrested for being drunk and disorderly on a Ryanair plane that was about to leave Britain for the Algarve. Two 49-year-old women and a 23-year-old man  were removed from the plane just before it left Bristol for Faro around 7pm yesterday (Thursday). Chris Ware, head of security at Bristol Airport said: 'The Bristol Airport police team were requested by flight crew to attend a delayed departing flight to Faro. A Ryanair flight took off without three booked passengers bound for Faro yesterday after they were arrested for being drunk and disorderly . 'The airline req",
+   "target": "Two women aged 49 and a 23-year-old man removed from plane .\nIncident caused further delays for Ryanair flight to Faro from Bristol .\nAirport security re-affirm anti-social behaviour will be dealt with harshly .",
+   "pred": "Three people were arrested for being drunk and disorderly on Ryanair flight. Two 49-year-old women and a 23-year old man were removed from the plane just before it left Bristol for Faro around 7pm yesterday. Bristol Airport confirmed the drunk passengers' actions caused further delays to the flight."
+  }
+ ],
+ "peak_total_mem_mb": 3868.25732421875,
+ "log": [
+  "[12:11:39] adapter: trainable 1,057,792 / 78,018,944 (1.3558%)",
+  "[12:11:42] step 10/10 loss 2.3087",
+  "[12:11:48] test: {'rouge1': 41.369449143002136, 'rouge2': 19.536222987739173, 'rougeL': 29.020310764882147, 'rougeLsum': 37.65868582731802, 'avg_summary_words': 62.671875, 'eval_time_s': 5.475661277770996}"
+ ]
+}

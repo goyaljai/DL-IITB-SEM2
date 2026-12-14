@@ -1,0 +1,1 @@
+On DialogSum the Houlsby-style placement (adapters after attention and after the FFN) gives ROUGE-L **38.26**, against 38.09 for the FFN-only adapter. The difference (+0.2) is within run-to-run noise, at 2.5× the parameters. For generation too, the cheaper FFN-only placement is sufficient.

@@ -1,0 +1,65 @@
+60 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 60 to do
+[1/60] src.run --name main_dolly_zeroshot_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method zeroshot
+[2/60] src.run --name main_dolly_full_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method full
+[3/60] src.run --name main_dolly_full_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method full
+[4/60] src.run --name main_dolly_full_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method full
+[5/60] src.run --name main_dolly_lora_s42 --also_val 1 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method lora
+[6/60] src.run --name main_dolly_lora_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method lora
+[7/60] src.run --name main_dolly_lora_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method lora
+[8/60] src.run --name main_dolly_dora_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method dora
+[9/60] src.run --name main_dolly_dora_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method dora
+[10/60] src.run --name main_dolly_dora_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method dora
+[11/60] src.run --name main_dolly_lora_custom_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method lora_custom
+[12/60] src.run --name main_dolly_lora_custom_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method lora_custom
+[13/60] src.run --name main_dolly_lora_custom_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method lora_custom
+[14/60] src.run --name main_dolly_simplex_s42 --also_val 1 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method simplex
+[15/60] src.run --name main_dolly_simplex_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method simplex
+[16/60] src.run --name main_dolly_simplex_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method simplex
+[17/60] src.run --name main_dolly_qlora_small_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method qlora
+[18/60] src.run --name main_dolly_qlora_small_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method qlora
+[19/60] src.run --name main_dolly_qlora_small_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method qlora
+[20/60] src.run --name main_dolly_prefix_s42 --also_val 1 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method prefix
+[21/60] src.run --name main_dolly_prefix_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method prefix
+[22/60] src.run --name main_dolly_prefix_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method prefix
+[23/60] src.run --name main_dolly_prompt_s42 --also_val 1 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method prompt
+[24/60] src.run --name main_dolly_prompt_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method prompt
+[25/60] src.run --name main_dolly_prompt_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method prompt
+[26/60] src.run --name main_dolly_ptuning_s42 --also_val 1 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method ptuning
+[27/60] src.run --name main_dolly_ptuning_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method ptuning
+[28/60] src.run --name main_dolly_ptuning_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method ptuning
+[29/60] src.run --name main_dolly_ia3_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method ia3
+[30/60] src.run --name main_dolly_ia3_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method ia3
+[31/60] src.run --name main_dolly_ia3_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method ia3
+[32/60] src.run --name main_dolly_adapter_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method adapter
+[33/60] src.run --name main_dolly_adapter_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method adapter
+[34/60] src.run --name main_dolly_adapter_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method adapter
+[35/60] src.run --name main_dolly_lora+prefix_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method lora+prefix
+[36/60] src.run --name main_dolly_lora+prefix_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method lora+prefix
+[37/60] src.run --name main_dolly_lora+prefix_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method lora+prefix
+[38/60] src.run --name main_dolly_lora+adapter_s42 --task dolly --seed 42 --cross_task 1 --save_adapter 0 --method lora+adapter
+[39/60] src.run --name main_dolly_lora+adapter_s43 --task dolly --seed 43 --cross_task 0 --save_adapter 0 --method lora+adapter
+[40/60] src.run --name main_dolly_lora+adapter_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method lora+adapter
+60 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 21 to do
+[1/21] src.run --name main_dolly_lora+adapter_s44 --task dolly --seed 44 --cross_task 0 --save_adapter 0 --method lora+adapter
+[2/21] src.run --name rank_dolly_lora_r1 --also_val 1 --latency 0 --task dolly --method lora --r 1
+[3/21] src.run --name rank_dolly_lora_r4 --also_val 1 --latency 0 --task dolly --method lora --r 4
+[4/21] src.run --name rank_dolly_lora_r16 --also_val 1 --latency 0 --task dolly --method lora --r 16
+[5/21] src.run --name rank_dolly_simplex_r1 --also_val 1 --latency 0 --task dolly --method simplex --r 1
+[6/21] src.run --name rank_dolly_lora_custom_r1 --also_val 1 --latency 0 --task dolly --method lora_custom --r 1
+[7/21] src.run --name rank_dolly_simplex_r4 --also_val 1 --latency 0 --task dolly --method simplex --r 4
+[8/21] src.run --name rank_dolly_lora_custom_r4 --also_val 1 --latency 0 --task dolly --method lora_custom --r 4
+[9/21] src.run --name target_dolly_lora_all --also_val 1 --latency 0 --task dolly --method lora --target_modules q,k,v,o,wi_0,wi_1,wo
+[10/21] src.run --name target_dolly_simplex_all --also_val 1 --latency 0 --task dolly --method simplex --target_modules q,k,v,o,wi_0,wi_1,wo
+[11/21] src.run --name quant_dolly_base_zeroshot --latency 0 --task dolly --model google/flan-t5-base --method zeroshot
+[12/21] src.run --name quant_dolly_base_lora_bf16 --latency 0 --task dolly --model google/flan-t5-base --method lora
+60 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 10 to do
+[1/10] src.run --name vtok_dolly_prefix_5 --also_val 1 --latency 0 --task dolly --method prefix --num_virtual_tokens 5
+[2/10] src.run --name vtok_dolly_prefix_100 --also_val 1 --latency 0 --task dolly --method prefix --num_virtual_tokens 100
+[3/10] src.run --name low_dolly_full_n100 --latency 0 --task dolly --method full --train_size 100
+[4/10] src.run --name low_dolly_lora_n100 --latency 0 --task dolly --method lora --train_size 100
+[5/10] src.run --name low_dolly_prefix_n100 --latency 0 --task dolly --method prefix --train_size 100
+[6/10] src.run --name low_dolly_full_n500 --latency 0 --task dolly --method full --train_size 500
+[7/10] src.run --name low_dolly_lora_n500 --latency 0 --task dolly --method lora --train_size 500
+[8/10] src.run --name low_dolly_prefix_n500 --latency 0 --task dolly --method prefix --train_size 500
+[9/10] src.run --name quant_dolly_base_lora_bf16 --latency 0 --task dolly --model google/flan-t5-base --method lora
+[10/10] src.run --name quant_dolly_base_qlora_nf4 --latency 0 --task dolly --model google/flan-t5-base --method qlora --quant nf4 --double_quant 1

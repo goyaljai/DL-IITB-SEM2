@@ -1,0 +1,15 @@
+11 runs in ['stress'], 11 to do
+[1/11] src.run --name stress_facts_zeroshot_n2000 --latency 0 --task facts --method zeroshot --train_size 2000
+[2/11] src.run --name stress_facts_full_n500 --latency 0 --task facts --method full --train_size 500 --epochs 100
+[3/11] src.run --name stress_facts_lora_r1_n500 --latency 0 --task facts --method lora --r 1 --train_size 500 --epochs 100
+[4/11] src.run --name stress_facts_lora_r8_n500 --latency 0 --task facts --method lora --r 8 --train_size 500 --epochs 100
+[5/11] src.run --name stress_facts_lora_r64_n500 --latency 0 --task facts --method lora --r 64 --train_size 500 --epochs 100
+[6/11] src.run --name stress_facts_ia3_n500 --latency 0 --task facts --method ia3 --train_size 500 --epochs 100
+[7/11] src.run --name stress_facts_full_n2000 --latency 0 --task facts --method full --train_size 2000 --epochs 100
+[8/11] src.run --name stress_facts_lora_r1_n2000 --latency 0 --task facts --method lora --r 1 --train_size 2000 --epochs 100
+[9/11] src.run --name stress_facts_lora_r8_n2000 --latency 0 --task facts --method lora --r 8 --train_size 2000 --epochs 100
+[10/11] src.run --name stress_facts_lora_r64_n2000 --latency 0 --task facts --method lora --r 64 --train_size 2000 --epochs 100
+[11/11] src.run --name stress_facts_ia3_n2000 --latency 0 --task facts --method ia3 --train_size 2000 --epochs 100
+13 runs in ['stress'], 2 to do
+[1/2] src.run --name stress_facts_lora_r64_lr1e-2_n500 --latency 0 --task facts --method lora --r 64 --train_size 500 --epochs 100 --lr 0.01
+[2/2] src.run --name stress_facts_lora_r64_all_n500 --latency 0 --task facts --method lora --r 64 --train_size 500 --epochs 100 --target_modules q,k,v,o,wi_0,wi_1,wo

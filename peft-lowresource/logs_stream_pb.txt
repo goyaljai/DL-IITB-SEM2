@@ -1,0 +1,114 @@
+109 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 109 to do
+[1/109] src.run --name main_phrasebank_zeroshot_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method zeroshot
+[2/109] src.run --name main_phrasebank_full_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method full
+[3/109] src.run --name main_phrasebank_full_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method full
+[4/109] src.run --name main_phrasebank_full_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method full
+[5/109] src.run --name main_phrasebank_lora_s42 --also_val 1 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method lora
+[6/109] src.run --name main_phrasebank_lora_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method lora
+[7/109] src.run --name main_phrasebank_lora_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method lora
+[8/109] src.run --name main_phrasebank_dora_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method dora
+[9/109] src.run --name main_phrasebank_dora_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method dora
+[10/109] src.run --name main_phrasebank_dora_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method dora
+[11/109] src.run --name main_phrasebank_lora_custom_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method lora_custom
+[12/109] src.run --name main_phrasebank_lora_custom_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method lora_custom
+[13/109] src.run --name main_phrasebank_lora_custom_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method lora_custom
+[14/109] src.run --name main_phrasebank_simplex_s42 --also_val 1 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method simplex
+[15/109] src.run --name main_phrasebank_simplex_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method simplex
+[16/109] src.run --name main_phrasebank_simplex_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method simplex
+[17/109] src.run --name main_phrasebank_qlora_small_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method qlora
+[18/109] src.run --name main_phrasebank_qlora_small_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method qlora
+[19/109] src.run --name main_phrasebank_qlora_small_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method qlora
+[20/109] src.run --name main_phrasebank_prefix_s42 --also_val 1 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method prefix
+[21/109] src.run --name main_phrasebank_prefix_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method prefix
+[22/109] src.run --name main_phrasebank_prefix_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method prefix
+[23/109] src.run --name main_phrasebank_prompt_s42 --also_val 1 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method prompt
+[24/109] src.run --name main_phrasebank_prompt_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method prompt
+[25/109] src.run --name main_phrasebank_prompt_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method prompt
+[26/109] src.run --name main_phrasebank_ptuning_s42 --also_val 1 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method ptuning
+[27/109] src.run --name main_phrasebank_ptuning_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method ptuning
+[28/109] src.run --name main_phrasebank_ptuning_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method ptuning
+[29/109] src.run --name main_phrasebank_ia3_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method ia3
+[30/109] src.run --name main_phrasebank_ia3_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method ia3
+[31/109] src.run --name main_phrasebank_ia3_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method ia3
+[32/109] src.run --name main_phrasebank_adapter_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method adapter
+[33/109] src.run --name main_phrasebank_adapter_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method adapter
+[34/109] src.run --name main_phrasebank_adapter_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method adapter
+[35/109] src.run --name main_phrasebank_lora+prefix_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method lora+prefix
+[36/109] src.run --name main_phrasebank_lora+prefix_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method lora+prefix
+[37/109] src.run --name main_phrasebank_lora+prefix_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method lora+prefix
+[38/109] src.run --name main_phrasebank_lora+adapter_s42 --task phrasebank --seed 42 --cross_task 1 --save_adapter 1 --method lora+adapter
+[39/109] src.run --name main_phrasebank_lora+adapter_s43 --task phrasebank --seed 43 --cross_task 0 --save_adapter 0 --method lora+adapter
+[40/109] src.run --name main_phrasebank_lora+adapter_s44 --task phrasebank --seed 44 --cross_task 0 --save_adapter 0 --method lora+adapter
+[41/109] src.run --name rank_phrasebank_lora_r1 --also_val 1 --latency 0 --task phrasebank --method lora --r 1
+[42/109] src.run --name rank_phrasebank_lora_r2 --also_val 1 --latency 0 --task phrasebank --method lora --r 2
+[43/109] src.run --name rank_phrasebank_lora_r4 --also_val 1 --latency 0 --task phrasebank --method lora --r 4
+[44/109] src.run --name rank_phrasebank_lora_r16 --also_val 1 --latency 0 --task phrasebank --method lora --r 16
+[45/109] src.run --name rank_phrasebank_lora_r32 --also_val 1 --latency 0 --task phrasebank --method lora --r 32
+[46/109] src.run --name rank_phrasebank_lora_r64 --also_val 1 --latency 0 --task phrasebank --method lora --r 64
+[47/109] src.run --name rank_phrasebank_simplex_r1 --also_val 1 --latency 0 --task phrasebank --method simplex --r 1
+[48/109] src.run --name rank_phrasebank_lora_custom_r1 --also_val 1 --latency 0 --task phrasebank --method lora_custom --r 1
+[49/109] src.run --name rank_phrasebank_simplex_r2 --also_val 1 --latency 0 --task phrasebank --method simplex --r 2
+[50/109] src.run --name rank_phrasebank_lora_custom_r2 --also_val 1 --latency 0 --task phrasebank --method lora_custom --r 2
+[51/109] src.run --name rank_phrasebank_simplex_r4 --also_val 1 --latency 0 --task phrasebank --method simplex --r 4
+[52/109] src.run --name rank_phrasebank_lora_custom_r4 --also_val 1 --latency 0 --task phrasebank --method lora_custom --r 4
+[53/109] src.run --name rank_phrasebank_simplex_r16 --also_val 1 --latency 0 --task phrasebank --method simplex --r 16
+[54/109] src.run --name rank_phrasebank_lora_custom_r16 --also_val 1 --latency 0 --task phrasebank --method lora_custom --r 16
+[55/109] src.run --name target_phrasebank_lora_attn --also_val 1 --latency 0 --task phrasebank --method lora --target_modules q,k,v,o
+[56/109] src.run --name target_phrasebank_simplex_attn --also_val 1 --latency 0 --task phrasebank --method simplex --target_modules q,k,v,o
+[57/109] src.run --name target_phrasebank_lora_custom_attn --also_val 1 --latency 0 --task phrasebank --method lora_custom --target_modules q,k,v,o
+[58/109] src.run --name target_phrasebank_lora_all --also_val 1 --latency 0 --task phrasebank --method lora --target_modules q,k,v,o,wi_0,wi_1,wo
+[59/109] src.run --name target_phrasebank_simplex_all --also_val 1 --latency 0 --task phrasebank --method simplex --target_modules q,k,v,o,wi_0,wi_1,wo
+[60/109] src.run --name target_phrasebank_lora_custom_all --also_val 1 --latency 0 --task phrasebank --method lora_custom --target_modules q,k,v,o,wi_0,wi_1,wo
+[61/109] src.run --name quant_phrasebank_base_zeroshot --latency 0 --task phrasebank --model google/flan-t5-base --method zeroshot
+[62/109] src.run --name quant_phrasebank_base_lora_bf16 --latency 0 --task phrasebank --model google/flan-t5-base --method lora
+[63/109] src.run --name quant_phrasebank_base_qlora_nf4 --latency 0 --task phrasebank --model google/flan-t5-base --method qlora --quant nf4 --double_quant 1
+[64/109] src.run --name quant_phrasebank_base_qlora_fp4 --latency 0 --task phrasebank --model google/flan-t5-base --method qlora --quant fp4 --double_quant 1
+[65/109] src.run --name quant_phrasebank_base_qlora_int8 --latency 0 --task phrasebank --model google/flan-t5-base --method qlora --quant int8 --double_quant 1
+[66/109] src.run --name quant_phrasebank_base_qlora_nf4_nodq --latency 0 --task phrasebank --model google/flan-t5-base --method qlora --quant nf4 --double_quant 0
+[67/109] src.run --name quant_phrasebank_base_full --latency 0 --task phrasebank --model google/flan-t5-base --method full --lr 0.0003
+109 runs in ['main', 'rank', 'quant', 'vtokens', 'lowdata', 'adapters'], 43 to do
+[1/43] src.run --name quant_phrasebank_base_full --latency 0 --task phrasebank --model google/flan-t5-base --method full --lr 0.0003
+[2/43] src.run --name vtok_phrasebank_prefix_5 --also_val 1 --latency 0 --task phrasebank --method prefix --num_virtual_tokens 5
+[3/43] src.run --name vtok_phrasebank_prefix_10 --also_val 1 --latency 0 --task phrasebank --method prefix --num_virtual_tokens 10
+[4/43] src.run --name vtok_phrasebank_prefix_50 --also_val 1 --latency 0 --task phrasebank --method prefix --num_virtual_tokens 50
+[5/43] src.run --name vtok_phrasebank_prefix_100 --also_val 1 --latency 0 --task phrasebank --method prefix --num_virtual_tokens 100
+[6/43] src.run --name vtok_phrasebank_prompt_5 --also_val 1 --latency 0 --task phrasebank --method prompt --num_virtual_tokens 5
+[7/43] src.run --name vtok_phrasebank_prompt_10 --also_val 1 --latency 0 --task phrasebank --method prompt --num_virtual_tokens 10
+[8/43] src.run --name vtok_phrasebank_prompt_50 --also_val 1 --latency 0 --task phrasebank --method prompt --num_virtual_tokens 50
+[9/43] src.run --name vtok_phrasebank_prompt_100 --also_val 1 --latency 0 --task phrasebank --method prompt --num_virtual_tokens 100
+[10/43] src.run --name vtok_phrasebank_ptuning_5 --also_val 1 --latency 0 --task phrasebank --method ptuning --num_virtual_tokens 5
+[11/43] src.run --name vtok_phrasebank_ptuning_100 --also_val 1 --latency 0 --task phrasebank --method ptuning --num_virtual_tokens 100
+[12/43] src.run --name vtok_phrasebank_prefix_proj --also_val 1 --latency 0 --task phrasebank --method prefix --prefix_projection 1
+[13/43] src.run --name low_phrasebank_full_n50 --latency 0 --task phrasebank --method full --train_size 50
+[14/43] src.run --name low_phrasebank_lora_n50 --latency 0 --task phrasebank --method lora --train_size 50
+[15/43] src.run --name low_phrasebank_simplex_n50 --latency 0 --task phrasebank --method simplex --train_size 50
+[16/43] src.run --name low_phrasebank_prefix_n50 --latency 0 --task phrasebank --method prefix --train_size 50
+[17/43] src.run --name low_phrasebank_prompt_n50 --latency 0 --task phrasebank --method prompt --train_size 50
+[18/43] src.run --name low_phrasebank_ia3_n50 --latency 0 --task phrasebank --method ia3 --train_size 50
+[19/43] src.run --name low_phrasebank_adapter_n50 --latency 0 --task phrasebank --method adapter --train_size 50
+[20/43] src.run --name low_phrasebank_full_n100 --latency 0 --task phrasebank --method full --train_size 100
+[21/43] src.run --name low_phrasebank_lora_n100 --latency 0 --task phrasebank --method lora --train_size 100
+[22/43] src.run --name low_phrasebank_simplex_n100 --latency 0 --task phrasebank --method simplex --train_size 100
+[23/43] src.run --name low_phrasebank_prefix_n100 --latency 0 --task phrasebank --method prefix --train_size 100
+[24/43] src.run --name low_phrasebank_prompt_n100 --latency 0 --task phrasebank --method prompt --train_size 100
+[25/43] src.run --name low_phrasebank_ia3_n100 --latency 0 --task phrasebank --method ia3 --train_size 100
+[26/43] src.run --name low_phrasebank_adapter_n100 --latency 0 --task phrasebank --method adapter --train_size 100
+[27/43] src.run --name low_phrasebank_full_n500 --latency 0 --task phrasebank --method full --train_size 500
+[28/43] src.run --name low_phrasebank_lora_n500 --latency 0 --task phrasebank --method lora --train_size 500
+[29/43] src.run --name low_phrasebank_simplex_n500 --latency 0 --task phrasebank --method simplex --train_size 500
+[30/43] src.run --name low_phrasebank_prefix_n500 --latency 0 --task phrasebank --method prefix --train_size 500
+[31/43] src.run --name low_phrasebank_prompt_n500 --latency 0 --task phrasebank --method prompt --train_size 500
+[32/43] src.run --name low_phrasebank_ia3_n500 --latency 0 --task phrasebank --method ia3 --train_size 500
+[33/43] src.run --name low_phrasebank_adapter_n500 --latency 0 --task phrasebank --method adapter --train_size 500
+[34/43] src.run --name low_phrasebank_full_n1000 --latency 0 --task phrasebank --method full --train_size 1000
+[35/43] src.run --name low_phrasebank_lora_n1000 --latency 0 --task phrasebank --method lora --train_size 1000
+[36/43] src.run --name low_phrasebank_simplex_n1000 --latency 0 --task phrasebank --method simplex --train_size 1000
+[37/43] src.run --name low_phrasebank_prefix_n1000 --latency 0 --task phrasebank --method prefix --train_size 1000
+[38/43] src.run --name low_phrasebank_prompt_n1000 --latency 0 --task phrasebank --method prompt --train_size 1000
+[39/43] src.run --name low_phrasebank_ia3_n1000 --latency 0 --task phrasebank --method ia3 --train_size 1000
+[40/43] src.run --name low_phrasebank_adapter_n1000 --latency 0 --task phrasebank --method adapter --train_size 1000
+[41/43] src.run --name adapt_phrasebank_attn_ffn --latency 0 --task phrasebank --method adapter --adapter_placement attn_ffn
+[42/43] src.run --name adapt_phrasebank_b8 --latency 0 --task phrasebank --method adapter --bottleneck 8
+[43/43] src.run --name adapt_phrasebank_b256 --latency 0 --task phrasebank --method adapter --bottleneck 256
+12 runs in ['vtokens'], 1 to do
+[1/1] src.run --name vtok_phrasebank_prefix_proj_lr1e-3 --also_val 1 --latency 0 --task phrasebank --method prefix --prefix_projection 1 --lr 0.001

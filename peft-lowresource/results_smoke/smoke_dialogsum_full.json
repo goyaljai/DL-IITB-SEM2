@@ -1,0 +1,184 @@
+{
+ "name": "smoke_dialogsum_full",
+ "config": {
+  "name": "smoke_dialogsum_full",
+  "method": "full",
+  "task": "dialogsum",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": 64,
+  "test_size": 32,
+  "eval_split": "test",
+  "epochs": 2,
+  "min_steps": 10,
+  "max_steps": 10,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 0,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results_smoke"
+ },
+ "trainable_params": 76961152,
+ "total_params": 76961152,
+ "trainable_pct": 100.0,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-12 14:17:16",
+ "train": {
+  "train_steps": 10,
+  "train_time_s": 4.263391494750977,
+  "samples_per_s": 37.52880780406622,
+  "peak_train_mem_mb": 5091.21435546875,
+  "loss_curve": [
+   [
+    10,
+    1.7152404546737672
+   ]
+  ]
+ },
+ "test": {
+  "rouge1": 38.77031494948552,
+  "rouge2": 16.732480965943868,
+  "rougeL": 34.29319332535776,
+  "rougeLsum": 35.121771220888306,
+  "avg_summary_words": 15.0,
+  "eval_time_s": 2.071795701980591
+ },
+ "examples": [
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Ms. Dawson, I need you to take a dictation for me.\n#Person2#: Yes, sir...\n#Person1#: This should go out as an intra-office memorandum to all employees by this afternoon. Are you ready?\n#Person2#: Yes, sir. Go ahead.\n#Person1#: Attention all staff... Effective immediately, all office communications are restricted to email correspondence and official memos. The use of Instant Message programs by employees during working hours is strictly prohibited.\n#Person2#: Sir, does this apply to intra-office communications only? Or will it also restrict external",
+   "target": "Ms. Dawson helps #Person1# to write a memo to inform every employee that they have to change the communication method and should not use Instant Messaging anymore.",
+   "pred": "#Person2# will take a dictation for her."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: You're finally here! What took so long?\n#Person2#: I got stuck in traffic again. There was a terrible traffic jam near the Carrefour intersection.\n#Person1#: It's always rather congested down there during rush hour. Maybe you should try to find a different route to get home.\n#Person2#: I don't think it can be avoided, to be honest.\n#Person1#: perhaps it would be better if you started taking public transport system to work.\n#Person2#: I think it's something that I'll have to consider. The public transport system is pretty good.\n#Person1#: It would b",
+   "target": "#Person2# arrives late because of traffic jam. #Person1# persuades #Person2# to use public transportations to keep healthy and to protect the environment.",
+   "pred": "#Person2# got stuck in traffic again. It's always rather congested down there during rush hour. It would be better if you started taking public transport system to work."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Kate, you never believe what's happened.\n#Person2#: What do you mean?\n#Person1#: Masha and Hero are getting divorced.\n#Person2#: You are kidding. What happened?\n#Person1#: Well, I don't really know, but I heard that they are having a separation for 2 months, and filed for divorce.\n#Person2#: That's really surprising. I always thought they are well matched. What about the kids? Who get custody?\n#Person1#: Masha, it seems quiet and makable, no quarrelling about who get the house and stock and then contesting the divorce with other details worked out.",
+   "target": "#Person1# tells Kate that Masha and Hero get divorced. Kate is surprised because she thought they are perfect couple.",
+   "pred": "Masha and Hero are getting divorced and filed for divorce."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Happy Birthday, this is for you, Brian.\n#Person2#: I'm so happy you remember, please come in and enjoy the party. Everyone's here, I'm sure you have a good time.\n#Person1#: Brian, may I have a pleasure to have a dance with you?\n#Person2#: Ok.\n#Person1#: This is really wonderful party.\n#Person2#: Yes, you are always popular with everyone. and you look very pretty today.\n#Person1#: Thanks, that's very kind of you to say. I hope my necklace goes with my dress, and they both make me look good I feel.\n#Person2#: You look great, you are absolutely glowin",
+   "target": "#Person1# and Brian are at the birthday party of Brian. Brian thinks #Person1# looks great and is popular.",
+   "pred": "Brian invites #Person2# to have a dance with Brian. Brian is always popular with everyone. Brian's necklace goes with his dress and they both make Brian look good."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: This Olympic park is so big!\n#Person2#: Yes. Now we are in the Olympic stadium, the center of this park.\n#Person1#: Splendid! When is it gonna be finished?\n#Person2#: The whole stadium is to be finished this June.\n#Person1#: How many seats are there in the stand?\n#Person2#: Oh, there are 5000 seats in total.\n#Person1#: I didn ' t know it would be so big!\n#Person2#: It is! Look there, those are the tracks. And the jumping pit is over there.\n#Person1#: Ah... I see. Hey, look the sign here, No climbing.\n#Person2#: We put many signs with English transl",
+   "target": "#Person1# is surprised at the Olympic Stadium'volume, capacity and interior setting to #Person1#.",
+   "pred": "#Person2# is in the Olympic stadium, the center of which is to be finished this June."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: I've had it! I am done working for a company that is taking me nowhere!\n#Person2#: So what are you gonna do? Just quit?\n#Person1#: That's exactly what I am going to do! I have decided to create my own company! I am going to write up a business plan, get some investors and start working for myself!\n#Person2#: Have you ever written up a business plan before?\n#Person1#: Well, no, it can't be that hard! I mean, all you have to do is explain your business, how you are going to do things and that's it, right?\n#Person2#: You couldn't be more wrong! A well",
+   "target": "#Person1# wants to create a company and is going to write a business plan. #Person2# gives #Person1# suggestions on how to summarise business ideas, describe the service, differ from competitors and attract investment in a good business plan. #Person1# decides to stick to the old job.",
+   "pred": "#Person1# is going to write up a business plan, get some investors and start working for himself."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: What's wrong with you? Why are you scratching so much?\n#Person2#: I feel itchy! I can't stand it anymore! I think I may be coming down with something. I feel lightheaded and weak.\n#Person1#: Let me have a look. Whoa! Get away from me!\n#Person2#: What's wrong?\n#Person1#: I think you have chicken pox! You are contagious! Get away! Don't breathe on me!\n#Person2#: Maybe it's just a rash or an allergy! We can't be sure until I see a doctor.\n#Person1#: Well in the meantime you are a biohazard! I didn't get it when I was a kid and I've heard that you can ",
+   "target": "#Person2# feels itchy. #Person1# doubts it is chicken pox and asks #Person2# to get away. #Person2# doesn't believe it.",
+   "pred": "#Person2# feels itchy and can't stand it anymore."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Good coming. What can I do for you?\n#Person2#: I'm in Room 309. I'm checking out today. Can I have my bill now?\n#Person1#: Certainly. Please wait a moment. Here you are.\n#Person2#: Thanks. Wait... What's this? The 30 dollar for?\n#Person1#: Excuse me... The charge for your laundry service on Nov. 20th.\n#Person2#: But I did't take any laundry service during my stay here. I think you have added someone else's.\n#Person1#: Ummmm...Sorry, would you mind waiting a moment? We check it with the department concerned.\n#Person2#: No. As long as we get this str",
+   "target": "#Person2# is checking out and asks #Person1# for the bill. #Person1# gives #Person2# a wrong bill at first then corrects it.",
+   "pred": "#Person2# is in Room 309. She's checking out today. She has the charge for her laundry service on Nov. 20th. She didn't take any laundry service during her stay here."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Steven, I need badly your help.\n#Person2#: What's the matter?\n#Person1#: My wife has found that I have an affair with my secretary, and now she is going to divorce me.\n#Person2#: How could you cheat on your wife? You have been married for ten years.\n#Person1#: Yes, I know I'm wrong. But I swear that the affair lasts only for two months. And I still love my wife. I couldn't live without her.\n#Person2#: I will try my best to persuade her to reconsider the divorce. But are you sure that from now on you will be faithful to her forever?\n#Person1#: Yes, ",
+   "target": "#Person1# is begging Steven to persuade his wife not to divorce him. Steven agrees.",
+   "pred": "Steven has an affair with Steven's secretary, and Steven will try to persuade #Person2# to reconsider the divorce."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Who stands out in your mind as a man or woman of sound character?\n#Person2#: If I think of famous people, I think of Abraham Lincoln.\n#Person1#: He's the US president, who walked five miles just to give a lady her change, isn't he?\n#Person2#: That's the one. He also was famous for never giving up on his goals.\n#Person1#: That's right. He ran for office quite a few times before he was finally elected.\n#Person2#: And I also admire him for his courage in fighting for equal rights.\n#Person1#: He had great vision, didn't he?\n#Person2#: And humility. I w",
+   "target": "#Person1# and #Person2# are talking about Abraham Lincoln. They think he was a noble man.",
+   "pred": "#Person2# admires Abraham Lincoln and admires him for his courage in fighting for equal rights."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Where are you going for your trip?\n#Person2#: I think Hebei is a good place.\n#Person1#: But I heard the north of China are experiencing severe sandstorms!\n#Person2#: Really?\n#Person1#: Yes, it's said that Hebes was experiencing six degree strong winds.\n#Person2#: How do these storms affect the people who live in these areas?\n#Person1#: The report said the number of people with respiratory tract infections tended to rise after sandstorms. The sand gets into people's noses and throats and creates irritation.\n#Person2#: It sounds that sandstorms are t",
+   "target": "#Person2# plans to have a trip in Hebei but #Person1# says there are sandstorms in there.",
+   "pred": "#Person2# is going for his trip to Hebei. Hebes is experiencing severe sandstorms."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Welcome to my birthday party, I am so happy you can come.\n#Person2#: Thanks for inviting me. Here is the gift for you. Happy birthday, Francis! Many more happy and healthy years for you!\n#Person1#: Thank you, shall I open it now?\n#Person2#: Yes, please do.\n#Person1#: Wow, a remote car model and my favorite brand. I really like it. That is so nice of you.\n#Person2#: Yeah, I was really struggling whether I should give you this nice little car. It was the last one they had and I really like it so much myself.\n#Person1#: Typical you, always wanting to ",
+   "target": "#Person2# comes to the birthday party of Francis and sends him a remote car model.",
+   "pred": "Francis invites #Person2# to her birthday party. Francis likes the remote car model and his favorite brand."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Hi, Tony. You look unhappy. What's wrong?\n#Person2#: Oh, Steven, I made a big mistake.\n#Person1#: What happened?\n#Person2#: I really wish I hadn't done it.\n#Person1#: What on earth are you talking about?\n#Person2#: I got caught cheating. I feel so ashamed. The teacher saw me and told me I failed.\n#Person1#: What were you thinking?\n#Person2#: You know my father. If I fail, he'll kill me. I have to do well.\n#Person1#: But what you should do is study hard.\n#Person2#: I know. . . I know. . . it's all my fault. I feel awful that I didn't study, and I ch",
+   "target": "Tony got caught cheating and feels ashamed. Steven tells him to learn from it and study hard.",
+   "pred": "Steven made a big mistake. Steven got caught cheating. Steven feels ashamed that Steven didn't study and cheated."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: What time is it, Tom?\n#Person2#: Just a minute. It's ten to nine by my watch.\n#Person1#: Is it? I had no idea it was so late. I must be off now.\n#Person2#: What's the hurry?\n#Person1#: I must catch the nine-thirty train.\n#Person2#: You've plenty of time yet. The railway station is very close. It won't take more than twenty minutes to get there.",
+   "target": "#Person1# is catching a train. Tom asks #Person1# not to hurry.",
+   "pred": "#Person1# must catch the nine-thirty train."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: I don't know how to adjust my life. Would you give me a piece of advice?\n#Person2#: You look a bit pale, don't you?\n#Person1#: Yes, I can't sleep well every night.\n#Person2#: You should get plenty of sleep.\n#Person1#: I drink a lot of wine.\n#Person2#: If I were you, I wouldn't drink too much.\n#Person1#: I often feel so tired.\n#Person2#: You better do some exercise every morning.\n#Person1#: I sometimes find the shadow of death in front of me.\n#Person2#: Why do you worry about your future? You're very young, and you'll make great contribution to the ",
+   "target": "#Person1# wants to adjust #Person1#'s life and #Person2# suggests #Person1# be positive and stay healthy.",
+   "pred": "#Person1# doesn't know how to adjust his life."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Would you like to go to the party tonight?\n#Person2#: Whose party?\n#Person1#: Ruojia's. Don't you know that? Ruojia has got married.\n#Person2#: What! Is she really? I can't believe it!\n#Person1#: Yes. Yesterday.\n#Person2#: Good gracious. That's incredible! I feel so happy for her!\n#Person1#: Yes, me too.\n#Person2#: But how do you know that?\n#Person1#: I saw the news from her twitter. And she sent an email about it.\n#Person2#: What? I didn't receive it!\n#Person1#: Maybe you should check your email.\n#Person2#: Oh yes, I find it. Tonight at her home. ",
+   "target": "#Person1# tells #Person2# that Ruojia is married and will have a party tonight. #Person2#'s surprised to know that. They will bring their gifts to bless her.",
+   "pred": "Ruojia has got married and wants to go to the party tonight. #Person2# will bring a pair of wineglasses and a card to wish her happy marriage."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Yeah. Just pull on this strip. Then peel off the back.\n#Person2#: You might make a few enemies this way.\n#Person1#: If they don't think this is fun, they're not meant to be our friends.\n#Person2#: You mean your friends. I think it's cruel.\n#Person1#: Yeah. But it's fun. Look at those two ugly old ladies. . . or are they men?\n#Person2#: Hurry! Get a shot!. . . Hand it over!\n#Person1#: I knew you'd come around. . .",
+   "target": "#Person2# at first thinks #Person1#'s behaviour cruel but finally joins #Person1#.",
+   "pred": "#Person1# pulls on a strip and peels off the back."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: What does your sister look like, Mike?\n#Person2#: Well, she's tall and pretty.\n#Person1#: Is she like you?\n#Person2#: I suppose so. We're both friendly and easy-going.\n#Person1#: Is she as clever as you?\n#Person2#: No, she's not as clever as me.\n#Person1#: Big head!",
+   "target": "Mike is describing his sister to #Person1#.",
+   "pred": "Mike and #Person2# are both friendly and easy-going."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Is anybody in?\n#Person2#: How can I help you?\n#Person1#: I have a headache.\n#Person2#: Let me take your temperature with a thermometer.\n#Person1#: OK.\n#Person2#: I think you have a small fever.\n#Person1#: I thought so. I felt dizzy this morning.\n#Person2#: You should've called in sick! Next time, have either of your parents call the school office.",
+   "target": "#Person1# feels sick and #Person2# gives #Person1# a check-up.",
+   "pred": "#Person1# has a headache and he thinks he feels dizzy this morning."
+  },
+  {
+   "source": "Summarize the following dialogue.\n\n#Person1#: Can I help you?\n#Person2#: I'd like to buy a new mobile phone please.\n#Person1#: Ok, would you like a phone with camera and MP3 player?\n#Person2#: Yes please. And I'd like to be able to make video calls too.",
+   "target": "#Person1# helps #Person2# to choose a new phone.",
+   "pred": "#Person2# wants to buy a new mobile phone with camera and MP3 player."
+  }
+ ],
+ "peak_total_mem_mb": 5091.21435546875,
+ "log": [
+  "[14:17:16] full: trainable 76,961,152 / 76,961,152 (100.0000%)",
+  "[14:17:20] step 10/10 loss 1.7152",
+  "[14:17:23] test: {'rouge1': 38.77031494948552, 'rouge2': 16.732480965943868, 'rougeL': 34.29319332535776, 'rougeLsum': 35.121771220888306, 'avg_summary_words': 15.0, 'eval_time_s': 2.071795701980591}"
+ ]
+}
