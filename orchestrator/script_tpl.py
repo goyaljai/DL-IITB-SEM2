@@ -20,6 +20,20 @@ if os.path.exists(prev):
     shutil.copy(prev, os.path.join(results_dir, "results.csv"))
     print("resumed from previous session results")
 
+# Export progress every 5 min: results must survive a session kill (12h cap)
+# and be visible mid-run, not only at the very end.
+import threading, time
+def _sync_loop():
+    while True:
+        time.sleep(300)
+        try:
+            src = os.path.join(results_dir, "results.csv")
+            if os.path.exists(src):
+                shutil.copy(src, "/kaggle/working/results.csv")
+        except Exception:
+            pass
+threading.Thread(target=_sync_loop, daemon=True).start()
+
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "peft", "datasets", "rouge-score",
                 "bitsandbytes", "rdkit"], check=True)
