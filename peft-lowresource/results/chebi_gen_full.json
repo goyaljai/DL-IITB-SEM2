@@ -1,0 +1,663 @@
+{
+ "name": "chebi_gen_full",
+ "config": {
+  "name": "chebi_gen_full",
+  "method": "full",
+  "task": "chebi_gen",
+  "model": "google/flan-t5-small",
+  "seed": 42,
+  "train_size": null,
+  "test_size": 1000,
+  "eval_split": "test",
+  "epochs": 3,
+  "min_steps": 300,
+  "max_steps": 0,
+  "batch_size": 16,
+  "eval_batch_size": 64,
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.06,
+  "max_grad_norm": 1.0,
+  "bf16": 1,
+  "num_beams": 4,
+  "log_every": 50,
+  "r": 8,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q",
+   "v"
+  ],
+  "quant": "nf4",
+  "double_quant": 1,
+  "simplex_K": 5,
+  "simplex_T": 10,
+  "simplex_omega_lr": 5.0,
+  "simplex_reg": 0.001,
+  "num_virtual_tokens": 20,
+  "prefix_projection": 0,
+  "prefix_hidden": 512,
+  "prompt_init_text": "Read the input carefully and produce the answer:",
+  "bottleneck": 64,
+  "adapter_placement": "ffn",
+  "ood": 1,
+  "cross_task": 0,
+  "latency": 0,
+  "also_val": 0,
+  "save_adapter": 0,
+  "out_dir": "C:\\Users\\mdlte\\Downloads\\peft-lowresource\\results"
+ },
+ "trainable_params": 76961152,
+ "total_params": 76961152,
+ "trainable_pct": 100.0,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "started": "2026-12-14 16:11:18",
+ "train": {
+  "train_steps": 4815,
+  "train_time_s": 809.7470636367798,
+  "samples_per_s": 95.1185912969843,
+  "peak_train_mem_mb": 5460.86083984375,
+  "loss_curve": [
+   [
+    50,
+    3.123027219772339
+   ],
+   [
+    100,
+    1.7502940487861633
+   ],
+   [
+    150,
+    1.2967194747924804
+   ],
+   [
+    200,
+    1.1286865830421449
+   ],
+   [
+    250,
+    1.0313804578781127
+   ],
+   [
+    300,
+    0.9756403422355652
+   ],
+   [
+    350,
+    0.9061447489261627
+   ],
+   [
+    400,
+    0.862707463502884
+   ],
+   [
+    450,
+    0.8307514083385468
+   ],
+   [
+    500,
+    0.8239957594871521
+   ],
+   [
+    550,
+    0.7691596639156342
+   ],
+   [
+    600,
+    0.7570311629772186
+   ],
+   [
+    650,
+    0.7519936752319336
+   ],
+   [
+    700,
+    0.7265437519550324
+   ],
+   [
+    750,
+    0.7272904098033905
+   ],
+   [
+    800,
+    0.7034494924545288
+   ],
+   [
+    850,
+    0.6903433799743652
+   ],
+   [
+    900,
+    0.6825461995601654
+   ],
+   [
+    950,
+    0.6772281658649445
+   ],
+   [
+    1000,
+    0.6969477361440659
+   ],
+   [
+    1050,
+    0.6629833751916885
+   ],
+   [
+    1100,
+    0.6768247890472412
+   ],
+   [
+    1150,
+    0.6179572635889053
+   ],
+   [
+    1200,
+    0.6242652308940887
+   ],
+   [
+    1250,
+    0.6176452034711838
+   ],
+   [
+    1300,
+    0.6296858847141266
+   ],
+   [
+    1350,
+    0.6036990392208099
+   ],
+   [
+    1400,
+    0.6124081766605377
+   ],
+   [
+    1450,
+    0.5796074557304383
+   ],
+   [
+    1500,
+    0.5724525839090348
+   ],
+   [
+    1550,
+    0.608799250125885
+   ],
+   [
+    1600,
+    0.5974401748180389
+   ],
+   [
+    1650,
+    0.561300955414772
+   ],
+   [
+    1700,
+    0.5835663342475891
+   ],
+   [
+    1750,
+    0.560722604393959
+   ],
+   [
+    1800,
+    0.5527499395608902
+   ],
+   [
+    1850,
+    0.5722837656736374
+   ],
+   [
+    1900,
+    0.5480722242593765
+   ],
+   [
+    1950,
+    0.5599001127481461
+   ],
+   [
+    2000,
+    0.5528543880581855
+   ],
+   [
+    2050,
+    0.537444144487381
+   ],
+   [
+    2100,
+    0.5706626510620117
+   ],
+   [
+    2150,
+    0.5476230943202972
+   ],
+   [
+    2200,
+    0.5273141473531723
+   ],
+   [
+    2250,
+    0.5339488035440445
+   ],
+   [
+    2300,
+    0.5515866214036942
+   ],
+   [
+    2350,
+    0.528488295674324
+   ],
+   [
+    2400,
+    0.5312484908103943
+   ],
+   [
+    2450,
+    0.514656480550766
+   ],
+   [
+    2500,
+    0.5255058509111404
+   ],
+   [
+    2550,
+    0.5280689388513565
+   ],
+   [
+    2600,
+    0.5180868601799011
+   ],
+   [
+    2650,
+    0.5250039458274841
+   ],
+   [
+    2700,
+    0.5092210471630096
+   ],
+   [
+    2750,
+    0.5162337744235992
+   ],
+   [
+    2800,
+    0.5084375280141831
+   ],
+   [
+    2850,
+    0.5092446255683899
+   ],
+   [
+    2900,
+    0.4984994852542877
+   ],
+   [
+    2950,
+    0.5044264981150627
+   ],
+   [
+    3000,
+    0.5140440797805786
+   ],
+   [
+    3050,
+    0.51893923163414
+   ],
+   [
+    3100,
+    0.48721504390239717
+   ],
+   [
+    3150,
+    0.4950521773099899
+   ],
+   [
+    3200,
+    0.4830630511045456
+   ],
+   [
+    3250,
+    0.491422256231308
+   ],
+   [
+    3300,
+    0.4763757085800171
+   ],
+   [
+    3350,
+    0.4848829984664917
+   ],
+   [
+    3400,
+    0.49863461434841155
+   ],
+   [
+    3450,
+    0.4676695740222931
+   ],
+   [
+    3500,
+    0.48137470811605454
+   ],
+   [
+    3550,
+    0.48332085967063904
+   ],
+   [
+    3600,
+    0.4729819041490555
+   ],
+   [
+    3650,
+    0.47692590415477754
+   ],
+   [
+    3700,
+    0.48311233162879946
+   ],
+   [
+    3750,
+    0.4578505170345306
+   ],
+   [
+    3800,
+    0.4934531968832016
+   ],
+   [
+    3850,
+    0.4543652081489563
+   ],
+   [
+    3900,
+    0.46882399141788483
+   ],
+   [
+    3950,
+    0.4607574963569641
+   ],
+   [
+    4000,
+    0.4521897202730179
+   ],
+   [
+    4050,
+    0.474945542216301
+   ],
+   [
+    4100,
+    0.4614607805013657
+   ],
+   [
+    4150,
+    0.48958482563495637
+   ],
+   [
+    4200,
+    0.4481499350070953
+   ],
+   [
+    4250,
+    0.4565058118104935
+   ],
+   [
+    4300,
+    0.4478206342458725
+   ],
+   [
+    4350,
+    0.4768427437543869
+   ],
+   [
+    4400,
+    0.4634502989053726
+   ],
+   [
+    4450,
+    0.45406698346138
+   ],
+   [
+    4500,
+    0.4659124797582626
+   ],
+   [
+    4550,
+    0.474013831615448
+   ],
+   [
+    4600,
+    0.4695719873905182
+   ],
+   [
+    4650,
+    0.4453773665428162
+   ],
+   [
+    4700,
+    0.4325329500436783
+   ],
+   [
+    4750,
+    0.47303546488285064
+   ],
+   [
+    4800,
+    0.4592566472291946
+   ],
+   [
+    4815,
+    0.43853830893834433
+   ]
+  ]
+ },
+ "test": {
+  "exact_match": 1.6,
+  "validity": 89.60000000000001,
+  "morgan_sim": 35.74930127120736,
+  "exact_string": 1.5,
+  "eval_time_s": 59.4420599937439
+ },
+ "examples": [
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a steroid ester that is methyl (17E)-pregna-4,17-dien-21-oate substituted by oxo groups at positions 3 and 11. It is a 3-oxo-Delta(4) steroid, an 11-oxo steroid, a steroid ester and a methyl ester. It derives from a hydride of a pregnane.",
+   "target": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2C(=O)C[C@]!4([C@H]3CC/C4=C/C(=O)OC)C",
+   "pred": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a branched amino tetrasaccharide consisting of N-acetyl-beta-D-glucosamine having two alpha-L-fucosyl residues at the 3- and 6-positions as well as an N-acetyl-beta-D-glucosaminyl residue at the 4-position. It has a role as a carbohydrate allergen. It is a glucosamine oligosaccharide and an amino tetrasaccharide. It derives from an alpha-L-Fucp-(1->3)-[alpha-L-Fucp-(1->6)]-beta-D-GlcpNAc.",
+   "target": "C[C@H]1[C@H]([C@H]([C@@H]([C@@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)O)NC(=O)C)O[C@H]3[C@H]([C@@H]([C@@H]([C@@H](O3)C)O)O)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)NC(=O)C)O)O)O",
+   "pred": "C[C@H]1[C@H]([C@H]([C@@H]([C@H](O1)O[C@@H]2[C@H]([C@H](O[C@@H]([C@@H]2O)O[C@@H]3[C@H]([C@H](O[C@@H]([C@@H]3O)NC(=O)C)CO)O)CO)O)O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an indolylmethylglucosinolate that is the conjugate base of 4-methoxyglucobrassicin, obtained by deprotonation of the sulfo group. It is a conjugate base of a 4-methoxyglucobrassicin.",
+   "target": "COC1=CC=CC2=C1C(=CN2)C/C(=N/OS(=O)(=O)[O-])/S[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O",
+   "pred": "COC1=CC(=CC(=C1O)OC)[O-]"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a synthetic piperidine derivative, effective against diarrhoea resulting from gastroenteritis or inflammatory bowel disease. It has a role as a mu-opioid receptor agonist, an antidiarrhoeal drug and an anticoronaviral agent. It is a member of piperidines, a monocarboxylic acid amide, a member of monochlorobenzenes and a tertiary alcohol. It is a conjugate base of a loperamide(1+).",
+   "target": "CN(C)C(=O)C(CCN1CCC(CC1)(C2=CC=C(C=C2)Cl)O)(C3=CC=CC=C3)C4=CC=CC=C4",
+   "pred": "C1CCN(CC1)C2=CC=CC=C2C(=C1)Cl"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a 1,3-thiazolium cation that is 1,3-thiazol-3-ium substituted by a methyl group at position 4, a (4-amino-2-methylpyrimidin-5-yl)methyl group at position 3, a 3-carboxy-1-hydroxypropyl at position 2 and a 2-{[hydroxy(phosphonooxy)phosphoryl]oxy}ethyl group at position 5. It has a role as a human metabolite and a mouse metabolite.",
+   "target": "CC1=C(SC(=[N+]1CC2=CN=C(N=C2N)C)C(CCC(=O)O)O)CCOP(=O)(O)OP(=O)(O)O",
+   "pred": "CC1=NC(=SC(N1)C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C)C(C"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is the D-enantiomer of glucitol (also known as D-sorbitol). It has a role as a sweetening agent, a laxative, a metabolite, a cathartic, a human metabolite, a food humectant, a Saccharomyces cerevisiae metabolite, an Escherichia coli metabolite and a mouse metabolite. It is an enantiomer of a L-glucitol.",
+   "target": "C([C@H]([C@H]([C@@H]([C@H](CO)O)O)O)O)O",
+   "pred": "C([C@@H]([C@@H]([C@H]([C@@H](C(=O)O)O)O)O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a 1-(alk-1-enyl)-sn-glycero-3-phosphate in which the alkenyl group is specified as 1Z-octadecenyl. It is a conjugate acid of a 1-(1Z-octadecenyl)-sn-glycero-3-phosphate(2-).",
+   "target": "CCCCCCCCCCCCCCCC/C=C!OC[C@H](COP(=O)(O)O)O",
+   "pred": "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is the organoarsonic acid anion formed by loss of a single proton from the arsonic acid grouping in phenylarsonic acid. It is a conjugate base of a phenylarsonic acid.",
+   "target": "C1=CC=C(C=C1)[As](=O)(O)[O-]",
+   "pred": "C1=CC=C(C=C1)C(=O)[O-]"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an acyclic carboxylic anhydride resulting from the formal condensation of the carboxy groups of two molecules of dodecanoic acid. It derives from a dodecanoic acid.",
+   "target": "CCCCCCCCCCCC(=O)OC(=O)CCCCCCCCCCC",
+   "pred": "CCCCCCCCCCCCCCCCC(=O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a member of the class of naphthoates that is 1-naphthoate substituted at positions 3 and 5 by hydroxy and methyl groups respectively; major species at pH 7.3. It has a role as a bacterial metabolite. It is a conjugate base of a 3-hydroxy-5-methyl-1-naphthoic acid.",
+   "target": "CC1=C2C=C(C=C(C2=CC=C1)C(=O)O)[O-]",
+   "pred": "CC1=CC(=CC(=C1O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an optically active 9-(phosphonooxy)-10-hydroxy derivative of stearic acid with (9S,10S)-configuration. It is a carboxyalkyl phosphate and a hydroxyalkyl phosphate. It derives from an octadecanoic acid. It is a conjugate acid of a (9S,10S)-10-hydroxy-9-(phosphonatooxy)octadecanoate.",
+   "target": "CCCCCCCC[C@@H]([C@H](CCCCCCCC(=O)O)OP(=O)(O)O)O",
+   "pred": "CCCCCCCCCCC[C@H]([C@H](COP(=O)(O)O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an amino tetrasaccharide that is alpha-L-Fucp-(1->2)-beta-D-Galp-(1->3)-D-GalpNAc in which the hydroxy group at position 4 of the beta-D-galactopyranosyl moiety has been glycosylated by an alpha-D-galactopyranosyl group. It is an amino tetrasaccharide and a member of acetamides. It derives from an alpha-L-Fucp-(1->2)-beta-D-Galp-(1->3)-D-GalpNAc.",
+   "target": "C[C@H]1[C@H]([C@H]([C@@H]([C@@H](O1)O[C@@H]2[C@H]([C@H]([C@H](O[C@H]2O[C@H]3[C@H]([C@H](OC([C@@H]3NC(=O)C)O)CO)O)CO)O[C@@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)O)O)O",
+   "pred": "C[C@H]1[C@H]([C@H]([C@@H]([C@H](O1)O[C@@H]2[C@H]([C@H](O[C@@H]([C@@H]2O)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)CO)O)O)CO)O)O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a hydrate that is the dihydrate form of loxoprofen sodium. The parent acid, loxoprofen, is a prodrug that is rapidly converted into its active trans-alcohol metabolite following oral administration. It has a role as a non-steroidal anti-inflammatory drug, a non-narcotic analgesic, an EC 1.14.99.1 (prostaglandin-endoperoxide synthase) inhibitor and an antipyretic. It contains a loxoprofen sodium.",
+   "target": "CC(C1=CC=C(C=C1)CC2CCCC2=O)C(=O)[O-].O.O.[Na+]",
+   "pred": "C1=CC=C(C=C1)C(=O)N2C=CC(=O)C3=CC=CC=C3O2"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an alklaoid obtained from the marine sponge Aplysinella. It has a role as an antineoplastic agent and a marine metabolite. It is a spiro compound, an alpha-bromoketone, an alkaloid, a secondary alcohol, an ether, a methylium and a monocarboxylic acid amide. It derives from a N-substituted putrescine.",
+   "target": "COC1=C([C@@H]([C@]2(CC(=NO2)C(=O)NCCCCNC(=O)C3=NO[C@]4(C3)C=C(C(=O)[C@@H]([C@H]4O)Br)Br)C=C1Br)O)Br",
+   "pred": "CC(C)C(C)C(=O)N[C@@H]1CC[C@@H]2[C@@]1(C[C@H]3[C@H]2C(=O)N[C@@H](C3(C)C)C)C"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a member of the class of monohydroxy-1,4-benzoquinones that is 2-hydroxy-1,4-benzoquinone carrying an additional methyl substituent at position 5. It is a conjugate acid of a 2-oxido-5-methylquinone.",
+   "target": "CC1=CC(=O)C(=O)C=C1O",
+   "pred": "CC1=C(C(=O)C(=C(C=C1O)O)O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a limonoid that is the C-17 epimer of azadiradione. It has been isolated from Azadirachta indica. It has a role as a plant metabolite. It is an acetate ester, a cyclic terpene ketone, a member of furans, a limonoid and a tetracyclic triterpenoid.",
+   "target": "CC(=O)O[C@@H]1C[C@@H]2[C@](C=CC(=O)C2(C)C)([C@@H]3[C@@]1(C4=CC(=O)[C@@H]([C@@]4(CC3)C)C5=COC=C5)C)C",
+   "pred": "C[C@@H]1CC[C@@]2([C@@]1(CC[C@@H]3[C@@]2(CC[C@@H]4[C@]3(CC[C@@H](C4)O)C)C)C)C(=O)OC(=O)C"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a tricyclic triterpenoid isolated from Poria cocos. It has a role as a fungal metabolite. It is a dicarboxylic acid, a secondary alcohol and a tricyclic triterpenoid.",
+   "target": "CC(=CCC[C@H]([C@H]1[C@@H](C[C@@]2([C@@]1(CCC3=C2CC[C@H]([C@]3(C)CCC(=O)O)C(=C)C)C)C)O)C(=O)O)C",
+   "pred": "C[C@@]12CC[C@@H]([C@@H]1CC[C@@]3([C@@H]2CC=C4[C@]3(CC[C@@H](C4)C(=O)O)C)C)C(=O)O"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a member of the class of formamides that is formamide substituted by a butyl group at the N atom. It has a role as a human metabolite. It derives from a formamide.",
+   "target": "CCCCNC=O",
+   "pred": "CCCCNC(=O)C"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is an unsymmetrical cationic C1 cyanine dye having 1,3-benzoxazol-2-yl and quinolinium-4-yl substituents. It has a role as a fluorochrome. It is a cyanine dye, a quaternary ammonium ion, a benzoxazolium ion and a quinolinium ion.",
+   "target": "CN!1C2=CC=CC=C2O/C1=C!C3=CC=[N+](C4=CC=CC=C34)CCC[N+](C)(C)C",
+   "pred": "C1=CC=C(C=C1)C2=C(C=C(C=C2)C3=CC=CC=C3N(C)C)C4=CC=CC=C4"
+  },
+  {
+   "source": "Write the SMILES string of the molecule described below.\n\nThe molecule is a dihydroxy monocarboxylic acid that is 10-hydroxydecanoic acid in which the pro-R hydrogen beta to the carboxy group is replaced by a hydroxy group. It is an omega-hydroxy fatty acid, a dihydroxy monocarboxylic acid, a medium-chain fatty acid and a (3R)-3-hydroxy fatty acid. It derives from a 10-hydroxycapric acid.",
+   "target": "C(CCC[C@H](CC(=O)O)O)CCCO",
+   "pred": "C[C@H](CCCCCCCCC[C@H](CC(=O)O)O)O"
+  }
+ ],
+ "peak_total_mem_mb": 5460.86083984375,
+ "log": [
+  "[16:11:18] full: trainable 76,961,152 / 76,961,152 (100.0000%)",
+  "[16:11:32] step 50/4815 loss 3.1230",
+  "[16:11:40] step 100/4815 loss 1.7503",
+  "[16:11:48] step 150/4815 loss 1.2967",
+  "[16:11:56] step 200/4815 loss 1.1287",
+  "[16:12:04] step 250/4815 loss 1.0314",
+  "[16:12:13] step 300/4815 loss 0.9756",
+  "[16:12:21] step 350/4815 loss 0.9061",
+  "[16:12:29] step 400/4815 loss 0.8627",
+  "[16:12:38] step 450/4815 loss 0.8308",
+  "[16:12:47] step 500/4815 loss 0.8240",
+  "[16:12:56] step 550/4815 loss 0.7692",
+  "[16:13:04] step 600/4815 loss 0.7570",
+  "[16:13:13] step 650/4815 loss 0.7520",
+  "[16:13:22] step 700/4815 loss 0.7265",
+  "[16:13:30] step 750/4815 loss 0.7273",
+  "[16:13:39] step 800/4815 loss 0.7034",
+  "[16:13:47] step 850/4815 loss 0.6903",
+  "[16:13:57] step 900/4815 loss 0.6825",
+  "[16:14:05] step 950/4815 loss 0.6772",
+  "[16:14:13] step 1000/4815 loss 0.6969",
+  "[16:14:21] step 1050/4815 loss 0.6630",
+  "[16:14:29] step 1100/4815 loss 0.6768",
+  "[16:14:36] step 1150/4815 loss 0.6180",
+  "[16:14:44] step 1200/4815 loss 0.6243",
+  "[16:14:53] step 1250/4815 loss 0.6176",
+  "[16:15:00] step 1300/4815 loss 0.6297",
+  "[16:15:08] step 1350/4815 loss 0.6037",
+  "[16:15:16] step 1400/4815 loss 0.6124",
+  "[16:15:24] step 1450/4815 loss 0.5796",
+  "[16:15:33] step 1500/4815 loss 0.5725",
+  "[16:15:41] step 1550/4815 loss 0.6088",
+  "[16:15:48] step 1600/4815 loss 0.5974",
+  "[16:15:56] step 1650/4815 loss 0.5613",
+  "[16:16:04] step 1700/4815 loss 0.5836",
+  "[16:16:12] step 1750/4815 loss 0.5607",
+  "[16:16:20] step 1800/4815 loss 0.5527",
+  "[16:16:29] step 1850/4815 loss 0.5723",
+  "[16:16:37] step 1900/4815 loss 0.5481",
+  "[16:16:45] step 1950/4815 loss 0.5599",
+  "[16:16:53] step 2000/4815 loss 0.5529",
+  "[16:17:01] step 2050/4815 loss 0.5374",
+  "[16:17:09] step 2100/4815 loss 0.5707",
+  "[16:17:18] step 2150/4815 loss 0.5476",
+  "[16:17:26] step 2200/4815 loss 0.5273",
+  "[16:17:34] step 2250/4815 loss 0.5339",
+  "[16:17:42] step 2300/4815 loss 0.5516",
+  "[16:17:50] step 2350/4815 loss 0.5285",
+  "[16:17:59] step 2400/4815 loss 0.5312",
+  "[16:18:07] step 2450/4815 loss 0.5147",
+  "[16:18:15] step 2500/4815 loss 0.5255",
+  "[16:18:23] step 2550/4815 loss 0.5281",
+  "[16:18:31] step 2600/4815 loss 0.5181",
+  "[16:18:40] step 2650/4815 loss 0.5250",
+  "[16:18:48] step 2700/4815 loss 0.5092",
+  "[16:18:57] step 2750/4815 loss 0.5162",
+  "[16:19:05] step 2800/4815 loss 0.5084",
+  "[16:19:14] step 2850/4815 loss 0.5092",
+  "[16:19:22] step 2900/4815 loss 0.4985",
+  "[16:19:31] step 2950/4815 loss 0.5044",
+  "[16:19:39] step 3000/4815 loss 0.5140",
+  "[16:19:47] step 3050/4815 loss 0.5189",
+  "[16:19:56] step 3100/4815 loss 0.4872",
+  "[16:20:04] step 3150/4815 loss 0.4951",
+  "[16:20:13] step 3200/4815 loss 0.4831",
+  "[16:20:21] step 3250/4815 loss 0.4914",
+  "[16:20:29] step 3300/4815 loss 0.4764",
+  "[16:20:38] step 3350/4815 loss 0.4849",
+  "[16:20:47] step 3400/4815 loss 0.4986",
+  "[16:20:56] step 3450/4815 loss 0.4677",
+  "[16:21:05] step 3500/4815 loss 0.4814",
+  "[16:21:14] step 3550/4815 loss 0.4833",
+  "[16:21:22] step 3600/4815 loss 0.4730",
+  "[16:21:30] step 3650/4815 loss 0.4769",
+  "[16:21:39] step 3700/4815 loss 0.4831",
+  "[16:21:47] step 3750/4815 loss 0.4579",
+  "[16:21:55] step 3800/4815 loss 0.4935",
+  "[16:22:04] step 3850/4815 loss 0.4544",
+  "[16:22:13] step 3900/4815 loss 0.4688",
+  "[16:22:21] step 3950/4815 loss 0.4608",
+  "[16:22:29] step 4000/4815 loss 0.4522",
+  "[16:22:38] step 4050/4815 loss 0.4749",
+  "[16:22:46] step 4100/4815 loss 0.4615",
+  "[16:22:54] step 4150/4815 loss 0.4896",
+  "[16:23:03] step 4200/4815 loss 0.4481",
+  "[16:23:12] step 4250/4815 loss 0.4565",
+  "[16:23:20] step 4300/4815 loss 0.4478",
+  "[16:23:28] step 4350/4815 loss 0.4768",
+  "[16:23:37] step 4400/4815 loss 0.4635",
+  "[16:23:45] step 4450/4815 loss 0.4541",
+  "[16:23:53] step 4500/4815 loss 0.4659",
+  "[16:24:02] step 4550/4815 loss 0.4740",
+  "[16:24:10] step 4600/4815 loss 0.4696",
+  "[16:24:20] step 4650/4815 loss 0.4454",
+  "[16:24:28] step 4700/4815 loss 0.4325",
+  "[16:24:36] step 4750/4815 loss 0.4730",
+  "[16:24:45] step 4800/4815 loss 0.4593",
+  "[16:24:48] step 4815/4815 loss 0.4385",
+  "[16:25:47] test: {'exact_match': 1.6, 'validity': 89.60000000000001, 'morgan_sim': 35.74930127120736, 'exact_string': 1.5, 'eval_time_s': 59.4420599937439}"
+ ]
+}

@@ -16,6 +16,6 @@ A one-sided report that only shows LoRA succeeding would be misleading, so we co
    * (IA)³ on out-of-domain tweets (67.1 vs 67.0) with 10× fewer parameters.
 5. **Adapting to a fixed label space can collapse the model's output.** LoRA+Adapter and Adapter models trained on PhraseBank output only sentiment words for any input (DialogSum ROUGE-L = 0). If one model has to serve several tasks, separate per-task adapters (switched at inference time) are needed rather than one merged model.
 
-A controlled, dramatic version of failure case 1 is the knowledge-injection stress test in §7.8.
+Two dedicated failure experiments follow: a controlled knowledge-injection test (§7.8) and a real-data case, molecule generation on ChEBI-20 (§7.9).
 
 **Take-away:** LoRA is an excellent default (≥ 81% of the full-FT gain at 0.4% of the parameters on every task). It is *not* a free replacement for full fine-tuning on harder, data-scarce generation/extraction tasks, and it does not by itself guarantee retention of other skills.

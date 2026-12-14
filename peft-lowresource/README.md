@@ -20,6 +20,14 @@ A controlled comparison of 13 parameter-efficient fine-tuning (PEFT) methods on 
 
 **Upload note:** `checkpoints/` (~600 MB) is only needed for the demo. Leave it out if the Drive upload is size-limited; everything else is small.
 
+## 0. Extra data for the LoRA failure case (ChEBI-20)
+
+```bash
+mkdir -p data/chebi20 && for s in train validation test; do curl -sSL -o data/chebi20/$s.txt https://raw.githubusercontent.com/blender-nlp/MolT5/main/ChEBI-20_data/$s.txt; done
+pip install rdkit
+python scripts/run_all.py --group stress,chebi   # knowledge-injection + molecule failure cases
+```
+
 ## 1. Setup
 
 ```bash

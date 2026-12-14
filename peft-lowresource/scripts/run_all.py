@@ -162,6 +162,21 @@ def group_stress():
             train_size=500, epochs=100, target_modules="q,k,v,o,wi_0,wi_1,wo")
 
 
+def group_chebi():
+    """LoRA failure case on real data (ChEBI-20). Text -> SMILES needs a new output 'language';
+    SMILES -> text (English output) is the contrast."""
+    yield R("chebi_gen_zeroshot", task="chebi_gen", method="zeroshot")
+    yield R("chebi_gen_full", task="chebi_gen", method="full")
+    yield R("chebi_gen_lora_r8", task="chebi_gen", method="lora", r=8)
+    yield R("chebi_gen_lora_r64_all", task="chebi_gen", method="lora", r=64,
+            target_modules="q,k,v,o,wi_0,wi_1,wo")
+    yield R("chebi_gen_ia3", task="chebi_gen", method="ia3")
+    yield R("chebi_gen_prefix", task="chebi_gen", method="prefix")
+    yield R("chebi_cap_zeroshot", task="chebi_cap", method="zeroshot")
+    yield R("chebi_cap_full", task="chebi_cap", method="full")
+    yield R("chebi_cap_lora_r8", task="chebi_cap", method="lora", r=8)
+
+
 def group_sota():
     """DialogSum re-runs that also log ROUGE averaged over the 3 references
     (the protocol of Chen et al., 2021), for a like-for-like SOTA comparison."""
@@ -171,7 +186,7 @@ def group_sota():
 
 GROUPS = {"smoke": group_smoke, "lr": group_lr, "main": group_main, "rank": group_rank,
           "quant": group_quant, "vtokens": group_vtokens, "lowdata": group_lowdata,
-          "adapters": group_adapters, "sota": group_sota, "stress": group_stress}
+          "adapters": group_adapters, "sota": group_sota, "stress": group_stress, "chebi": group_chebi}
 
 
 def to_cli(name, kw):
@@ -197,7 +212,7 @@ def main():
     a = ap.parse_args()
     groups = list(GROUPS) if a.group == "all" else a.group.split(",")
     if a.group == "all":
-        groups.remove("smoke"); groups.remove("lr"); groups.remove("sota"); groups.remove("stress")
+        groups.remove("smoke"); groups.remove("lr"); groups.remove("sota"); groups.remove("stress"); groups.remove("chebi")
     # NB: low-data runs keep min_steps=300 so tiny datasets still get enough updates
     runs = [r for g in groups for r in GROUPS[g]()]
     if a.only:

@@ -1,0 +1,10 @@
+9 runs in ['chebi'], 9 to do
+[1/9] src.run --name chebi_gen_zeroshot --latency 0 --task chebi_gen --method zeroshot
+[2/9] src.run --name chebi_gen_full --latency 0 --task chebi_gen --method full
+[3/9] src.run --name chebi_gen_lora_r8 --latency 0 --task chebi_gen --method lora --r 8
+[4/9] src.run --name chebi_gen_lora_r64_all --latency 0 --task chebi_gen --method lora --r 64 --target_modules q,k,v,o,wi_0,wi_1,wo
+[5/9] src.run --name chebi_gen_ia3 --latency 0 --task chebi_gen --method ia3
+[6/9] src.run --name chebi_gen_prefix --latency 0 --task chebi_gen --method prefix
+[7/9] src.run --name chebi_cap_zeroshot --latency 0 --task chebi_cap --method zeroshot
+[8/9] src.run --name chebi_cap_full --latency 0 --task chebi_cap --method full
+[9/9] src.run --name chebi_cap_lora_r8 --latency 0 --task chebi_cap --method lora --r 8

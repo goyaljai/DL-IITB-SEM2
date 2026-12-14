@@ -782,7 +782,7 @@ A one-sided report that only shows LoRA succeeding would be misleading, so we co
    * (IA)³ on out-of-domain tweets (67.1 vs 67.0) with 10× fewer parameters.
 5. **Adapting to a fixed label space can collapse the model's output.** LoRA+Adapter and Adapter models trained on PhraseBank output only sentiment words for any input (DialogSum ROUGE-L = 0). If one model has to serve several tasks, separate per-task adapters (switched at inference time) are needed rather than one merged model.
 
-A controlled, dramatic version of failure case 1 is the knowledge-injection stress test in §7.8.
+Two dedicated failure experiments follow: a controlled knowledge-injection test (§7.8) and a real-data case, molecule generation on ChEBI-20 (§7.9).
 
 **Take-away:** LoRA is an excellent default (≥ 81% of the full-FT gain at 0.4% of the parameters on every task). It is *not* a free replacement for full fine-tuning on harder, data-scarce generation/extraction tasks, and it does not by itself guarantee retention of other skills.
 
@@ -831,6 +831,59 @@ For tasks like domain knowledge injection, continued pre-training or memorising 
 * or at least LoRA on all linear layers with a much larger rank,
 
 is needed.
+
+### 7.9 A real-data failure case: molecules (ChEBI-20)
+
+The knowledge-injection test (§7.8) is synthetic. To check that LoRA's weakness also appears on a **real, published benchmark**, we used **ChEBI-20** (Edwards et al., 2022). It pairs about 33k molecules from the ChEBI database with expert-written descriptions and was introduced with MolT5, a T5 model pre-trained on chemistry.
+
+Molecules are written as **SMILES** strings, e.g. aspirin = `CC(=O)Oc1ccccc1C(=O)O`. This is a "language" Flan-T5 never saw in pre-training.
+
+* **Text → molecule (the test):** generate the SMILES from the English description. The model must learn a new output language with strict syntax.
+* **Molecule → text (the contrast):** describe a given molecule. The output is ordinary English, which Flan-T5 already writes well.
+
+**Setup.**
+
+* **Data:** 25,674 training pairs (molecules longer than 256 tokens, 3% of the data, are dropped) and the first 1,000 test molecules.
+* **Training:** 3 epochs for every method, at its usual learning rate.
+* **Metrics for text → molecule** (as in MolT5): exact match after RDKit canonicalisation; validity (the SMILES parses to a real molecule); Morgan-fingerprint Tanimoto similarity to the correct molecule (0 if invalid).
+* **Metrics for molecule → text:** token F1 and ROUGE-L.
+
+*Tokenizer issue.* Flan-T5's vocabulary has **no backslash**, the SMILES symbol for bond direction used by 15% of ChEBI-20 molecules. Without a fix, those molecules cannot even be written, so every method would fail on them. We map `\` to the unused character `!` before tokenization and back before scoring, which makes 100% of molecules round-trip exactly.
+
+| Method | Trainable | % | Exact match | Validity | Morgan similarity |
+|---|---|---|---|---|---|
+| Zero-shot | 0 | 0.000 | 0.0 | 0.0 | 0.0 |
+| Full FT | 76,961,152 | 100.000 | 1.6 | 89.6 | 35.7 |
+| LoRA r=8 (q,v) | 344,064 | 0.445 | 0.1 | 89.1 | 21.0 |
+| LoRA r=64, all linear layers | 10,223,616 | 11.726 | 0.6 | 88.6 | 29.9 |
+| (IA)³ | 34,816 | 0.045 | 0.0 | 69.2 | 10.4 |
+| Prefix-Tuning | 122,880 | 0.159 | 0.1 | 99.7 | 10.0 |
+
+| Method | Trainable | % | Token F1 | ROUGE-L |
+|---|---|---|---|---|
+| Zero-shot | 0 | 0.000 | 0.2 | 0.8 |
+| Full FT | 76,961,152 | 100.000 | 46.0 | 44.7 |
+| LoRA r=8 (q,v) | 344,064 | 0.445 | 37.6 | 37.5 |
+
+**Findings.**
+
+1. **Zero-shot Flan-T5 cannot write molecules at all:** 0% validity. It answers with chemical *names* ("Glucosamine", "loperamide") instead of SMILES. Every SMILES produced after training was learned from ChEBI-20.
+2. **Every method learns the SMILES syntax; only full fine-tuning learns the content.**
+   * LoRA r = 8 produces valid molecules as often as full fine-tuning (89.1% vs 89.6%).
+   * But its molecules are far less similar to the correct one (Morgan similarity **21.0 vs 35.7**, i.e. 59% of full FT).
+   * It gets the exact molecule right **16× less often** (0.1% vs 1.6%).
+
+   LoRA learns *how* to write a molecule, but not the large amount of new chemical knowledge needed to map a description to the *right* structure.
+3. **More LoRA capacity in the right place helps, but does not close the gap.** LoRA r = 64 on all linear layers (10.2M parameters, 11.7%) raises similarity to 29.9 and exact match to 0.6%, but stays clearly below full fine-tuning. This is the same pattern as the knowledge-injection test (§7.8): adapting the feed-forward layers matters, yet a low-rank update still learns less.
+4. **The smallest PEFT methods fail completely.**
+   * (IA)³ reaches only 69% validity and 10.4 similarity.
+   * Prefix-Tuning **collapses**: its 99.7% validity is misleading, because it outputs the *same* simple molecule (benzoic acid, `C1=CC(=CC=C1)C(=O)O`) for 15 of 20 sample descriptions, ignoring the input. High validity alone is not evidence of learning, which is why similarity and exact match are needed.
+5. **The contrast direction shows the cause is the new output language.**
+   * Molecule → English text: LoRA reaches ROUGE-L **37.5 vs 44.7** for full fine-tuning, i.e. **84%** of the full-FT gain over zero-shot (0.8).
+   * Text → molecule: LoRA reaches only **59%** (similarity).
+   * The input molecules are identical in both directions. LoRA copes much better when the output is a language the model already writes. Captioning still lags full FT, because reading SMILES is also new.
+
+**Conclusion.** ChEBI-20 confirms on real data what the synthetic test showed. LoRA is close to full fine-tuning when the task re-uses what the model already knows (§7.1: 81–98% of the gain; captioning here: 84%). It **fails when the task requires substantial new knowledge or a new output language** (59%, and 16× fewer exact molecules). Larger, all-layer LoRA narrows but does not close the gap, and the smallest methods collapse. For adapting a general language model to a new scientific "language", full fine-tuning (or a domain-pre-trained model such as MolT5) is needed.
 
 ## 8. Comparison with existing state of the art
 
@@ -948,6 +1001,7 @@ Every trained method on the **smaller** model exceeds the zero-shot score of the
 24. Twitter Financial News Sentiment dataset, HF `zeroshot/twitter-financial-news-sentiment`.
 25. D. Araci. *FinBERT: Financial Sentiment Analysis with Pre-trained Language Models.* arXiv:1908.10063, 2019.
 26. M. Geva, R. Schuster, J. Berant, O. Levy. *Transformer Feed-Forward Layers Are Key-Value Memories.* EMNLP 2021. arXiv:2012.14913
+C. Edwards, T. Lai, K. Ros, G. Honke, K. Cho, H. Ji. *Translation between Molecules and Natural Language* (MolT5, ChEBI-20). EMNLP 2022. arXiv:2204.11817
 
 **Software and resources used:**
 * HuggingFace `transformers`, `peft`, `datasets`, `accelerate`
@@ -959,6 +1013,7 @@ Every trained method on the **smaller** model exceeds the zero-shot score of the
 **Data and models:**
 * Main datasets from the HuggingFace Hub: `atrost/financial_phrasebank`, `databricks/databricks-dolly-15k`, `knkarthick/dialogsum`, `zeroshot/twitter-financial-news-sentiment`.
 * Learning-rate selection only: `fancyzhx/ag_news`.
+* LoRA failure case: ChEBI-20 (`github.com/blender-nlp/MolT5`, `ChEBI-20_data/`); chemistry metrics computed with RDKit.
 * Models: `google/flan-t5-small` and `google/flan-t5-base`.
 
 **Code reuse.** No external project code was copied. The SimplexLoRA, LoRA, adapter and simplex-projection modules are our own implementations of the published algorithms. `peft` is used as a library for the reference LoRA, DoRA, QLoRA, Prefix, Prompt, P-Tuning and (IA)³ implementations.

@@ -41,13 +41,40 @@ BBC_TO_AG = {"business": "Business", "sport": "Sports", "tech": "Sci/Tech", "pol
 TFNS_TO_PB = {0: "negative", 1: "positive", 2: "neutral"}  # Bearish / Bullish / Neutral
 
 TASK_TYPE = {"phrasebank": "cls", "tfns": "cls", "dolly": "ext", "dialogsum": "sum",
-             "agnews": "cls", "bbc": "cls", "cnndm": "sum", "facts": "ext"}
+             "agnews": "cls", "bbc": "cls", "cnndm": "sum", "facts": "ext",
+             "chebi_gen": "mol", "chebi_cap": "ext"}
 MAX_SRC = {"phrasebank": 128, "tfns": 128, "dolly": 512, "dialogsum": 512,
-           "agnews": 128, "cnndm": 512, "bbc": 256, "facts": 32}
+           "agnews": 128, "cnndm": 512, "bbc": 256, "facts": 32,
+           "chebi_gen": 256, "chebi_cap": 256}
 MAX_TGT = {"phrasebank": 4, "tfns": 4, "dolly": 192, "dialogsum": 96,
-           "agnews": 8, "cnndm": 128, "bbc": 8, "facts": 8}
+           "agnews": 8, "cnndm": 128, "bbc": 8, "facts": 8,
+           "chebi_gen": 256, "chebi_cap": 256}
 
 FACTS_PROMPT = "What is the secret passcode of agent {name}?"
+
+# ChEBI-20 (MolT5, Edwards et al. 2022): molecule <-> text. T5's vocabulary has no backslash
+# (SMILES bond direction), so "\" is mapped to the unused character "!" and back for scoring.
+CHEBI_GEN_PROMPT = "Write the SMILES string of the molecule described below.\n\n{text}"
+CHEBI_CAP_PROMPT = "Describe this molecule: {smiles}"
+SMILES_BS = "!"
+
+
+def _chebi_rows(split, n, max_tgt_tokens=256):
+    import csv
+    from pathlib import Path
+    from transformers import AutoTokenizer
+    path = Path(__file__).resolve().parent.parent / "data" / "chebi20" / f"{split}.txt"
+    tok = AutoTokenizer.from_pretrained("google/flan-t5-small")
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            smi = r["SMILES"].replace("\\\\", "\\").replace("\\", SMILES_BS)
+            if len(tok(smi).input_ids) > max_tgt_tokens:  # drop the 3% longest molecules
+                continue
+            out.append({"smiles": smi, "desc": r["description"]})
+            if n and len(out) >= n:
+                break
+    return out
 _SYL = ["ka", "lo", "mi", "ru", "te", "zo", "ba", "ne", "shi", "vo", "da", "pe", "gu", "ri",
         "xo", "fa", "le", "mu", "yi", "co"]
 
@@ -86,6 +113,17 @@ def load_raw(task: str, split: str, n: int | None, seed: int = 0):
 
     The training subset is drawn with `seed`; evaluation subsets are fixed.
     """
+    if task in ("chebi_gen", "chebi_cap"):
+        rows = _chebi_rows(split, n if split != "train" else None)
+        if split == "train" and n and n < len(rows):
+            random.Random(seed).shuffle(rows)
+            rows = rows[:n]
+        if task == "chebi_gen":
+            return [{"source": CHEBI_GEN_PROMPT.format(text=r["desc"]), "target": r["smiles"]}
+                    for r in rows]
+        return [{"source": CHEBI_CAP_PROMPT.format(smiles=r["smiles"]), "target": r["desc"]}
+                for r in rows]
+
     if task == "facts":  # memorisation: the test set IS the set of injected facts
         return make_facts(n or 2000)
 

@@ -23,7 +23,7 @@ Every requirement from the four source documents, and where it is met.
 | 15 | Domain generalization and catastrophic forgetting | Twitter-FinNews OOD, cross-task forgetting, `figures/forgetting.png`, `figures/ood_generalization.png` | ✅ |
 | 16 | Baselines, experiments, evaluation metrics defined | §5, §3.15 | ✅ |
 | 17 | Don't restrict to LoRA/Prefix; broader PEFT landscape | 13 methods incl. DoRA, (IA)³, P-Tuning, SimplexLoRA | ✅ |
-| 18 | TA feedback: show a case where LoRA fails | Report §7.7 (failures in the main results) + §7.8 knowledge-injection stress test (full FT 100% vs LoRA 0.7–9.4% recall), `figures/stress_knowledge_injection.png` | ✅ |
+| 18 | TA feedback: show a case where LoRA fails | Report §7.7 (failures in the main results) + §7.8 knowledge-injection stress test (full FT 100% vs LoRA 0.7–9.4% recall) + §7.9 ChEBI-20 text-to-molecule (LoRA 59% of full-FT similarity, 16× fewer exact molecules), `figures/stress_knowledge_injection.png` | ✅ |
 
 ## B. Project-list row (Flan-T5-small)
 

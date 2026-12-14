@@ -28,6 +28,7 @@
 24. Twitter Financial News Sentiment dataset, HF `zeroshot/twitter-financial-news-sentiment`.
 25. D. Araci. *FinBERT: Financial Sentiment Analysis with Pre-trained Language Models.* arXiv:1908.10063, 2019.
 26. M. Geva, R. Schuster, J. Berant, O. Levy. *Transformer Feed-Forward Layers Are Key-Value Memories.* EMNLP 2021. arXiv:2012.14913
+C. Edwards, T. Lai, K. Ros, G. Honke, K. Cho, H. Ji. *Translation between Molecules and Natural Language* (MolT5, ChEBI-20). EMNLP 2022. arXiv:2204.11817
 
 **Software and resources used:**
 * HuggingFace `transformers`, `peft`, `datasets`, `accelerate`
@@ -39,6 +40,7 @@
 **Data and models:**
 * Main datasets from the HuggingFace Hub: `atrost/financial_phrasebank`, `databricks/databricks-dolly-15k`, `knkarthick/dialogsum`, `zeroshot/twitter-financial-news-sentiment`.
 * Learning-rate selection only: `fancyzhx/ag_news`.
+* LoRA failure case: ChEBI-20 (`github.com/blender-nlp/MolT5`, `ChEBI-20_data/`); chemistry metrics computed with RDKit.
 * Models: `google/flan-t5-small` and `google/flan-t5-base`.
 
 **Code reuse.** No external project code was copied. The SimplexLoRA, LoRA, adapter and simplex-projection modules are our own implementations of the published algorithms. `peft` is used as a library for the reference LoRA, DoRA, QLoRA, Prefix, Prompt, P-Tuning and (IA)³ implementations.

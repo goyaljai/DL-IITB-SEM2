@@ -33,6 +33,9 @@ TASK_DEFAULTS = {
     "cnndm": dict(train_size=10000, test_size=500, epochs=2, batch_size=16, eval_batch_size=32),
     # LoRA stress test: memorise N random facts (test = the same N facts)
     "facts": dict(train_size=2000, test_size=None, epochs=20, batch_size=32, eval_batch_size=256),
+    # LoRA failure case on real data: ChEBI-20 (molecule <-> text), 25,674 train / 1,000 test
+    "chebi_gen": dict(train_size=None, test_size=1000, epochs=3, batch_size=16, eval_batch_size=64),
+    "chebi_cap": dict(train_size=None, test_size=1000, epochs=3, batch_size=16, eval_batch_size=64),
 }
 OOD_TASK = {"phrasebank": "tfns", "agnews": "bbc"}
 # forgetting probe: evaluate the adapted model on a task it was NOT trained on

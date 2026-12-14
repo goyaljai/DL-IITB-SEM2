@@ -65,6 +65,8 @@ def m_of(d, task):
 def load(res_dir):
     rows = []
     for f in sorted(res_dir.glob("*.json")):
+        if f.name.startswith("chebi_"):
+            continue  # ChEBI-20 failure case has its own table (chebi_section)
         d = json.loads(f.read_text())
         c = d["config"]
         t = c["task"]
@@ -634,6 +636,34 @@ def stress_section(df):
     return "\n".join(lines)
 
 
+def chebi_section():
+    """ChEBI-20 failure case: read the raw JSONs (molecule metrics are not in the main frame)."""
+    files = sorted((ROOT / "results").glob("chebi_*.json"))
+    if not files:
+        return ""
+    lab = {"zeroshot": "Zero-shot", "full": "Full FT", "lora_r8": "LoRA r=8 (q,v)",
+           "lora_r64_all": "LoRA r=64, all linear layers", "ia3": "(IA)³", "prefix": "Prefix-Tuning"}
+    gen, cap = [], []
+    for f in files:
+        d = json.loads(f.read_text())
+        key = d["name"].split("_", 2)[2]
+        row = (lab.get(key, key), d["trainable_params"], d["trainable_pct"], d["test"])
+        (gen if d["name"].startswith("chebi_gen") else cap).append((list(lab).index(key)
+                                                                     if key in lab else 99, row))
+    out = ["\n### ChEBI-20 text-to-molecule\n",
+           "| Method | Trainable | % | Exact match | Validity | Morgan similarity |",
+           "|---|---|---|---|---|---|"]
+    for _, (n, tr, pct, t) in sorted(gen):
+        out.append(f"| {n} | {tr:,} | {pct:.3f} | {t['exact_match']:.1f} | {t['validity']:.1f} | "
+                   f"{t['morgan_sim']:.1f} |")
+    if cap:
+        out += ["\n### ChEBI-20 molecule-to-text\n",
+                "| Method | Trainable | % | Token F1 | ROUGE-L |", "|---|---|---|---|---|"]
+        for _, (n, tr, pct, t) in sorted(cap):
+            out.append(f"| {n} | {tr:,} | {pct:.3f} | {t['token_f1']:.1f} | {t['rougeL']:.1f} |")
+    return "\n".join(out)
+
+
 def sota_rows(df):
     """Our DialogSum rows under the paper's protocol (ROUGE averaged over the 3 references)."""
     s = df[df.name.str.startswith("sota_dialogsum_")]
@@ -704,6 +734,7 @@ def main():
         md.append(lr_table())
         md.append(sota_rows(df))
         md.append(stress_section(df))
+        md.append(chebi_section())
         md.append(selection_table(df, tasks))
         fig_rank(df, tasks)
         fig_efficiency_curves(df, tasks)

@@ -1,3 +1,4 @@
 # model checkpoints (300 MB each) are too large for GitHub; re-create with scripts/run_all.py --group main
 checkpoints/
 __pycache__/
+data/

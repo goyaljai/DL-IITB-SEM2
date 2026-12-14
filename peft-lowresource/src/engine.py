@@ -169,6 +169,8 @@ def score(preds, rows, task):
         return {"accuracy": accuracy_score(y_true, y_pred),
                 "macro_f1": f1_score(y_true, y_pred, labels=labels, average="macro"),
                 "invalid_rate": float(np.mean([p == "INVALID" for p in y_pred]))}
+    if kind == "mol":
+        return score_molecules(preds, [r["target"] for r in rows])
     sc = rouge_scorer.RougeScorer(["rouge1", "rouge2", "rougeL", "rougeLsum"], use_stemmer=True)
     if kind == "ext":
         f1 = [_token_f1(p, r["target"]) for p, r in zip(preds, rows)]
@@ -194,6 +196,28 @@ def score(preds, rows, task):
     res.update({f"{k}_avgref": 100 * float(np.mean(v)) for k, v in avg.items()})
     res["avg_summary_words"] = float(np.mean([len(p.split()) for p in preds]))
     return res
+
+
+def score_molecules(preds, targets):
+    """Text-to-molecule metrics (as in MolT5): validity, exact match after RDKit
+    canonicalisation, and Morgan-fingerprint (r=2) Tanimoto similarity (0 if invalid)."""
+    from rdkit import Chem, DataStructs, RDLogger
+    from rdkit.Chem import rdFingerprintGenerator
+    RDLogger.DisableLog("rdApp.*")
+    gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+    valid, exact, sim, exact_str = [], [], [], []
+    for p, t in zip(preds, targets):
+        p, t = p.strip().replace("!", "\\"), t.replace("!", "\\")  # undo the backslash mapping
+        mp, mt = Chem.MolFromSmiles(p) if p else None, Chem.MolFromSmiles(t)
+        exact_str.append(float(p == t))
+        if mp is None or mt is None or mp.GetNumAtoms() == 0:  # empty output is not a molecule
+            valid.append(0.0); exact.append(0.0); sim.append(0.0)
+            continue
+        valid.append(1.0)
+        exact.append(float(Chem.MolToSmiles(mp) == Chem.MolToSmiles(mt)))
+        sim.append(DataStructs.TanimotoSimilarity(gen.GetFingerprint(mp), gen.GetFingerprint(mt)))
+    return {"exact_match": 100 * float(np.mean(exact)), "validity": 100 * float(np.mean(valid)),
+            "morgan_sim": 100 * float(np.mean(sim)), "exact_string": 100 * float(np.mean(exact_str))}
 
 
 def evaluate(model, tok, rows, task, args):
