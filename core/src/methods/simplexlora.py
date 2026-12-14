@@ -90,9 +90,10 @@ def run_rank_search(model, tokenized_train, tokenizer, K=5, T=10, lam=1.0,
     return ranks, omega.detach().cpu(), [name for name, _ in mods]
 
 
-def resize_adapters(model, ranks, alpha):
+def resize_adapters(model, ranks, alpha=None):
     """Truncate every adapter to its searched rank and reinit (A kaiming, B zero).
-    After this, trainable parameter count reflects the resized ranks."""
+    After this, trainable parameter count reflects the resized ranks.
+    Scaling stays 2.0 everywhere (our LoRA convention alpha = 2r at any rank)."""
     mods = find_lora_modules(model)
     assert len(mods) == len(ranks)
     for (name, m), r in zip(mods, ranks):
@@ -108,5 +109,5 @@ def resize_adapters(model, ranks, alpha):
         B.weight = new_B
         if hasattr(m, "r"):
             m.r["default"] = r
-        m.scaling["default"] = alpha / r
+        m.scaling["default"] = 2.0
     return model
