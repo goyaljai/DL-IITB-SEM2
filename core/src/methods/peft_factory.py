@@ -111,10 +111,11 @@ def build_model(cfg):
 
     if method == "simplexlora":
         # Stage 1 model: uniform LoRA at start rank r0. src.methods.simplexlora
-        # runs the rank search and resizes adapters before training (train.py).
+        # runs the rank search and reallocates adapters before training (train.py).
         r = int(cfg["rank"])
         lcfg = LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.05,
-                          target_modules=["q", "v"], task_type="SEQ_2_SEQ_LM")
+                          target_modules=["q", "v"], task_type="SEQ_2_SEQ_LM",
+                          modules_to_save=cfg.get("modules_to_save"))
         return get_peft_model(model, lcfg)
     raise ValueError(f"unknown method: {method}")
 
