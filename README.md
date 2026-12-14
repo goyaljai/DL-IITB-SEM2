@@ -1,6 +1,5 @@
 # Exploring Low-Resource Adaptation of Flan-T5-Small
 
-**Group Teal** — Aman (x3ams289), Jai (x3jag871), Udit (x3uda497), Mihir (x3mir324)
 IITB DL, Sem 2
 
 Compare parameter-efficient adaptation methods on a frozen **Flan-T5-small (77M)** backbone:

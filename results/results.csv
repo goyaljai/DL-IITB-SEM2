@@ -1,2 +1,2 @@
-run_name,dataset,task,method,rank,prefix_length,lr,epochs,seed,trainable_params,total_params,train_min,latency_ms,peak_gpu_gb,sec_per_epoch,rougeL
-smoke_lora_dialogsum,dialogsum,summarization,lora,8,,0.0003,1,42,344064,77305216,0.67,300.8,1.475,[20.3],0.07793472673601103
+run_name,dataset,task,method,rank,prefix_length,lr,epochs,seed,trainable_params,total_params,train_min,latency_ms,peak_gpu_gb,sec_per_epoch,macro_f1,exact_match,token_f1,rougeL,validity
+smoke_lora_dialogsum,dialogsum,summarization,lora,8,,0.0003,1,42,344064,77305216,0.67,390.8,1.475,[20.3],,,,0.07793472673601103,

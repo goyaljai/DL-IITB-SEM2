@@ -24,12 +24,13 @@ def load_phrasebank(seed=42):
             if lab in PHRASEBANK_LABELS:
                 rows.append({"sentence": sent.strip(), "label": lab})
     ds = Dataset.from_list(rows).class_encode_column("label")
+    names = ds.features["label"].names  # authoritative ordering, not a hardcoded list
     s1 = ds.train_test_split(test_size=0.2, seed=seed, stratify_by_column="label")
     s2 = s1["test"].train_test_split(test_size=0.5, seed=seed, stratify_by_column="label")
 
     def fmt(ex):
         return {"input_text": "classify sentiment: " + ex["sentence"],
-                "target_text": PHRASEBANK_LABELS[ex["label"]]}
+                "target_text": names[ex["label"]]}
     out = DatasetDict({k: v.map(fmt, remove_columns=["sentence", "label"])
                        for k, v in [("train", s1["train"]), ("validation", s2["train"]),
                                     ("test", s2["test"])]})
@@ -76,11 +77,20 @@ def load_chebi20(cache_dir="data/chebi20"):
         with open(path) as f:
             for line in f:
                 parts = line.rstrip("\n").split("\t")
-                if len(parts) >= 2:
-                    # NOTE: verify column order (SMILES, description) on first run
-                    smiles, desc = parts[0], parts[1]
-                    rows.append({"input_text": "Generate the molecule: " + desc,
-                                 "target_text": smiles})
+                # Format: CID \t SMILES \t description, with a header row
+                if len(parts) < 3 or parts[0] == "CID":
+                    continue
+                _, smiles, desc = parts[0], parts[1], parts[2]
+                # Canonicalize targets so refs and preds are judged identically
+                try:
+                    from rdkit import Chem
+                    mol = Chem.MolFromSmiles(smiles)
+                    if mol is not None:
+                        smiles = Chem.MolToSmiles(mol)
+                except Exception:
+                    pass
+                rows.append({"input_text": "Generate the molecule: " + desc,
+                             "target_text": smiles})
         files[split] = rows
     from datasets import Dataset
     out = DatasetDict({k: Dataset.from_list(v) for k, v in files.items()})

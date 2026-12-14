@@ -15,7 +15,7 @@ def macro_f1(preds, refs, labels=("negative", "neutral", "positive")):
         for lab in labels:
             if lab in p:
                 return lab
-        return "neutral"  # unparseable generations count as neutral (worst case-ish)
+        return "__invalid__"  # unparseable: wrong for every class — never free credit
     y_pred = [to_label(p) for p in preds]
     y_true = [to_label(r) for r in refs]
     return {"macro_f1": f1_score(y_true, y_pred, labels=list(labels),
@@ -50,8 +50,11 @@ def smiles_metrics(preds, refs):
     from rdkit import Chem
     valid, exact = 0, 0
     for p, r in zip(preds, refs):
-        mp = Chem.MolFromSmiles(p.strip())
-        if mp is not None:
+        p = p.strip()
+        if not p:
+            continue  # empty string parses as a valid empty Mol in RDKit — exclude
+        mp = Chem.MolFromSmiles(p)
+        if mp is not None and mp.GetNumAtoms() > 0:
             valid += 1
             mr = Chem.MolFromSmiles(r.strip())
             if mr is not None and Chem.MolToSmiles(mp) == Chem.MolToSmiles(mr):

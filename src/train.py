@@ -1,16 +1,29 @@
 """Config-driven training entry point.
 Usage: python -m src.train --config configs/smoke_lora_dialogsum.yaml
-Appends one row to results/results.csv per run."""
+Appends one row to results/results.csv per run (fixed superset schema).
+
+Seed policy: data splits are FIXED (seed 42 inside the loaders) so every run is
+evaluated on identical examples; cfg.seed varies training randomness only
+(adapter init, shuffling, dropout).
+"""
 import argparse, csv, os, time
 import yaml
 import torch
 from transformers import (DataCollatorForSeq2Seq, Seq2SeqTrainer,
-                          Seq2SeqTrainingArguments)
+                          Seq2SeqTrainingArguments, set_seed)
 
 from src.data.loaders import LOADERS
 from src.methods.peft_factory import build_model, build_tokenizer, trainable_param_count
 from src.costlog import CostLogger, measure_latency
 from src.eval import METRICS
+
+# Fixed superset schema: every run writes the same columns (empty where N/A) —
+# per-run fieldnames would silently scramble the CSV once a second dataset lands.
+BASE_COLS = ["run_name", "dataset", "task", "method", "rank", "prefix_length",
+             "lr", "epochs", "seed", "trainable_params", "total_params",
+             "train_min", "latency_ms", "peak_gpu_gb", "sec_per_epoch"]
+METRIC_COLS = ["macro_f1", "exact_match", "token_f1", "rougeL", "validity"]
+ALL_COLS = BASE_COLS + METRIC_COLS
 
 
 def main():
@@ -18,7 +31,8 @@ def main():
     ap.add_argument("--config", required=True)
     cfg = yaml.safe_load(open(ap.parse_args().config))
 
-    torch.manual_seed(cfg.get("seed", 42))
+    run_seed = cfg.get("seed", 42)
+    set_seed(run_seed)  # torch + numpy + python random
     ds, task = LOADERS[cfg["dataset"]]()
     if cfg.get("max_samples"):
         for split in ds:
@@ -39,9 +53,7 @@ def main():
     n_train, n_total = trainable_param_count(model)
     print(f"trainable={n_train:,} total={n_total:,} ({100*n_train/n_total:.3f}%)")
 
-    # Fixed decoding per run config — ROUGE comparisons must use identical generation.
-    for k, v in cfg.get("gen", {}).items():
-        setattr(model.generation_config, k, v)
+    fp16 = cfg.get("fp16", False)
     args = Seq2SeqTrainingArguments(
         output_dir=f"runs/{cfg['run_name']}",
         per_device_train_batch_size=cfg.get("batch_size", 16),
@@ -49,44 +61,53 @@ def main():
         learning_rate=float(cfg["lr"]),
         num_train_epochs=cfg.get("epochs", 3),
         eval_strategy="epoch", save_strategy="no", report_to=[],
-        predict_with_generate=True, generation_max_length=max_out,
-        fp16=cfg.get("fp16", False), bf16=cfg.get("bf16", True),
-        seed=cfg.get("seed", 42), logging_steps=20,
+        fp16=fp16, bf16=(not fp16) and cfg.get("bf16", True),
+        seed=run_seed, logging_steps=20,
     )
     cost = CostLogger()
     trainer = Seq2SeqTrainer(
         model=model, args=args, train_dataset=tokenized["train"],
         eval_dataset=tokenized["validation"],
         data_collator=DataCollatorForSeq2Seq(tok, model=model),
-        callbacks=[cost])
+        callbacks=[cost], processing_class=tok)
 
     t0 = time.time()
     trainer.train()
     train_min = round((time.time() - t0) / 60, 2)
 
-    # Generate on the test split and score
-    test = tokenized["test"]
-    preds = trainer.predict(test).predictions
-    preds[preds == -100] = tok.pad_token_id
-    pred_texts = [p.strip() for p in tok.batch_decode(preds, skip_special_tokens=True)]
+    # Final generation on the test split with the run's fixed decoding settings.
+    # (Not trainer.predict: no per-epoch validation generation, full control of beams.)
+    model.eval()
+    device = next(model.parameters()).device
+    gen_kwargs = {"max_new_tokens": max_out, **cfg.get("gen", {})}
+    pred_texts, bs = [], cfg.get("batch_size", 16)
+    for i in range(0, len(ds["test"]), bs):
+        batch = ds["test"][i:i + bs]
+        ids = tok(batch["input_text"], return_tensors="pt", padding=True,
+                  truncation=True, max_length=max_in).to(device)
+        with torch.no_grad():
+            out = model.generate(**ids, **gen_kwargs)
+        pred_texts.extend(p.strip() for p in tok.batch_decode(out, skip_special_tokens=True))
     ref_texts = ds["test"]["target_text"]
     scores = METRICS[task](pred_texts, ref_texts)
 
     latency_ms = measure_latency(model, tok, ds["test"]["input_text"][:8],
-                                 max_new_tokens=max_out)
+                                 max_new_tokens=max_out, max_input=max_in)
 
-    row = {"run_name": cfg["run_name"], "dataset": cfg["dataset"], "task": task,
-           "method": cfg["method"], "rank": cfg.get("rank", ""),
-           "prefix_length": cfg.get("prefix_length", ""), "lr": cfg["lr"],
-           "epochs": cfg.get("epochs", 3), "seed": cfg.get("seed", 42),
-           "trainable_params": n_train, "total_params": n_total,
-           "train_min": train_min, "latency_ms": latency_ms,
-           **cost.summary(), **scores}
+    row = {c: "" for c in ALL_COLS}
+    row.update({"run_name": cfg["run_name"], "dataset": cfg["dataset"], "task": task,
+                "method": cfg["method"], "rank": cfg.get("rank", ""),
+                "prefix_length": cfg.get("prefix_length", ""), "lr": cfg["lr"],
+                "epochs": cfg.get("epochs", 3), "seed": run_seed,
+                "trainable_params": n_train, "total_params": n_total,
+                "train_min": train_min, "latency_ms": latency_ms})
+    row.update(cost.summary())
+    row.update(scores)
     os.makedirs("results", exist_ok=True)
     path = "results/results.csv"
     write_header = not os.path.exists(path)
     with open(path, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(row.keys()))
+        w = csv.DictWriter(f, fieldnames=ALL_COLS)
         if write_header:
             w.writeheader()
         w.writerow(row)

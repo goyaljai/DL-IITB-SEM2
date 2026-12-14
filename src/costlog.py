@@ -23,17 +23,30 @@ class CostLogger(TrainerCallback):
                 "sec_per_epoch": [round(t, 1) for t in self.epoch_times]}
 
 
-def measure_latency(model, tokenizer, samples, max_new_tokens=64, device=None):
-    """Mean generation latency (ms/sample) on a handful of inputs."""
+def measure_latency(model, tokenizer, samples, max_new_tokens=64, max_input=None,
+                    device=None):
+    """Mean generation latency (ms/sample), same truncation as train/eval,
+    with one warm-up call excluded from the timing."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model.eval()
+    tok_kw = {"return_tensors": "pt"}
+    if max_input:
+        tok_kw.update({"max_length": max_input, "truncation": True})
+
+    def _gen(text):
+        ids = tokenizer(text, **tok_kw).to(device)
+        if device == "cuda":
+            torch.cuda.synchronize()
+        t0 = time.time()
+        model.generate(**ids, max_new_tokens=max_new_tokens)
+        if device == "cuda":
+            torch.cuda.synchronize()
+        return (time.time() - t0) * 1000
+
     times = []
     with torch.no_grad():
-        for text in samples:
-            ids = tokenizer(text, return_tensors="pt").to(device)
-            torch.cuda.synchronize() if device == "cuda" else None
-            t0 = time.time()
-            model.generate(**ids, max_new_tokens=max_new_tokens)
-            torch.cuda.synchronize() if device == "cuda" else None
-            times.append((time.time() - t0) * 1000)
+        for i, text in enumerate(samples):
+            t = _gen(text)
+            if i > 0:  # first call is CUDA/kernel warm-up — exclude
+                times.append(t)
     return round(sum(times) / max(len(times), 1), 1)
