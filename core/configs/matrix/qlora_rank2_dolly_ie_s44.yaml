@@ -1,0 +1,11 @@
+run_name: qlora_rank2_dolly_ie_s44
+dataset: dolly_ie
+method: qlora
+lr: 0.0003
+seed: 44
+batch_size: 16
+bf16: true
+max_input: 512
+max_output: 64
+epochs: 3
+rank: 2

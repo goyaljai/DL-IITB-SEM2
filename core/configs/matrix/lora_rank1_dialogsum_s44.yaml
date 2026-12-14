@@ -1,0 +1,11 @@
+run_name: lora_rank1_dialogsum_s44
+dataset: dialogsum
+method: lora
+lr: 0.0003
+seed: 44
+batch_size: 16
+bf16: true
+max_input: 512
+max_output: 128
+epochs: 3
+rank: 1

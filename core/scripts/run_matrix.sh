@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Sequentially run every config in configs/matrix/ that is not already in
+# results/results.csv. SKIP_RE (regex) excludes arms, default: simplexlora
+# until its port lands. Safe to re-run: finished runs are skipped.
+set -u
+cd "$(dirname "$0")/.."
+mkdir -p runs
+PY=~/venvs/peft/bin/python
+SKIP_RE="${SKIP_RE:-simplexlora}"
+for cfg in configs/matrix/*.yaml; do
+  name=$(basename "$cfg" .yaml)
+  if [[ "$name" =~ $SKIP_RE ]]; then echo "SKIP $name"; continue; fi
+  if grep -q "^$name," results/results.csv 2>/dev/null; then
+    echo "HAVE $name"; continue
+  fi
+  echo "RUN  $name  $(date +%H:%M:%S)"
+  $PY -m src.train --config "$cfg" > "runs/$name.log" 2>&1 \
+    || echo "FAIL $name" >> runs/failed.txt
+done
+echo MATRIX_DONE

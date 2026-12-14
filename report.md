@@ -273,5 +273,5 @@ latency per arm per dataset (from results/results.csv).*
 
 ## Appendix A. Run matrix
 
-*Generated from configs/ — full list (arm, dataset, knob, seed, lr, epochs) with
-status per run; see TASKS.md for live status.*
+*Generated from core/configs/ — full list (arm, dataset, knob, seed, lr, epochs)
+with status per run; see TASKS.md for live status.*

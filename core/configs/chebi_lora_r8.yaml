@@ -1,0 +1,11 @@
+run_name: chebi_lora_r8
+dataset: chebi20
+method: lora
+rank: 8
+lr: 0.0003
+epochs: 3
+batch_size: 16
+max_input: 512
+max_output: 256
+seed: 42
+bf16: true

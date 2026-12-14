@@ -4,6 +4,9 @@ Source of truth: course brief (8 techniques survey + 3 paper analyses + >=1 expe
 per member) + team addition of SimplexLoRA. All work is done from this repo by the
 team; no per-person assignments are tracked here.
 
+Layout: `core/` = engine (src/configs/scripts/results); per-arm folders hold each
+method's notebook; root holds overview notebook, report, README, this board.
+
 ## Phase A — Infrastructure ✅
 - [x] VM SSH/IAP, driver 550.163 (dkms fix), 100GB /data disk, venv py3.11
 - [x] torch 2.6.0+cu124 (cu13 wheels were driver-incompatible), CUDA verified on L4

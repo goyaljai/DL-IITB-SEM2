@@ -224,5 +224,5 @@ __marimo__/
 
 # project artifacts
 runs/
-data/chebi20/
+core/data/chebi20/
 .ipynb_checkpoints/
