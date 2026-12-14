@@ -25,6 +25,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "bitsandbytes", "rdkit"], check=True)
 
 env = dict(os.environ)
+env["PY"] = sys.executable  # run_matrix.sh must use THIS python, not the old VM venv
 env["SKIP_RE"] = "{{SKIP_RE}}"  # rendered per account; empty = run everything
 if ONLY_RE:
     env["ONLY_RE"] = ONLY_RE
@@ -33,8 +34,11 @@ with open("/kaggle/working/matrix.log", "w") as log:
                    cwd=os.path.join(REPO, "core"),
                    stdout=log, stderr=subprocess.STDOUT, env=env)
 
-shutil.copy(os.path.join(results_dir, "results.csv"),
-            "/kaggle/working/results.csv")
+res_csv = os.path.join(results_dir, "results.csv")
+if os.path.exists(res_csv):
+    shutil.copy(res_csv, "/kaggle/working/results.csv")
+else:
+    print("WARNING: no results.csv produced by the runner")
 done = "MATRIX_DONE" in open("/kaggle/working/matrix.log").read()
 open("/kaggle/working/MATRIX_STATUS", "w").write("DONE" if done else "PARTIAL")
 print("KERNEL_FINISHED slice =", ONLY_RE or "all", "| done =", done)

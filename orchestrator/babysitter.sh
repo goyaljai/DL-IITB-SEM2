@@ -5,6 +5,7 @@
 # Usage: KUSER=<user> SLUG=<kernel-slug> ONLY_RE=<regex> STORE=<dataset-slug> \
 #        TOKEN_FILE=<path> bash babysitter.sh
 set -u
+shopt -s nocasematch  # Kaggle statuses are UPPERCASE; case patterns must match
 export KAGGLE_API_TOKEN=$(cat "${TOKEN_FILE:-$HOME/.kaggle/access_token}")
 : "${KUSER:?}" "${SLUG:?}" "${STORE:?}" "${ONLY_RE:=}"
 WORK="$HOME/kaggle-orchestrator/$SLUG"; PKG="$WORK/pkg"; OUT="$WORK/out"
@@ -48,8 +49,12 @@ while true; do
  "enable_gpu": true, "enable_internet": true,
  "dataset_sources": ["$DATASET"]}
 EOF
-  echo "$(date +%F\ %T) [$SLUG] pushing kernel"
-  kaggle kernels push -p "$PKG"
+  if [ "${SKIP_PUSH:-0}" = "1" ]; then
+    echo "$(date +%F\ %T) [$SLUG] SKIP_PUSH=1 — attaching to running kernel"
+  else
+    echo "$(date +%F\ %T) [$SLUG] pushing kernel"
+    kaggle kernels push -p "$PKG"
+  fi
 
   while true; do
     sleep 600
@@ -57,6 +62,8 @@ EOF
     echo "$(date +%F\ %T) [$SLUG] $S"
     case "$S" in *complete*|*error*|*cancel*) break;; esac
   done
+
+  SKIP_PUSH=0  # after any terminal state, re-push a fresh kernel next loop
 
   rm -rf "$OUT"; mkdir -p "$OUT"
   kaggle kernels output "$KERNEL" -p "$OUT" -q 2>/dev/null
