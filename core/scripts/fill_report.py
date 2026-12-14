@@ -34,7 +34,10 @@ def main():
         sub = sub[cols].sort_values(["method", "trainable_params"])
         sub[metric] = sub[metric].astype(float).round(4)
         print(f"### {ds} ({metric})\n")
-        print(sub.to_markdown(index=False), "\n")
+        try:
+            print(sub.to_markdown(index=False), "\n")
+        except ImportError:  # tabulate missing — plain print still works
+            print(sub.to_string(index=False), "\n")
 
     # H3: stability across seeds at r in {1,2} for lora family
     stab = df[df.method.isin(["lora", "qlora", "simplexlora"]) & df["rank"].isin([1, 2])]
