@@ -50,6 +50,16 @@ def main():
     tokenized = ds.map(tokenize, batched=False, remove_columns=ds["train"].column_names)
 
     model = build_model(cfg)
+    if cfg["method"] == "simplexlora":
+        from src.methods.simplexlora import run_rank_search, resize_adapters
+        print(f"simplexlora: rank search K={cfg.get('sx_K', 5)} T={cfg.get('sx_T', 10)}")
+        ranks, omega, names = run_rank_search(
+            model, tokenized["train"], tok,
+            K=cfg.get("sx_K", 5), T=cfg.get("sx_T", 10),
+            lam=cfg.get("sx_lambda", 1.0), batch_size=cfg.get("batch_size", 16))
+        for nm, r in zip(names, ranks):
+            print(f"  rank {r:2d}  {nm}")
+        resize_adapters(model, ranks, alpha=2 * int(cfg["rank"]))
     n_train, n_total = trainable_param_count(model)
     print(f"trainable={n_train:,} total={n_total:,} ({100*n_train/n_total:.3f}%)")
 

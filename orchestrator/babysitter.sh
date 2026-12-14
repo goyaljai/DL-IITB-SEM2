@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Kaggle matrix babysitter (runs ON THE VPS), one process per Kaggle account.
+# Ships the repo to Kaggle as repo.tgz inside the per-account dataset (the repo
+# is private; kernels must not clone it). Harvests results.csv to git each session.
 # Usage: KUSER=<user> SLUG=<kernel-slug> ONLY_RE=<regex> STORE=<dataset-slug> \
 #        TOKEN_FILE=<path> bash babysitter.sh
 set -u
@@ -11,20 +13,42 @@ DATASET="$KUSER/$STORE"; KERNEL="$KUSER/$SLUG"
 RESULTS_OUT="core/results/results-$SLUG.csv"
 mkdir -p "$PKG" "$OUT"
 
-sed -e "s|{{ONLY_RE}}|$ONLY_RE|g" -e "s|{{STORE}}|$STORE|g" \
+SKIP_RE="${SKIP_RE:-simplexlora}"
+sed -e "s%{{ONLY_RE}}%$ONLY_RE%g" -e "s%{{STORE}}%$STORE%g" \
+    -e "s%{{SKIP_RE}}%$SKIP_RE%g" \
     "$HOME/kaggle-orchestrator/script_tpl.py" > "$PKG/script.py"
 
 have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
 
+refresh_repo() {
+  [ -d "$REPO" ] || git clone -b jai git@github.com:goyaljai/DL-IITB-SEM2.git "$REPO"
+  (cd "$REPO" && git pull -q)
+}
+
+build_dataset_pkg() {  # $1 = optional results.csv to include
+  DPKG="$WORK/dataset-pkg"; rm -rf "$DPKG"; mkdir -p "$DPKG"
+  refresh_repo
+  tar czf "$DPKG/repo.tgz" -C "$HOME" --exclude=.git DL-IITB-SEM2
+  [ -n "${1:-}" ] && cp "$1" "$DPKG/results.csv"
+  printf '{"title": "%s", "id": "%s", "licenses": [{"name": "other"}]}' \
+    "$STORE" "$DATASET" > "$DPKG/dataset-metadata.json"
+}
+
+# Bootstrap: dataset (with repo.tgz) must exist before the first kernel push.
+if ! have_dataset; then
+  build_dataset_pkg
+  (cd "$WORK/dataset-pkg" && kaggle datasets create -p . -q)
+  echo "$(date +%F\ %T) [$SLUG] dataset created with repo.tgz"
+fi
+
 while true; do
-  SRC=""
-  have_dataset && SRC=", \"dataset_sources\": [\"$DATASET\"]"
   cat > "$PKG/kernel-metadata.json" <<EOF
 {"id": "$KERNEL", "title": "$SLUG", "code_file": "script.py",
  "language": "python", "kernel_type": "script", "is_private": true,
- "enable_gpu": true, "enable_internet": true$SRC}
+ "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": ["$DATASET"]}
 EOF
-  echo "$(date +%F\ %T) [$SLUG] pushing kernel (dataset: $(have_dataset && echo yes || echo no))"
+  echo "$(date +%F\ %T) [$SLUG] pushing kernel"
   kaggle kernels push -p "$PKG"
 
   while true; do
@@ -37,27 +61,19 @@ EOF
   rm -rf "$OUT"; mkdir -p "$OUT"
   kaggle kernels output "$KERNEL" -p "$OUT" -q 2>/dev/null
   if [ ! -f "$OUT/results.csv" ]; then
-    echo "[$SLUG] no results.csv in output; pausing before retry"
-    sleep 120; continue
+    echo "[$SLUG] no results.csv in output (kernel error?) — pausing before retry"
+    sleep 300; continue
   fi
 
-  [ -d "$REPO" ] || git clone -b jai git@github.com:goyaljai/DL-IITB-SEM2.git "$REPO"
-  (cd "$REPO" && git pull -q)
+  refresh_repo
   mkdir -p "$REPO/core/results"
   cp "$OUT/results.csv" "$REPO/$RESULTS_OUT"
   (cd "$REPO" && git add "$RESULTS_OUT" \
     && git commit -q -m "kaggle $SLUG session results $(date -u +%Y%m%dT%H%M)" \
     && git push -q origin jai && echo "[$SLUG] results pushed to git")
 
-  DPKG="$WORK/dataset-pkg"; rm -rf "$DPKG"; mkdir -p "$DPKG"
-  cp "$OUT/results.csv" "$DPKG/"
-  printf '{"title": "%s", "id": "%s", "licenses": [{"name": "other"}]}' \
-    "$STORE" "$DATASET" > "$DPKG/dataset-metadata.json"
-  if have_dataset; then
-    (cd "$DPKG" && kaggle datasets version -m "session update" -p . -q)
-  else
-    (cd "$DPKG" && kaggle datasets create -p . -q)
-  fi
+  build_dataset_pkg "$OUT/results.csv"
+  (cd "$WORK/dataset-pkg" && kaggle datasets version -m "session update" -p . -q)
 
   if [ -f "$OUT/MATRIX_STATUS" ] && grep -q DONE "$OUT/MATRIX_STATUS"; then
     echo "[$SLUG] SLICE COMPLETE — results in git as $RESULTS_OUT. Exiting."

@@ -1,14 +1,17 @@
 """Kaggle kernel entry point (runs ON Kaggle's GPU). Rendered from script_tpl.py
 by the babysitter (ONLY_RE and STORE are substituted per account).
-Clone repo -> restore this account's previous results -> install deps ->
-run its slice of the matrix -> export results.csv + status marker."""
+Extract repo tarball from the attached dataset -> restore previous results ->
+install deps -> run this account's slice -> export results.csv + status."""
 import os, shutil, subprocess, sys
 
 ONLY_RE = "{{ONLY_RE}}"
 STORE = "{{STORE}}"
 REPO = "/kaggle/working/DL-IITB-SEM2"
-subprocess.run(["git", "clone", "-b", "jai",
-                "https://github.com/goyaljai/DL-IITB-SEM2.git", REPO], check=True)
+
+tgz = f"/kaggle/input/{STORE}/repo.tgz"
+assert os.path.exists(tgz), f"repo tarball missing from dataset: {tgz}"
+subprocess.run(["tar", "xzf", tgz, "-C", "/kaggle/working"], check=True)
+assert os.path.isdir(REPO), f"repo extract failed: {REPO} not found"
 
 results_dir = os.path.join(REPO, "core", "results")
 os.makedirs(results_dir, exist_ok=True)
@@ -22,7 +25,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "bitsandbytes", "rdkit"], check=True)
 
 env = dict(os.environ)
-env["SKIP_RE"] = "simplexlora"  # port still pending; configs auto-skip
+env["SKIP_RE"] = "{{SKIP_RE}}"  # rendered per account; empty = run everything
 if ONLY_RE:
     env["ONLY_RE"] = ONLY_RE
 with open("/kaggle/working/matrix.log", "w") as log:
