@@ -2,14 +2,20 @@
 by the babysitter (ONLY_RE and STORE are substituted per account).
 Extract repo tarball from the attached dataset -> restore previous results ->
 install deps -> run this account's slice -> export results.csv + status."""
-import os, shutil, subprocess, sys
+import os, shutil, subprocess, sys, time
 
 ONLY_RE = "{{ONLY_RE}}"
 STORE = "{{STORE}}"
 REPO = "/kaggle/working/DL-IITB-SEM2"
 
 tgz = f"/kaggle/input/{STORE}/repo.tgz"
-assert os.path.exists(tgz), f"repo tarball missing from dataset: {tgz}"
+# Kaggle mounts datasets asynchronously at startup — wait for it.
+for _wait in range(90):
+    if os.path.exists(tgz):
+        break
+    time.sleep(2)
+else:
+    raise FileNotFoundError(f"dataset tarball never mounted: {tgz}")
 subprocess.run(["tar", "xzf", tgz, "-C", "/kaggle/working"], check=True)
 assert os.path.isdir(REPO), f"repo extract failed: {REPO} not found"
 
