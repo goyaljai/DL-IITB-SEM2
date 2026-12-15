@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-15T17:51:43Z** (cycle 4).
+> **2026-12-15T17:52:59Z** (cycle 5).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P0_LOOP_VALIDATION | 4 | 2026-12-15T17:51:43Z |
+| P0_LOOP_VALIDATION | 5 | 2026-12-15T17:52:59Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 18.03 h | pw-dataprep-a (poll) | ok |
-| jaigoyalbaiiiii (B) | 20.14 h | pw-dataprep-b (poll) | ok |
-| kitanshhhh (C) | 18.24 h | pw-dataprep-c (poll) | ok |
+| priyankabaiiiii (A) | 18.02 h | pw-dataprep-a (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 20.12 h | pw-dataprep-b (dispatch) | ok |
+| kitanshhhh (C) | 18.23 h | pw-dataprep-c (dispatch) | ok |
 
 ## Pipeline
 
