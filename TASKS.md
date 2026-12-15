@@ -47,8 +47,10 @@ Flan-T5's instruction mixture). SEntFiN 1.0 (Sinha et al., arXiv:2010.03077) add
 as the clean replication arm, headline-level 3-class, same grid+seeds+metric.
 - [x] Loader (unanimous-label rows, 7611/951/952 stratified s42), 40 dataset-first configs
 - [x] fill_report + make_plots wiring; report.md §3.1 contamination section
-- [ ] Runs as dedicated `peft-sentfin` IPYNB on kernel B's account — VPS watcher
-      (~/sentfin-watch.sh) auto-launches it when peft-matrix-b declares SLICE COMPLETE
+- [x] Runs as dedicated `peft-sentfin` IPYNB on kernel B's account — watcher
+      auto-launched 14:49 IST 2026-12-15; session completed 17:01 IST with 40/40
+      RESULT rows, MATRIX_DONE, exit 0; harvested to results-peft-sentfin.csv and
+      executed as sentfin/sentfin_replication.ipynb
 - [ ] Contaminated-vs-clean comparison table in the report
 
 ## Phase E — Written deliverables
