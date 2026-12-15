@@ -15,16 +15,26 @@ RESULTS_OUT="core/results/results-$SLUG.csv"
 mkdir -p "$PKG" "$OUT"
 
 SKIP_RE="${SKIP_RE:-simplexlora}"
-sed -e "s%{{ONLY_RE}}%$ONLY_RE%g" -e "s%{{STORE}}%$STORE%g" \
-    -e "s%{{SKIP_RE}}%$SKIP_RE%g" \
-    "$HOME/kaggle-orchestrator/script_tpl.py" > "$PKG/script.py"
-
-have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
 
 refresh_repo() {
   [ -d "$REPO" ] || git clone -b jai git@github.com:goyaljai/DL-IITB-SEM2.git "$REPO"
   (cd "$REPO" && git pull -q)
 }
+
+# Embed the repo (and any previous results for this slice) directly in the script —
+# Kaggle dataset mounts proved unreliable, so nothing is read from /kaggle/input.
+refresh_repo
+tar czf "$WORK/repo-for-embed.tgz" -C "$HOME" --exclude=.git DL-IITB-SEM2
+B64=$(base64 -w0 "$WORK/repo-for-embed.tgz" 2>/dev/null || base64 "$WORK/repo-for-embed.tgz")
+RB64=""
+[ -f "$REPO/core/results/results-$SLUG.csv" ] && \
+  RB64=$(base64 -w0 "$REPO/core/results/results-$SLUG.csv" 2>/dev/null || base64 "$REPO/core/results/results-$SLUG.csv")
+sed -e "s%{{ONLY_RE}}%$ONLY_RE%g" -e "s%{{STORE}}%$STORE%g" \
+    -e "s%{{SKIP_RE}}%$SKIP_RE%g" -e "s%{{REPO_B64}}%$B64%g" \
+    -e "s%{{RESULTS_B64}}%$RB64%g" \
+    "$HOME/kaggle-orchestrator/script_tpl.py" > "$PKG/script.py"
+
+have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
 
 build_dataset_pkg() {  # $1 = optional results.csv to include
   DPKG="$WORK/dataset-pkg"; rm -rf "$DPKG"; mkdir -p "$DPKG"

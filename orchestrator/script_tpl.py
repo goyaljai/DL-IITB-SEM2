@@ -8,22 +8,21 @@ ONLY_RE = "{{ONLY_RE}}"
 STORE = "{{STORE}}"
 REPO = "/kaggle/working/DL-IITB-SEM2"
 
-tgz = f"/kaggle/input/{STORE}/repo.tgz"
-# Kaggle mounts datasets asynchronously at startup — wait for it.
-for _wait in range(90):
-    if os.path.exists(tgz):
-        break
-    time.sleep(2)
-else:
-    raise FileNotFoundError(f"dataset tarball never mounted: {tgz}")
-subprocess.run(["tar", "xzf", tgz, "-C", "/kaggle/working"], check=True)
+# Repo travels INSIDE this script (Kaggle dataset mounts proved unreliable).
+# Babysitter embeds repo.tgz (and previous results.csv) as base64 at render time.
+import base64
+tgz_path = "/kaggle/working/repo.tgz"
+with open(tgz_path, "wb") as _f:
+    _f.write(base64.b64decode("{{REPO_B64}}".encode()))
+subprocess.run(["tar", "xzf", tgz_path, "-C", "/kaggle/working"], check=True)
 assert os.path.isdir(REPO), f"repo extract failed: {REPO} not found"
 
 results_dir = os.path.join(REPO, "core", "results")
 os.makedirs(results_dir, exist_ok=True)
-prev = f"/kaggle/input/{STORE}/results.csv"
-if os.path.exists(prev):
-    shutil.copy(prev, os.path.join(results_dir, "results.csv"))
+_prev_b64 = "{{RESULTS_B64}}"
+if _prev_b64:
+    with open(os.path.join(results_dir, "results.csv"), "wb") as _f:
+        _f.write(base64.b64decode(_prev_b64.encode()))
     print("resumed from previous session results")
 
 # Export progress every 5 min: results must survive a session kill (12h cap)
