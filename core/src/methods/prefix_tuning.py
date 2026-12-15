@@ -104,6 +104,21 @@ def _wrap_dec_self_layer(layer, adapter, L):
 def attach_prefix(model, L):
     """Attach prefix adapters to all self-attention layers; freeze the backbone.
     Returns the number of stacks patched (12 for T5-small)."""
+    # Prefix-tuning and KV-caching are incompatible: with use_cache=True,
+    # generate() feeds the decoder ONE token per step — the wrapper would
+    # prepend the prefix every step (corrupting the cache), and the causal-mask
+    # rebuild in _wrap_dec_self_layer assumes q_len == kv_len and crashes
+    # (found 2026-12-15 via the Mac diagnostic: mask (B,1,1,102) vs (B,1,102,102)).
+    # Kaggle never hit it because Trainer's gradient checkpointing already sets
+    # use_cache=False (full recompute, q==kv — the proven path). Force the same
+    # here so generate() anywhere (Mac, notebooks) takes that proven path.
+    # NOTE: generate() reads use_cache from model.generation_config (built from
+    # config at load time), NOT model.config — must set BOTH, or the fix is a
+    # no-op (verified: setting config alone still crashed with the q=1 mask).
+    if hasattr(model, "config"):
+        model.config.use_cache = False
+    if getattr(model, "generation_config", None) is not None:
+        model.generation_config.use_cache = False
     for p in model.parameters():
         p.requires_grad_(False)
     count = 0
