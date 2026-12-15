@@ -226,3 +226,7 @@ __marimo__/
 runs/
 core/data/chebi20/
 .ipynb_checkpoints/
+
+# macOS junk
+.DS_Store
+._*

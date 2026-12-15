@@ -233,7 +233,7 @@ Handling (no arm is silently dropped):
 
 ## 4. Experimental setup
 
-- Compute: Kaggle kernels, 1x NVIDIA T4 (15GB) per slice (single GPU pinned —
+- Compute: hosted GPU kernels, 1x NVIDIA T4 (15GB) per slice (single GPU pinned —
   CUDA_VISIBLE_DEVICES=0 — after DataParallel on the dual-T4 instance broke the
   hook-based methods; also keeps hardware uniform across all arms). Adapter arm and
   one fullft_dialogsum row were produced earlier on a GCP L4 (23GB); the hardware
@@ -274,7 +274,7 @@ lowest ceiling). ChEBI-20 columns come from the pre-registered ladder
 | ptuning (L50) | 199k (0.26%) | 0.2946 | 0.2796 | 0.7441 | 0.8012 | 0.530 | — | — | 0.9–6.0 GB | 1.5–22.4 |
 | lora (r8) | 344k (0.45%) | 0.3113 | 0.2274 | 0.7613 | 0.7979 | 0.524 | 0.0000¹ | 0.5624¹ | 0.6–6.1 GB | 1.3–21.3 |
 | qlora (r8) | 344k (0.45%) | 0.3079 | 0.2268 | 0.7660 | 0.7957 | 0.524 | 0.0000¹ | 0.5424¹ | **0.3–1.3 GB** | 3.0–35.9 |
-| simplexlora (r8) | 328k (0.43%) | 0.3090 | 0.2193 | 0.7574 | 0.7924 | 0.520 | — | — | 0.6–6.5 GB | 1.3–21.9 |
+| simplexlora (r8) | 328k (0.42%) | 0.3090 | 0.2193 | 0.7574 | 0.7924 | 0.520 | — | — | 0.6–6.5 GB | 1.3–21.9 |
 | prefix (L20) | 164k (0.21%) | 0.0622 | 0.1053 | 0.7635² | 0.7857 | 0.429 | 0.0000¹ | 0.1785¹ | 0.6–5.6 GB | 1.1–20.8 |
 | prompt (L20) | 20k (0.03%) | 0.2672 | 0.2086 | 0.2484² | 0.3617 | 0.271 | — | — | 0.7–5.7 GB | 1.2–20.9 |
 
@@ -512,7 +512,7 @@ Readings that matter:
 free-form decoding dominates. Adapter's higher train minutes reflect the GCP
 L4 rig's slower per-epoch time, not the method: the adapter row's cost cells
 were measured on the L4 reference rig (section 5.5), every other row on the
-free Kaggle T4. The full-FT ranges include fullft_dialogsum — the matrix's
+T4 reference rig. The full-FT ranges include fullft_dialogsum — the matrix's
 longest single run at 12.0 train-min / 1052 ms; per-knob min–max ranges for
 every method are in section 5.0.) The supervised-task PEFT arms run in
 0.03–5.5% of the trainable parameters and stay in 0.25–1.3 GB peak memory at
@@ -532,7 +532,7 @@ T4's full headroom (up to 6.2 GB).
 
 ## 8. Conclusion
 
-Five datasets, 118 configs, 166 runs, three free Kaggle GPU accounts and a $5
+Five datasets, 118 configs, 166 runs, three parallel T4 workers and a $5
 VPS. What the matrix actually says:
 
 1. **Adapters win this scale.** At 5.5% trainable parameters the bottleneck
