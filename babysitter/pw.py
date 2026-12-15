@@ -44,7 +44,7 @@ def utcnow():
 def log(msg):
     line = f"[{utcnow()}] {msg}"
     print(line, flush=True)
-    with open(LOG_PATH, "a") as f:
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
 
@@ -63,13 +63,21 @@ def kaggle_env(acc):
 
 
 def load_state():
-    return json.loads(STATE_PATH.read_text())
+    try:
+        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    except Exception as e:
+        bak = STATE_PATH.with_suffix(".json.bak")
+        if bak.is_file():
+            log(f"STATE.json unreadable ({e}) — restoring {bak.name}")
+            return json.loads(bak.read_text(encoding="utf-8"))
+        raise
 
 
 def save_state(st):
     st["updated_at"] = utcnow()
     tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(st, indent=2, ensure_ascii=False))
+    tmp.write_text(json.dumps(st, indent=2, ensure_ascii=False), encoding="utf-8")
+    shutil.copyfile(STATE_PATH, STATE_PATH.with_suffix(".json.bak"))
     tmp.replace(STATE_PATH)
 
 
@@ -81,21 +89,55 @@ def hist(st, event, detail=""):
 # ---------------------------------------------------------------- kaggle ops
 
 def quota_gpu_hours(acc):
-    """Return remaining weekly GPU hours (float) or None if unparseable."""
+    """Return REMAINING weekly GPU hours (float) or None if unparseable.
+
+    `kaggle quota` table row:  GPU  <used>h  <remaining>h  <total>h ...
+    We must parse the SECOND number (remaining), not the first (used).
+    """
     if DRYRUN:
         return 25.0
     try:
         rc, out, err = sh([str(VENV / "kaggle"), "quota"], env=kaggle_env(acc), timeout=120)
-        text = out + err
-        m = re.search(r"GPU[^\n]*?([\d.]+)\s*(?:h|hr|hour)", text, re.I)
-        if m:
-            return float(m.group(1))
-        m = re.search(r"([\d.]+)\s*(?:h|hr|hour)[^\n]*GPU", text, re.I)
-        if m:
-            return float(m.group(1))
+        if rc != 0:
+            return None
+        for line in (out + err).splitlines():
+            if not line.strip().lower().startswith("gpu"):
+                continue
+            nums = re.findall(r"([\d.]+)\s*h", line, re.I)
+            if len(nums) >= 2:
+                return float(nums[1])          # remaining column
+            if len(nums) == 1:
+                return float(nums[0])
     except Exception as e:
         log(f"quota({acc}) failed: {e}")
     return None
+
+
+def dataset_version(acc, d, msg, can_create):
+    """Version a dataset; on 409 (previous version still creating) back off and
+    retry the version; on 403/404-not-found optionally create. Returns None on
+    success, raises on hard failure."""
+    last = ""
+    for attempt in range(4):
+        rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(d),
+                           "-m", msg], env=kaggle_env(acc), timeout=7200)
+        if rc == 0:
+            return None
+        last = out + err
+        low = last.lower()
+        if "409" in last or "being created" in low or "in progress" in low:
+            log(f"dataset {d.name}: version conflict, backing off ({attempt})")
+            time.sleep(90)
+            continue
+        if can_create and ("404" in last or "not found" in low
+                           or "403" in last or "have access" in low):
+            rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(d)],
+                              env=kaggle_env(acc), timeout=7200)
+            if rc == 0:
+                return None
+            last = out + err
+        break
+    raise RuntimeError(f"dataset {d.name} update failed: {last[:300]}")
 
 
 def store_update(acc):
@@ -108,23 +150,14 @@ def store_update(acc):
         for p in sorted(REPO.rglob("*")):
             rel = str(p.relative_to(REPO))
             if rel.startswith((".git", ".babysit.log")) or "__pycache__" in rel \
-                    or rel.startswith("kernels/.*") or "/.ipynb_checkpoints" in rel:
+                    or "/.ipynb_checkpoints" in rel or rel.endswith(".pushfail"):
                 continue
             if p.is_file():
                 t.add(p, arcname=rel, recursive=False)
     meta = {"title": f"pocketwall-store-{tag}", "id": f"{acc}/pocketwall-store-{tag}",
             "licenses": [{"name": "CC0-1.0"}]}
-    (sd / "dataset-metadata.json").write_text(json.dumps(meta, indent=1))
-    rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(sd),
-                       "-m", f"code sync {utcnow()}"], env=kaggle_env(acc), timeout=2400)
-    if rc != 0 and ("404" in out + err or "not found" in (out + err).lower()
-                    or "409" in out + err or "403" in out + err
-                    or "have access" in (out + err).lower()):
-        log(f"store-{tag}: version failed ({(out+err)[:120]}), trying create")
-        rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(sd)],
-                          env=kaggle_env(acc), timeout=2400)
-    if rc != 0:
-        raise RuntimeError(f"store-{tag} update failed: {(out + err)[:300]}")
+    (sd / "dataset-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    dataset_version(acc, sd, f"code sync {utcnow()}", can_create=True)
 
 
 def dispatch(acc, job, st):
@@ -149,44 +182,47 @@ def dispatch(acc, job, st):
 
 
 def kernel_status(acc, slug):
+    """Return one of complete/error/cancelack/running/queued/unknown.
+
+    Transport failures (rc != 0: 429s, network, CLI tracebacks) map to
+    'unknown' — never to 'error', or a blip would re-run a 4h GPU job.
+    """
     if DRYRUN:
         return "complete"
     rc, out, err = sh([str(VENV / "kaggle"), "kernels", "status", f"{acc}/{slug}"],
                       env=kaggle_env(acc), timeout=120)
-    s = (out + err).lower()
-    for st_name in ("cancelack", "complete", "error", "running", "queued"):
-        if st_name in s:
-            return st_name
-    return "unknown"
+    if rc != 0:
+        return "unknown"
+    m = re.search(r'has status "([^"]+)"', out + err)
+    if not m:
+        return "unknown"
+    val = m.group(1).lower().split(".")[-1]
+    return val if val in ("complete", "error", "cancelack", "running", "queued") \
+        else "unknown"
 
 
 def bump_dataset(acc, slug_title, src_dir):
-    """Version (or create) a per-account dataset from a local dir."""
-    tag = ACCOUNTS[acc]["tag"]
     meta = {"title": slug_title, "id": f"{acc}/{slug_title}",
             "licenses": [{"name": "CC0-1.0"}]}
-    (src_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=1))
-    rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(src_dir),
-                       "-m", f"update {utcnow()}"], env=kaggle_env(acc), timeout=7200)
-    if rc != 0 and ("404" in out + err or "not found" in (out + err).lower()
-                    or "403" in out + err or "have access" in (out + err).lower()):
-        rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(src_dir)],
-                          env=kaggle_env(acc), timeout=7200)
-    if rc != 0:
-        raise RuntimeError(f"dataset {slug_title} bump failed: {(out + err)[:300]}")
+    (src_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=1),
+                                                   encoding="utf-8")
+    dataset_version(acc, src_dir, f"update {utcnow()}", can_create=True)
+
+
+OUTPUT_PATTERN = "stats.json|captions_*.jsonl|thumbnail_grid*.png|artifact.json|processed/**"
 
 
 def harvest(acc, job, st):
     if DRYRUN:
-        # fabricate minimal artifacts so the full state machine is exercised
         dest = REPO / "results" / ("toy" if job["kernel"] == "pw-toy" else "dataprep")
         dest.mkdir(parents=True, exist_ok=True)
         if job["kernel"] == "pw-toy":
-            (dest / f"{acc}.json").write_text(json.dumps({"ok": True, "dryrun": True}))
+            (dest / f"{acc}.json").write_text(json.dumps({"ok": True, "dryrun": True}),
+                                              encoding="utf-8")
         else:
             (dest / f"stats-{acc}.json").write_text(json.dumps(
                 {"account": acc, "shard": 0, "total": 3, "kept": 0,
-                 "captioned": 0, "dur_s": 0, "dryrun": True}, indent=2))
+                 "captioned": 0, "dur_s": 0, "dryrun": True}, indent=2), encoding="utf-8")
         st["artifacts"].setdefault(job["kernel"], {})[acc] = {
             "harvested_at": utcnow(), "dryrun": True}
         job["action"] = "done"
@@ -194,8 +230,17 @@ def harvest(acc, job, st):
         return
     outdir = HARVEST / f"{job['kernel']}-{int(time.time())}"
     outdir.mkdir(parents=True, exist_ok=True)
+    env = kaggle_env(acc)
     rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output", f"{acc}/{job['kernel']}",
-                       "-p", str(outdir)], env=kaggle_env(acc), timeout=7200)
+                       "-p", str(outdir), "-F", OUTPUT_PATTERN],
+                      env=env, timeout=7200)
+    if rc != 0:
+        log(f"patterned output failed ({(out+err)[:120]}), falling back to full output")
+        shutil.rmtree(outdir, ignore_errors=True)
+        outdir.mkdir(parents=True, exist_ok=True)
+        rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output",
+                           f"{acc}/{job['kernel']}", "-p", str(outdir)],
+                          env=env, timeout=7200)
     if rc != 0:
         raise RuntimeError(f"kernels output failed: {(out + err)[:200]}")
     st["artifacts"].setdefault(job["kernel"], {})[acc] = {
@@ -213,31 +258,22 @@ def harvest(acc, job, st):
         return
 
     if job["kernel"].startswith("pw-dataprep"):
-        stats_p = None
-        for p in outdir.rglob("stats.json"):
-            stats_p = p
-            break
+        stats_p = next(iter(outdir.rglob("stats.json")), None)
         if not stats_p:
             raise RuntimeError("no stats.json in dataprep output")
-        stats = json.loads(stats_p.read_text())
+        stats = json.loads(stats_p.read_text(encoding="utf-8"))
         res = REPO / "results" / "dataprep"
         res.mkdir(parents=True, exist_ok=True)
-        (res / f"stats-{acc}.json").write_text(json.dumps(stats, indent=2))
-        cap = None
-        for p in outdir.rglob("captions_*.jsonl"):
-            cap = p
-            break
+        (res / f"stats-{acc}.json").write_text(json.dumps(stats, indent=2),
+                                               encoding="utf-8")
+        cap = next(iter(outdir.rglob("captions_*.jsonl")), None)
         if cap:
             shutil.copy(cap, res / f"captions_{ACCOUNTS[acc]['tag']}.jsonl")
         for p in outdir.rglob("thumbnail_grid*.png"):
             g = REPO / "results" / "samples"
             g.mkdir(parents=True, exist_ok=True)
             shutil.copy(p, g / f"grid-{acc}.png")
-        # heavy processed data -> per-account dataset
-        proc = None
-        for p in outdir.rglob("processed"):
-            proc = p
-            break
+        proc = next(iter(outdir.rglob("processed")), None)
         if proc and any(proc.iterdir()):
             tag = ACCOUNTS[acc]["tag"]
             updir = STORES / f"data-{tag}"
@@ -268,6 +304,33 @@ def on_complete_next(acc, job, st):
     return None
 
 
+def unclaim_kernel(acc, kernel, st):
+    """Return a failed kernel's plan item to the pool so the account retries
+    after a cooldown instead of idling forever."""
+    for item in st["plan"]:
+        if item["kernel"] == kernel and item["account"] == acc:
+            item["done"] = False
+    hist(st, "requeue", f"{acc}/{kernel}")
+    log(f"requeued {acc}/{kernel} for a later cycle")
+
+
+def prune_harvest():
+    """Keep only the newest MAX_HARVEST_DIRS_PER_KERNEL harvest dirs per kernel."""
+    if not HARVEST.is_dir():
+        return
+    groups = {}
+    for d in HARVEST.iterdir():
+        if not d.is_dir():
+            continue
+        slug = re.sub(r"-\d+$", "", d.name)
+        groups.setdefault(slug, []).append(d)
+    for slug, dirs in groups.items():
+        dirs.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        for old in dirs[MAX_HARVEST_DIRS_PER_KERNEL:]:
+            shutil.rmtree(old, ignore_errors=True)
+            log(f"pruned harvest dir {old.name}")
+
+
 def cycle():
     st = load_state()
     st["cycle"] = int(st.get("cycle", 0)) + 1
@@ -278,7 +341,6 @@ def cycle():
         job = accst.get("job")
         try:
             if job is None:
-                # claim next plan item for this account whose deps are met
                 for item in st["plan"]:
                     if item["account"] != acc or item["done"]:
                         continue
@@ -292,6 +354,7 @@ def cycle():
                         break
             if job is None or job["action"] in ("done", "idle"):
                 accst["job"] = job
+                save_state(st)
                 continue
             if job["action"] == "dispatch":
                 need = 0.0
@@ -299,9 +362,12 @@ def cycle():
                     if k == job["kernel"] or (k.endswith("*") and job["kernel"].startswith(k[:-1])):
                         need = v
                 q = accst.get("quota_gpu_remaining")
-                if q is not None and q < need:
-                    log(f"{acc}: quota {q}h < needed {need}h — defer")
-                    job["last_error"] = f"deferred: quota {q}h"
+                if need > 0 and (q is None or q < need):
+                    log(f"{acc}: quota {'unknown' if q is None else str(q)+'h'} "
+                        f"< needed {need}h — defer")
+                    job["last_error"] = f"deferred: quota {'unknown' if q is None else q}"
+                    accst["job"] = job
+                    save_state(st)
                     continue
                 today = utcnow()[:10]
                 disp = accst.get("dispatched_today", {})
@@ -311,18 +377,20 @@ def cycle():
                     log(f"{acc}: daily dispatch cap reached ({disp['count']}) — defer")
                     job["last_error"] = "deferred: daily dispatch cap"
                     accst["dispatched_today"] = disp
+                    accst["job"] = job
+                    save_state(st)
                     continue
-                disp["count"] += 1
-                accst["dispatched_today"] = disp
                 dispatch(acc, job, st)
+                disp["count"] += 1                 # count only successful pushes
+                accst["dispatched_today"] = disp
                 accst["last_error"] = None
             elif job["action"] == "poll":
                 status = kernel_status(acc, job["kernel"])
                 log(f"{acc}/{job['kernel']}: {status}")
                 if status == "complete":
                     harvest(acc, job, st)
-                    new_job = on_complete_next(acc, job, st)
                     accst["last_error"] = None
+                    new_job = on_complete_next(acc, job, st)
                     if new_job is not None:
                         job = new_job
                         log(f"{acc}: plan advances -> {job['kernel']} (dispatch next cycle)")
@@ -335,45 +403,79 @@ def cycle():
                         job["action"] = "failed"
                         accst["last_error"] = f"kernel failed after {MAX_RETRIES} retries"
                         hist(st, "fail", f"{acc}/{job['kernel']}")
+                        unclaim_kernel(acc, job["kernel"], st)
+                        accst["job"] = None
+                        save_state(st)
+                        continue
                 # queued/running/unknown -> keep polling next cycle
+            elif job["action"] == "failed":
+                accst["job"] = None
+                save_state(st)
+                continue
         except subprocess.TimeoutExpired as e:
             job["last_error"] = f"timeout: {e}"[:200]
             log(f"timeout on {acc}: {e}")
+            if job["action"] == "poll":
+                hr = int(job.get("harvest_retries", 0)) + 1
+                job["harvest_retries"] = hr
+                if hr > MAX_RETRIES:
+                    job["action"] = "failed"
+                    accst["last_error"] = "harvest timed out repeatedly"
+                    hist(st, "fail", f"{acc}/{job['kernel']} harvest timeout")
+                    unclaim_kernel(acc, job["kernel"], st)
+                    accst["job"] = None
+                    save_state(st)
+                    continue
         except Exception as e:
             job["last_error"] = str(e)[:300]
             accst["last_error"] = str(e)[:300]
             log(f"ERROR {acc}: {e}")
+            if job["action"] == "poll":
+                hr = int(job.get("harvest_retries", 0)) + 1
+                job["harvest_retries"] = hr
+                if hr > MAX_RETRIES:
+                    job["action"] = "failed"
+                    hist(st, "fail", f"{acc}/{job['kernel']} harvest: {str(e)[:120]}")
+                    unclaim_kernel(acc, job["kernel"], st)
+                    accst["job"] = None
+                    save_state(st)
+                    continue
         accst["job"] = job
+        save_state(st)
     prune_harvest()
     save_state(st)
     render_readme(st)
     log(f"=== cycle {st['cycle']} end")
 
 
-def prune_harvest():
-    """Keep only the newest MAX_HARVEST_DIRS_PER_KERNEL harvest dirs per kernel."""
-    if not HARVEST.is_dir():
-        return
-    groups = {}
-    for d in HARVEST.iterdir():
-        if not d.is_dir():
-            continue
-        slug = d.name.rsplit("-", 1)[0]
-        groups.setdefault(slug, []).append(d)
-    for slug, dirs in groups.items():
-        dirs.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-        for old in dirs[MAX_HARVEST_DIRS_PER_KERNEL:]:
-            shutil.rmtree(old, ignore_errors=True)
-            log(f"pruned harvest dir {old.name}")
-
-
 # ---------------------------------------------------------------- README
+
+def esc(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
 
 def render_readme(st):
     lines = []
     A = lines.append
+    pushfail = (REPO / ".pushfail").is_file()
+    trouble = pushfail or any(a.get("last_error") for a in st["accounts"].values()) \
+        or any((a.get("job") or {}).get("action") == "failed"
+               for a in st["accounts"].values())
     A("# PocketWall 🖼️ — a wallpaper-generating diffusion model, trained forever on free GPUs")
     A("")
+    if trouble:
+        A("> ## ⚠️ ALERT — the babysitter reports a problem")
+        A(">")
+        if pushfail:
+            A("> - **git push is failing from the VPS** (auth?) — GitHub is stale until fixed.")
+        for acc, accst in st["accounts"].items():
+            if accst.get("last_error"):
+                A(f"> - `{acc}`: {esc(accst['last_error'])}")
+            job = accst.get("job") or {}
+            if job.get("action") == "failed":
+                A(f"> - `{acc}`: kernel {job.get('kernel')} failed after retries; "
+                  "plan item requeued")
+        A("")
     A("> **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU")
     A("> accounts around the clock: it dispatches training kernels, harvests results, and")
     A("> commits the status you are reading — even while everyone is asleep. Last refresh:")
@@ -385,8 +487,8 @@ def render_readme(st):
     A("")
     A("## Live status")
     A("")
-    A(f"| Phase | Cycle | Updated (UTC) |")
-    A(f"|---|---|---|")
+    A("| Phase | Cycle | Updated (UTC) |")
+    A("|---|---|---|")
     A(f"| {st['phase']} | {st['cycle']} | {st['updated_at']} |")
     A("")
     A("| Account | GPU quota left | Current job | Status |")
@@ -395,13 +497,14 @@ def render_readme(st):
         job = accst.get("job") or {}
         q = accst.get("quota_gpu_remaining")
         q = f"{q} h" if q is not None else "n/a"
-        A(f"| {acc} ({accst['tag'].upper()}) | {q} | {job.get('kernel','-')} ({job.get('action','idle')}) | {accst.get('last_error') or 'ok'} |")
+        A(f"| {acc} ({accst['tag'].upper()}) | {q} | {esc(job.get('kernel','-'))} "
+          f"({job.get('action','idle')}) | {esc(accst.get('last_error') or 'ok')} |")
     A("")
     A("## Pipeline")
     A("")
     A("```mermaid")
     A("flowchart LR")
-    A('  VPS["VPS babysitter\\n(flock + systemd timer)"] -->|quota-aware dispatch| K1["Kaggle A\\nT4×?"]')
+    A('  VPS["VPS babysitter\\n(flock + systemd timer)"] -->|quota-aware dispatch| K1["Kaggle A\\nT4"]')
     A("  VPS --> K2[Kaggle B]")
     A("  VPS --> K3[Kaggle C]")
     A("  K1 --> O1[kernels output]")
@@ -417,7 +520,7 @@ def render_readme(st):
     A("| When (UTC) | Event | Detail |")
     A("|---|---|---|")
     for h in reversed(st.get("history", [])[-12:]):
-        A(f"| {h['ts']} | {h['event']} | {h['detail']} |")
+        A(f"| {h['ts']} | {h['event']} | {esc(h['detail'])} |")
     A("")
     A("## Artifacts")
     A("")
@@ -426,7 +529,8 @@ def render_readme(st):
         for k, v in arts.items():
             for acc, meta in v.items():
                 ds = meta.get("dataset", "")
-                A(f"- `{k}` on {acc}: harvested {meta.get('harvested_at','?')}" + (f" → dataset `{ds}`" if ds else ""))
+                A(f"- `{k}` on {acc}: harvested {meta.get('harvested_at','?')}"
+                  + (f" → dataset `{ds}`" if ds else ""))
     else:
         A("_none yet_")
     A("")
@@ -470,7 +574,7 @@ def render_readme(st):
     A("results/      stats, metrics, sample grids (committed every cycle)")
     A("app/          Android Compose demo (P5)")
     A("```")
-    (REPO / "README.md").write_text("\n".join(lines) + "\n")
+    (REPO / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
