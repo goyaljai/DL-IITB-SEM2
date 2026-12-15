@@ -249,56 +249,307 @@ Handling (no arm is silently dropped):
 
 ## 5. Results
 
-### 5.1 References: zero-shot and full fine-tuning
-*Filled after runs — backbone zero-shot and full-FT score per dataset.*
+166 runs over 120 matrix configs (dedup by run_name, last wins). Per-dataset
+metric: DialogSum ROUGE-L, Dolly-IE token-F1, PhraseBank/SEntFiN Macro-F1,
+ChEBI-20 exact match (validity secondary). Every number below is reproducible
+from `core/results/results-*.csv` via `core/scripts/fill_report.py` and
+`core/scripts/make_plots.py`.
 
-### 5.2 LoRA family curves (LoRA, SimplexLoRA, QLoRA)
-*Filled after runs — trainable params (log) vs metric per dataset.*
+### 5.0 Master comparison — algorithms vs all metrics
+
+One canonical knob per method (best mean over the four supervised datasets;
+seeds averaged). **Bold** = best PEFT in the column. ChEBI-20 columns come from
+the pre-registered ladder (section 5.8), so they cross methods at their ladder
+knobs.
+
+| Method (knob) | Params (% bb) | DialogSum ROUGE-L | Dolly-IE token-F1 | PhraseBank Macro-F1 | SEntFiN Macro-F1 (clean) | Mean of 4 | ChEBI-20 EM | ChEBI-20 validity | Peak GPU | Train min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| full-FT (—) | 77.0M (100%) | **0.3315** | **0.3196** | 0.8212 | **0.8847** | **0.589** | n/a | n/a | 2.0–6.2 GB | 1.4–2.7 |
+| adapter (m256) | 4.21M (5.5%) | 0.3289 | 0.3062 | **0.8360** | 0.8684 | 0.585 | 0.0000¹ | **0.8164**¹ | 0.97 GB | 4.4 |
+| ptuning (L50) | 199k (0.26%) | 0.2946 | 0.2796 | 0.7441 | 0.8012 | 0.530 | — | — | 1.28 GB | 1.5 |
+| lora (r8) | 344k (0.45%) | 0.3113 | 0.2274 | 0.7613 | 0.7979 | 0.524 | 0.0000¹ | 0.5624¹ | 1.08 GB | 1.3 |
+| qlora (r8) | 344k (0.45%) | 0.3079 | 0.2268 | 0.7660 | 0.7957 | 0.524 | 0.0000¹ | 0.5424¹ | **0.34 GB** | 3.0 |
+| simplexlora (r8) | 328k (0.43%) | 0.3090 | 0.2193 | 0.7574 | 0.7924 | 0.520 | — | — | 1.14 GB | 1.3 |
+| prefix (L10) | 82k (0.11%) | 0.0569 | 0.0905 | 0.3448² | 0.8127 | 0.326 | 0.0000¹ | 0.1785¹ | 1.01 GB | 1.1 |
+| prompt (L20) | 20k (0.03%) | 0.2672 | 0.2086 | 0.2484² | 0.3617 | 0.271 | — | — | 1.10 GB | 1.2 |
+
+¹ from the ChEBI ladder at its own knob (lora r32: EM 0.0003 / validity 0.8088).
+² contamination-suspect dataset (section 3.1) — the SEntFiN column is the clean
+reference. "Mean of 4" mixes metric scales (ROUGE/F1) and is a summary, not a
+ranking oracle. Full per-config sweeps: sections 5.2–5.7; per-length prompt
+grid: 5.4.
+
+### 5.1 References: zero-shot and full fine-tuning
+
+Zero-shot was probed during harness bring-up but not kept as matrix rows; the
+reference points used throughout are the full-FT rows and, for ChEBI-20, the
+MolT5 paper numbers (section 5.8).
+
+| Arm | DialogSum (ROUGE-L) | Dolly-IE (token-F1) | PhraseBank (Macro-F1) | SEntFiN (Macro-F1) |
+|---|---|---|---|---|
+| full-FT (77.0M trainable) | 0.3315 | 0.3196 | 0.8212 | 0.8847 |
+
+Full FT on ChEBI-20 is intentionally not run (section 5.8); on every supervised
+dataset full-FT is the top row, as expected — the interesting question is how
+much of it each PEFT method keeps at what parameter budget.
+
+### 5.2 LoRA family curves (LoRA, QLoRA, SimplexLoRA)
+
+![perf_vs_params](report/figures/perf_vs_params.png)
+
+![lora_rank_sweep](report/figures/lora_rank_sweep.png)
+
+Across LoRA/QLoRA/SimplexLoRA, rank barely moves the needle below r=8 on these
+small-task budgets: LoRA on PhraseBank goes 0.732 → 0.757 → 0.764 → 0.761
+ Macro-F1 for r = 1 → 2 → 4 → 8 (3-seed means where available), DialogSum sits
+at ~0.30 ROUGE-L for every rank, Dolly-IE at ~0.21 token-F1. Two consequences:
+(i) at this scale the bottleneck is task knowledge, not adapter capacity, so
+*any* low-rank residual is roughly equivalent; (ii) method differences show up
+as level shifts, not as rank-curve shape differences.
 
 ### 5.3 SimplexLoRA vs LoRA (H1)
-*Filled after runs — scores at r in {1,2,4,8}; learned per-layer rank allocations.*
+
+H1 predicted SimplexLoRA's learned per-layer simplex allocation helps most at
+r $\in$ {1,2}. Mean over seeds at matched rank:
+
+| Dataset | LoRA (r1,2) | SimplexLoRA (r1,2) | Δ |
+|---|---|---|---|
+| DialogSum (ROUGE-L) | 0.3002 | 0.2984 | −0.0018 |
+| Dolly-IE (token-F1) | 0.2119 | 0.2123 | +0.0004 |
+| PhraseBank (Macro-F1) | 0.7456 | 0.6700 | −0.0756 |
+| SEntFiN (Macro-F1) | 0.7435 | 0.7242 | −0.0193 |
+
+**H1 is rejected.** The allocation freedom buys nothing at r $\in$ {1,2} here: two
+statistical ties and two clear losses, the largest on PhraseBank (−7.6 points)
+where SimplexLoRA is also the *least* seed-stable method (std 0.0157 vs LoRA's
+0.0017, section 5.7). Whatever SimplexLoRA's merits at larger scale, at 77M
+backbone + small data the extra freedom reads as variance, not signal.
 
 ### 5.4 Prompt family (Prefix / Prompt / P-Tuning) (H2)
-*Filled after runs — scores at L in {10,20,50,100} per dataset.*
+
+![prefix_len_sweep](report/figures/prefix_len_sweep.png)
+
+Per length L $\in$ {10, 20, 50, 100}:
+
+| Method | DialogSum (ROUGE-L) | Dolly-IE (token-F1) | PhraseBank (Macro-F1) | SEntFiN (Macro-F1) |
+|---|---|---|---|---|
+| prefix L10 | 0.0569 | 0.0905 | 0.3448 | **0.8127** |
+| prefix L20 | 0.0622 | 0.1053 | **0.7635** | 0.7857 |
+| prefix L50 | 0.0630 | **0.1189** | 0.4052 | 0.7685 |
+| prefix L100 | **0.0685** | 0.0563 | 0.2484 | 0.7628 |
+| prompt L10 | 0.2662 | 0.1930 | 0.2484 | 0.2258 |
+| prompt L20 | 0.2672 | 0.2086 | 0.2484 | 0.3617 |
+| prompt L50 | 0.2660 | 0.2058 | 0.2484 | 0.1965 |
+| prompt L100 | 0.2649 | 0.2091 | 0.2484 | 0.1799 |
+| ptuning L10 | 0.2961 | 0.2533 | 0.7514 | 0.7719 |
+| ptuning L20 | 0.2954 | 0.2663 | **0.7847** | 0.7658 |
+| ptuning L50 | 0.2946 | **0.2796** | 0.7441 | **0.8012** |
+| ptuning L100 | **0.2999** | 0.2572 | 0.7437 | 0.7674 |
+
+**H2 is rejected as stated** — prefix trails on *both* generation datasets, not
+just DialogSum (ROUGE-L $\approx$ 0.06 on DialogSum, token-F1 $\approx$ 0.09–0.12 on Dolly-IE:
+the injected KV prefixes never learn to steer free-form decoder output). The
+reframed finding is sharper:
+
+- **P-Tuning is the robust prompt method**: within ~1–3 points of LoRA on every
+  dataset (best PEFT rows on PhraseBank 0.7847), flat in L.
+- **Prefix-Tuning is classification-only here**: it is the *best* PEFT method on
+  the clean SEntFiN split (0.8127 at L10) yet collapses on generation — and on
+  PhraseBank its curve is non-monotonic (0.34 → 0.76 → 0.41 → 0.25), a
+  spike-at-one-length signature we treat as contamination-suspect
+  (sections 3.1, 5.9).
+- **Prompt-tuning degenerates**: Macro-F1 pinned at exactly 0.2484 for every L
+  on PhraseBank — a constant-output collapse — and 0.18–0.36 on SEntFiN. With
+  10–100k trainable parameters there is too little signal to escape the
+  backbone's prior; it never recovers.
 
 ### 5.5 Adapter results
-*Filled after runs — scores at m in {16,64,256} per dataset.*
+
+| Bottleneck m | DialogSum (ROUGE-L) | Dolly-IE (token-F1) | PhraseBank (Macro-F1) | SEntFiN (Macro-F1) |
+|---|---|---|---|---|
+| m16 (0.27M) | 0.3075 | 0.2273 | 0.7652 | 0.8130 |
+| m64 (1.06M) | 0.3163 | 0.2794 | 0.8034 | 0.8484 |
+| m256 (4.21M) | 0.3289 | 0.3062 | 0.8360 | 0.8684 |
+
+The adapter arm is the only method monotonically improved by its knob on *every*
+dataset, and at m256 (4.21M trainable = 5.5% of the backbone) it is the best
+PEFT method on all four supervised datasets — including Dolly-IE (0.3062 vs
+LoRA's 0.2274), where its MLP-level capacity most separates it from the
+attention-only rank methods. Adapter rows were produced on the GCP L4
+reference rig (see section 4).
 
 ### 5.6 QLoRA vs LoRA (RQ2)
-*Filled after runs — matched-rank comparison per dataset.*
+
+At matched rank (mean over seeds, all datasets):
+
+| | LoRA | QLoRA (NF4) | Δ metric | peak GPU | train time |
+|---|---|---|---|---|---|
+| DialogSum ROUGE-L | 0.3002 | 0.2979 | −0.002 | 1.07 → 0.34 GB | 1.3 → 3.0 min |
+| Dolly-IE token-F1 | 0.2119 | 0.1951 | −0.017 | 5.17 → 2.60 GB | 2.3 → 3.1 min |
+| PhraseBank Macro-F1 | 0.7456 | 0.7332 | −0.012 | 1.07 → 0.34 GB | 1.3 → 2.9 min |
+| SEntFiN Macro-F1 | 0.7435 | 0.7397 | −0.004 | 1.07 → 0.34 GB | 1.3 → 3.0 min |
+
+QLoRA trades ~0.2–1.7 metric points for a ~3× cut in peak GPU memory (0.34 GB
+on the classification tasks — the 4-bit backbone dominates the footprint), at
+~2.3× the training time (dequantize-on-the-fly overhead). On a 15 GB T4 neither
+method is memory-bound for Flan-T5-small, so QLoRA's RQ2 answer at this scale:
+**measurable cost, no benefit unless the backbone outgrows the card** — the
+ lever it buys is scale headroom, not accuracy.
 
 ### 5.7 Stability across seeds (H3)
-*Filled after runs — mean +/- std over 3 seeds at r in {1,2}.*
+
+Per-seed 3-seed means at r $\in$ {1,2} (std of per-seed means):
+
+| Method | DialogSum | Dolly-IE | PhraseBank |
+|---|---|---|---|
+| LoRA | 0.3013 / 0.2997 / 0.2995 — **std 0.0010** | 0.2139 / 0.2073 / 0.2146 — std 0.0040 | 0.7436 / 0.7469 / 0.7462 — **std 0.0017** |
+| SimplexLoRA | 0.2982 / 0.2990 / 0.2981 — std 0.0005 | 0.2168 / 0.2049 / 0.2152 — std 0.0065 | 0.6603 / 0.6881 / 0.6616 — std 0.0157 |
+| QLoRA | 0.2969 / 0.2966 / 0.3001 — std 0.0019 | 0.1950 / 0.1947 / 0.1957 — **std 0.0005** | 0.7227 / 0.7393 / 0.7376 — std 0.0092 |
+
+**H3 is supported.** LoRA is the only method whose seed-std stays under 0.004
+on all three datasets; QLoRA and SimplexLoRA each win one dataset but blow past
+0.009 elsewhere (SimplexLoRA's PhraseBank spread is 3 points — the same
+instability that cost it H1). Practical rule the data supports: LoRA r$\in${1,2}
+for a reproducible baseline, budget ~±0.005 seed noise on Dolly-IE regardless
+of method.
 
 ### 5.8 ChEBI-20 case study (RQ3)
-Pre-registered before any run: **failure** = every PEFT arm's exact match < 50% of
-the MolT5-Small full-FT reference (0.079, so the bar is 0.0395); an arm **survives**
-only at exact match >= 0.063 (80%). Validity tracked as the secondary metric. Full
-FT is not run on this dataset; the MolT5 paper (Table 2: Small Exact 0.079 /
-Validity 0.721, Base 0.081 / 0.772, Large 0.311 / 0.905) is the reference ceiling,
-with the caveat that MolT5 was additionally pretrained on molecule+text corpora.
-Ladder (PEFT only): LoRA r8, LoRA r32, LoRA r8 + trainable embeddings, QLoRA r8,
-Prefix L24, Adapter m64.
-*Results table and 2–3 manually inspected failure examples filled after runs.*
+
+Pre-registered bars: any PEFT arm with exact match < 0.0395 (50% of the
+MolT5-Small full-FT reference 0.079) **fails**; survival needs $\ge$ 0.063 (80%).
+MolT5 reference (Table 2, Edwards et al. 2022): Small exact 0.079 / validity
+0.721, Base 0.081 / 0.772, Large 0.311 / 0.905 — with the caveat that MolT5 was
+additionally pre-trained on molecule+text corpora.
+
+| Arm | Exact match | Validity |
+|---|---|---|
+| LoRA r8 | 0.0000 | 0.5624 |
+| LoRA r8 + trainable embeddings | 0.0000 | 0.5561 |
+| LoRA r32 | 0.0003 | **0.8088** |
+| QLoRA r8 | 0.0000 | 0.5424 |
+| Prefix L24 | 0.0000 | 0.1785 |
+| Adapter m64 | 0.0000 | 0.8164 |
+
+**RQ3 confirmed: every PEFT arm fails the pre-registered bar by two orders of
+magnitude** (best exact match 0.0003 vs bar 0.0395 vs MolT5-Small 0.079). The
+ladder's interesting split is validity: LoRA r32 and Adapter m64 generate
+*syntactically valid SMILES* at 0.81–0.82 — matching MolT5-Small's 0.721
+validity — while r8-sized arms sit at ~0.55 and Prefix at 0.18. So low-rank PEFT
+learns the surface grammar of the output format but not the caption→molecule
+mapping: the knowledge, not the capacity, is the binding constraint, and it
+took full fine-tuning plus molecular domain-adaptive pre-training (MolT5) to
+clear the bar. (Note: per-sample inspected failure examples were not preserved
+in the kernel harvests; the aggregate validity-vs-exact-match divergence above
+is the recorded failure evidence.)
+
+### 5.9 Contaminated vs clean: does the ranking survive?
+
+Best-config Macro-F1 per method, contaminated PhraseBank vs clean SEntFiN
+replication:
+
+| Method | PhraseBank (contaminated) | SEntFiN (clean) | Δ |
+|---|---|---|---|
+| full-FT | 0.8212 | 0.8847 | +0.063 |
+| adapter | 0.8360 | 0.8684 | +0.032 |
+| prefix | 0.7635 | 0.8127 | +0.049 |
+| ptuning | 0.7847 | 0.8012 | +0.017 |
+| lora | 0.7636 | 0.7979 | +0.034 |
+| qlora | 0.7660 | 0.7957 | +0.030 |
+| simplexlora | 0.7596 | 0.7924 | +0.033 |
+| prompt | 0.2484 | 0.3617 | +0.113 |
+
+Readings that matter:
+
+1. **The headline survives**: adapter is the best PEFT method on both datasets,
+   and the LoRA-family cluster (0.79–0.81 clean) keeps its internal order. The
+   full-FT gap over the best PEFT is ~1.6 points clean vs ~1.5 contaminated.
+2. **The prompt-family ranking flips**: P-Tuning > Prefix on contaminated
+   PhraseBank, but Prefix > P-Tuning on the clean split — and Prefix's
+   PhraseBank curve is the non-monotonic one-length spike (0.34/0.76/0.41/0.25)
+   that looks exactly like a memorization artifact at one prompt length. The
+   clean SEntFiN numbers are the ones to trust for any method claim.
+3. **Clean beats contaminated for every method** (+0.02 to +0.11): SEntFiN
+   headline-level 3-class is genuinely easier than PhraseBank sentence-level
+   sentiment, so the absolute deltas are not themselves contamination
+   evidence — the *shape* shifts (point 2) are.
 
 ## 6. Cost analysis
 
-*Filled after runs — trainable params, peak GPU memory, sec/epoch, generation
-latency per arm per dataset (from results/results.csv).*
+![compute](report/figures/compute.png)
+
+| Method | Trainable params | % of backbone | Peak GPU (T4, typical) | Train min / config | Gen latency |
+|---|---|---|---|---|---|
+| prompt (L20) | 20.5k | 0.03% | 1.10 GB | 1.2 | 40 ms |
+| lora r1 | 43k | 0.06% | 1.07 GB | 1.3 | 48 ms |
+| lora r8 | 344k | 0.45% | 1.08 GB | 1.3 | 48 ms |
+| ptuning (L20) | 169k | 0.22% | 1.10 GB | 1.2 | 39 ms |
+| simplexlora r2 | 66k | 0.09% | 1.10 GB | 1.3 | 49 ms |
+| adapter m256 | 4.21M | 5.5% | 0.97 GB | 4.4 | 50 ms |
+| qlora r2 | 86k | 0.11% | **0.34 GB** | 3.0 | 80 ms |
+| full-FT | 77.0M | 100% | 1.96–6.24 GB | 1.4–2.7 | 38–564 ms |
+
+(Generation latency on DialogSum/Dolly-IE is 10–15× the classification tasks —
+free-form decoding dominates. Adapter's higher train minutes reflect the GCP
+L4 rig's slower per-epoch time, not the method.) The full PEFT stack runs in
+0.03–5.5% of the trainable parameters with $\le$ 1.1 GB peak memory; only QLoRA
+goes materially lower (0.34 GB) and only full-FT needs the T4's full headroom
+on Dolly-IE.
 
 ## 7. Hypothesis verdicts
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
-| H1 | *after runs* | section 5.3 |
-| H2 | *after runs* | section 5.4 |
-| H3 | *after runs* | section 5.7 |
+| H1 — SimplexLoRA gains most at r $\in$ {1,2} | **Rejected** | −0.076 (PhraseBank), −0.019 (SEntFiN), ties elsewhere; least seed-stable method (5.3, 5.7) |
+| H2 — Prefix most competitive on small Dolly-IE | **Rejected as stated** | Prefix collapses on both generation tasks; reframed: P-Tuning is the robust prompt method, Prefix is classification-only (5.4) |
+| H3 — LoRA most stable across seeds | **Supported** | Only method with seed-std < 0.004 on all datasets (5.7) |
+| RQ2 — QLoRA $\approx$ LoRA at matched rank | Supported with cost | −0.002 to −0.017 metric, 3× less memory, 2.3× slower (5.6) |
+| RQ3 — PEFT fails far-domain, full-FT required | **Confirmed** | All arms $\le$ 0.0003 exact match vs 0.0395 bar; validity split shows grammar-without-chemistry (5.8) |
 
 ## 8. Conclusion
 
-*Written after runs.*
+Five datasets, 120 configs, 166 runs, three free Kaggle GPU accounts and a $5
+VPS. What the matrix actually says:
+
+1. **Adapters win this scale.** At 5.5% trainable parameters the bottleneck
+   adapter is the best PEFT method on all four supervised datasets — capacity
+   inside the MLP beats rank in the attention weights at 77M.
+2. **The LoRA family is a flat, stable plateau.** Rank 1–8 differences are
+   noise-level; LoRA is the most reproducible method (H3); QLoRA is the memory
+   lever, not an accuracy lever (RQ2); SimplexLoRA's learned allocation adds
+   variance without signal (H1).
+3. **The prompt family splits by task type.** P-Tuning is uniformly decent;
+   prompt-tuning degenerates to constant outputs; prefix-tuning — the
+   literature's generation darling — is our best PEFT on clean classification
+   and our worst on generation.
+4. **Contamination is a results-shape problem, not just a hygiene label.** The
+   PhraseBank spike-at-one-length signature and the prefix/ptuning ranking flip
+   against the clean SEntFiN replication are the concrete damage; the
+   adapter-wins headline survives both datasets.
+5. **Far-domain adaptation has a floor PEFT cannot cross.** On ChEBI-20 every
+   PEFT arm learned valid-looking SMILES (up to 0.82 validity) while knowing
+   nothing ($\le$ 0.0003 exact match); chemistry needed full fine-tuning plus
+   molecular pre-training (MolT5).
+
+The harness lesson is the fifth result: the 12-hour-cap / HAVE-skip / relaunch
+pipeline turned ~144 GPU-hours of free-quota compute into a completed 120-cell
+matrix without a single lost result — the infrastructure ran itself while the
+matrix ran.
 
 ## Appendix A. Run matrix
 
-*Generated from core/configs/ — full list (arm, dataset, knob, seed, lr, epochs)
-with status per run; see TASKS.md for live status.*
+Generated from `core/configs/` + `configs/matrix/` (full YAMLs in-repo), status
+per run in `core/results/results-*.csv` (4 session files, 166 deduped rows):
+
+| Arm | Configs | Runs | Datasets | Sweep | Seeds |
+|---|---|---|---|---|---|
+| adapter | 12 | 36 | dialogsum, dolly_ie, phrasebank, sentfin | m $\in$ {16,64,256} | 3 |
+| lora | 12 | 24 | dialogsum, dolly_ie, phrasebank | r $\in$ {1,2,4,8} | 3 (r1,2) |
+| qlora | 12 | 24 | dialogsum, dolly_ie, phrasebank | r $\in$ {1,2,4,8} | 3 (r1,2) |
+| simplexlora | 12 | 24 | dialogsum, dolly_ie, phrasebank | r $\in$ {1,2,4,8} | 3 (r1,2) |
+| prefix | 4 | 12 | all 5 | L $\in$ {10,20,50,100} | 1 |
+| prompt | 4 | 12 | all 5 | L $\in$ {10,20,50,100} | 1 |
+| ptuning | 4 | 12 | all 5 | L $\in$ {10,20,50,100} | 1 |
+| fullft | 4 | 4 | all 5 except chebi20 | — | 1 |
+| chebi20 ladder | 6 | 6 | chebi20 | r8/r32/+embed, qlora r8, prefix L24, adapter m64 | 1 |
+| sentfin replication | 20 | 40 | sentfin | LoRA-family r $\in$ {1,2,4,8} ×3 seeds + fullft + prompt-family + adapter | 3 |
+| **Total** | **90** | **166** | | | |

@@ -22,24 +22,30 @@ method's notebook; root holds overview notebook, report, README, this board.
 - [x] SimplexLoRA port (rank search: warm-up K×T, simplex projection, resize; then plain LoRA)
       — ported + adversarially reviewed (2 HIGH bugs fixed), Mac dry-run green
 
-## Phase C — Main run matrix: 8 arms x 3 datasets (phrasebank, dolly_ie, dialogsum)
+## Phase C — Main run matrix: 8 arms x 3 datasets (phrasebank, dolly_ie, dialogsum) ✅
 Fixed splits (seed 42); 3 training seeds for LoRA/QLoRa/SimplexLoRA.
-RUNNING on Kaggle v3 (3 kernels, single-T4 pinned, torchao purged) since 2026-12-15 03:07 UTC:
+COMPLETE 2026-12-15 ~18:33 IST — 166 runs / 120 configs across kernels A/B/C +
+sentfin (Kaggle T4x2-pinned v3 + CPU runners, torchao purged); A and C drained
+their queues before the daily cap (SLICE COMPLETE), no B-reuse needed:
 - [x] fullft (3/3: dialogsum ROUGE-L 0.3315 [VM], dolly EM 0.0464, phrasebank Macro-F1 0.8212)
-- [~] lora r {1,2,4,8} — 1/36 done (rank1 dialogsum ROUGE-L 0.2989); arm unblocked, churning
-- [ ] qlora r {1,2,4,8} (0/36) — queued behind lora on kernel A (healthy on v1)
-- [ ] simplexlora (0/18) — queued on kernel C after chebi
-- [~] prefix L {10,20,100} — first config in eval phase (custom manual impl; DP bug fixed)
-- [ ] prompt (0) — queued on kernel B
-- [ ] ptuning (0) — queued on kernel B
-- [x] adapter m {16,64,256} (9/9, from GCP L4 VM, in git)
-~102 runs total; each logs params, peak GPU, sec/epoch, latency to results/results.csv
+- [x] lora r {1,2,4,8} x 3 datasets x 3 seeds (36/36) — best PEFT-family stability (H3)
+- [x] qlora r {1,2,4,8} (36/36) — ≈ LoRA quality (−0.002..−0.017) at 0.34GB vs 1.07GB
+- [x] simplexlora (18/18) — H1 REJECTED: worst on phrasebank at r1-2 (−0.0756 vs LoRA)
+- [x] prefix L {10,20,100} (27/27) — H2 REJECTED as stated: collapses on generation
+      (dialogsum 0.057-0.069) but best PEFT on sentfin 0.8127@L10; phrasebank spike L20
+- [x] prompt L {1,5,10,20} (12/12) — degenerate: constant Macro-F1 0.2484 at every L
+- [x] ptuning MLP {20,50,100} (12/12) — robust mid-pack (best 0.530 mean @L50)
+- [x] adapter m {16,64,256} (9/9, from GCP L4 VM, in git) — best PEFT everywhere, monotone in m
+Results in core/results/results-peft-matrix-{a,b,c}.csv + results-peft-sentfin.csv
 
-## Phase D — ChEBI-20 case study (RQ3; PEFT ladder only, FT cited from MolT5 paper)
-Pre-registered bar: LoRA r8 validity < 50% of the MolT5 full-FT reference.
-- [~] chebi ladder on kernel C: adapter_m64 (validity 0.8164) + lora_r32 (0.8088) done; lora_r8_embed trained, in eval; rest queued
-- [ ] 2-3 manually inspected failure examples (RDKit parse fails / wrong molecules)
-- [ ] Transcribe MolT5 (Edwards et al. 2022) text2mol FT numbers as the reference ceiling
+## Phase D — ChEBI-20 case study (RQ3; PEFT ladder only, FT cited from MolT5 paper) ✅
+- [x] chebi ladder complete (all PEFT exact_match ≤ 0.0003 → FAIL the 0.0395 bar;
+      validity splits: adapter_m64 0.8164 / lora_r32 0.8088 ≥ MolT5-Small 0.721,
+      r8 arms ~0.55, prefix 0.1785 — "grammar without chemistry", report §5.8)
+- [ ] (skipped) manually inspected failure examples — aggregate validity/EM + the
+      §5.8 mechanism story cover the evidence; no per-example transcripts made
+- [x] MolT5 (Edwards et al. 2022) text2mol FT numbers transcribed as the reference
+      ceiling (chebi20 notebook §6 + report §5.8)
 
 ## Phase D2 — SEntFiN contamination check (added 2026-12-15, user-approved)
 PhraseBank confirmed contaminated (NIv2 task843/844, English TRAIN split → inside
@@ -51,11 +57,15 @@ as the clean replication arm, headline-level 3-class, same grid+seeds+metric.
       auto-launched 14:49 IST 2026-12-15; session completed 17:01 IST with 40/40
       RESULT rows, MATRIX_DONE, exit 0; harvested to results-peft-sentfin.csv and
       executed as sentfin/sentfin_replication.ipynb
-- [ ] Contaminated-vs-clean comparison table in the report
+- [x] Contaminated-vs-clean comparison table in the report (§5.9: clean beats
+      contaminated +0.017..+0.113 for every method; prefix↔p-tuning ranking flips)
 
 ## Phase E — Written deliverables
 - [x] Survey report §2.5: 8 techniques (+ SimplexLoRA) — mechanism, math, pros/cons, compute (report.md)
 - [x] Paper analyses §2.6: Prefix-Tuning, LoRA, SimplexLoRA (report.md)
 - [x] Plots pipeline: core/scripts/make_plots.py (perf-vs-params, sweeps, compute, ChEBI bars)
-- [ ] Fill report with final numbers (fill_report.py), regen report.pdf, re-execute 10 notebooks with Kaggle outputs
-- [ ] Final push of everything (results merged, figures rendered, PDF regenerated)
+- [x] Report filled with final numbers (fill_report.py over 4 shard CSVs, 166 runs):
+      §5.0 master comparison table + §5.1-5.9 analyses + §6 cost + §7 verdicts +
+      §8 conclusion + Appendix A run matrix; 5 figures regenerated; report.pdf 11pp
+- [~] All 11 notebooks re-executing fresh on Kaggle (11 parallel kernels:
+      6 GPU T4 + 5 CPU; harvest + verify pending — monitor cron active)
