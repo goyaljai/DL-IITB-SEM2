@@ -9,4 +9,4 @@ batch_size: 16
 max_input: 512
 max_output: 128
 seed: 42
-bf16: true
+bf16: false

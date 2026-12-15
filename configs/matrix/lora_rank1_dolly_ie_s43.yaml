@@ -1,0 +1,11 @@
+run_name: lora_rank1_dolly_ie_s43
+dataset: dolly_ie
+method: lora
+lr: 0.0003
+seed: 43
+batch_size: 16
+bf16: false
+max_input: 512
+max_output: 64
+epochs: 3
+rank: 1

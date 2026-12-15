@@ -1,7 +1,27 @@
 """Kaggle kernel entry point (runs ON Kaggle's GPU). Rendered from script_tpl.py
-by the babysitter (ONLY_RE and STORE are substituted per account).
-Extract repo tarball from the attached dataset -> restore previous results ->
-install deps -> run this account's slice -> export results.csv + status."""
+by the babysitter, which substitutes ONLY_RE / STORE / SKIP_RE and EMBEDS the
+repo tarball (+ previous results) as base64 directly into this file.
+
+WHY THE REPO IS EMBEDDED IN THE SCRIPT (not cloned, not a dataset):
+  v1: git clone of the private repo fails anonymously (exit 128).
+  v2: shipping repo.tgz in a Kaggle dataset failed twice — first the tarball
+      was EMPTY (the VPS clone ran before its deploy key existed), then
+      kernels stopped seeing the mount at all (probe showed /kaggle/input
+      contained only ['datasets']). Embedding kills the dependency entirely.
+
+WHAT THIS SCRIPT DOES, IN ORDER:
+  1. Decodes and extracts the embedded repo tarball.
+  2. Restores the previous session's results.csv if embedded (resume support).
+  3. Installs pip deps (peft, datasets, rouge-score, bitsandbytes, rdkit) —
+     every package here is used; an earlier list included `evaluate`, which
+     Kaggle's index doesn't serve.
+  4. Starts a thread syncing results.csv to /kaggle/working every 5 min —
+     results survive Kaggle's 12h session kill and are visible mid-run.
+  5. Runs core/scripts/run_matrix.sh with THIS kernel's python (PY env — an
+     earlier version pointed at a deleted VM's venv), teeing output to both
+     matrix.log and the Kaggle console for live debugging.
+  6. Exports results.csv + a DONE/PARTIAL status marker for the babysitter.
+"""
 import os, shutil, subprocess, sys, time
 
 ONLY_RE = "{{ONLY_RE}}"
@@ -48,10 +68,11 @@ env["PY"] = sys.executable  # run_matrix.sh must use THIS python, not the old VM
 env["SKIP_RE"] = "{{SKIP_RE}}"  # rendered per account; empty = run everything
 if ONLY_RE:
     env["ONLY_RE"] = ONLY_RE
-with open("/kaggle/working/matrix.log", "w") as log:
-    subprocess.run(["bash", "scripts/run_matrix.sh"],
-                   cwd=os.path.join(REPO, "core"),
-                   stdout=log, stderr=subprocess.STDOUT, env=env)
+# tee: progress lands in matrix.log AND the kaggle console (live debug visibility)
+run = subprocess.run(
+    ["bash", "-c", "bash scripts/run_matrix.sh 2>&1 | tee /kaggle/working/matrix.log"],
+    cwd=os.path.join(REPO, "core"), env=env)
+print("matrix runner exit code:", run.returncode)
 
 res_csv = os.path.join(results_dir, "results.csv")
 if os.path.exists(res_csv):

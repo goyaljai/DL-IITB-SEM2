@@ -93,10 +93,11 @@ def build_model(cfg):
         return get_peft_model(model, lcfg)
 
     if method == "prefix":
-        pcfg = PrefixTuningConfig(num_virtual_tokens=int(cfg["prefix_length"]),
-                                  prefix_projection=True,  # MLP reparam (paper-faithful)
-                                  task_type="SEQ_2_SEQ_LM")
-        return get_peft_model(model, pcfg)
+        # Manual implementation (peft's T5 prefix path is broken) — learned
+        # virtual tokens per self-attention layer; see methods/prefix_tuning.py
+        from src.methods.prefix_tuning import attach_prefix
+        attach_prefix(model, int(cfg["prefix_length"]))
+        return model
 
     if method == "prompt":
         pcfg = PromptTuningConfig(num_virtual_tokens=int(cfg["prefix_length"]),

@@ -1,0 +1,11 @@
+run_name: ptuning_prefix_length100_dolly_ie_s42
+dataset: dolly_ie
+method: ptuning
+lr: 0.01
+seed: 42
+batch_size: 16
+bf16: false
+max_input: 512
+max_output: 64
+epochs: 3
+prefix_length: 100

@@ -1,0 +1,10 @@
+run_name: fullft_dolly_ie_s42
+dataset: dolly_ie
+method: fullft
+lr: 0.0001
+seed: 42
+batch_size: 16
+bf16: false
+max_input: 512
+max_output: 64
+epochs: 3

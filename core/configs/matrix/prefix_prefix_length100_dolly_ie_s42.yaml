@@ -4,7 +4,7 @@ method: prefix
 lr: 0.01
 seed: 42
 batch_size: 16
-bf16: true
+bf16: false
 max_input: 512
 max_output: 64
 epochs: 3

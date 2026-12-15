@@ -1,0 +1,11 @@
+run_name: simplexlora_rank2_phrasebank_s43
+dataset: phrasebank
+method: simplexlora
+lr: 0.0003
+seed: 43
+batch_size: 16
+bf16: false
+max_input: 128
+max_output: 8
+epochs: 3
+rank: 2

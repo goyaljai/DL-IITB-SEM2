@@ -1,0 +1,10 @@
+run_name: fullft_dialogsum_s42
+dataset: dialogsum
+method: fullft
+lr: 0.0001
+seed: 42
+batch_size: 16
+bf16: false
+max_input: 512
+max_output: 128
+epochs: 3

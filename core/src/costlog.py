@@ -27,7 +27,9 @@ def measure_latency(model, tokenizer, samples, max_new_tokens=64, max_input=None
                     device=None):
     """Mean generation latency (ms/sample), same truncation as train/eval,
     with one warm-up call excluded from the timing."""
-    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    if device is None:
+        device = next(model.parameters()).device  # follow the model (cuda/mps/cpu)
+    device = str(device).split(":")[0] if str(device).startswith("cuda") else device
     model.eval()
     tok_kw = {"return_tensors": "pt"}
     if max_input:

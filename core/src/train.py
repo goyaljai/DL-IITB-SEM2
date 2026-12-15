@@ -71,7 +71,8 @@ def main():
         learning_rate=float(cfg["lr"]),
         num_train_epochs=cfg.get("epochs", 3),
         eval_strategy="epoch", save_strategy="no", report_to=[],
-        fp16=fp16, bf16=(not fp16) and cfg.get("bf16", True),
+        fp16=fp16, bf16=(not fp16) and cfg.get("bf16", False),
+        use_cpu=cfg.get("use_cpu", False),
         seed=run_seed, logging_steps=20,
     )
     cost = CostLogger()

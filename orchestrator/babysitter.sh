@@ -1,9 +1,25 @@
 #!/usr/bin/env bash
-# Kaggle matrix babysitter (runs ON THE VPS), one process per Kaggle account.
-# Ships the repo to Kaggle as repo.tgz inside the per-account dataset (the repo
-# is private; kernels must not clone it). Harvests results.csv to git each session.
+# Kaggle matrix babysitter — one process per Kaggle account.
+#
+# WHAT IT IS: the 24x7 watcher that makes the matrix self-driving:
+#   render script.py (python render.py — sed hit ARG_MAX with the base64 repo,
+#   which is why rendering is a python script) -> push kernel -> poll status
+#   every 10 min -> on completion, pull results.csv -> commit+push to git ->
+#   refresh the results dataset -> relaunch if the session ended PARTIAL.
+#
+# HARD-WON FIXES PRESERVED IN THIS FILE (do not regress):
+#   - `shopt -s nocasematch`: Kaggle statuses are UPPERCASE ("KernelWorkerStatus.
+#     COMPLETE"); without it the poll case never matches and nothing harvests.
+#   - SKIP_PUSH=1: attach to an already-running kernel instead of pushing a
+#     duplicate (used after manual launches).
+#   - mkdir lock around git-pull+tar: the three babysitters share one repo
+#     clone; without it concurrent pulls corrupt the ref.
+#   - refresh_repo uses ssh:// (global git config rewrites git@->https for the
+#     work account) and fetch+reset (never rm -rf — that once deleted the only
+#     Mac clone mid-pipeline).
+#
 # Usage: KUSER=<user> SLUG=<kernel-slug> ONLY_RE=<regex> STORE=<dataset-slug> \
-#        TOKEN_FILE=<path> bash babysitter.sh
+#        TOKEN_FILE=<path> [SKIP_PUSH=1] bash babysitter.sh
 set -u
 shopt -s nocasematch  # Kaggle statuses are UPPERCASE; case patterns must match
 export KAGGLE_API_TOKEN=$(cat "${TOKEN_FILE:-$HOME/.kaggle/access_token}")

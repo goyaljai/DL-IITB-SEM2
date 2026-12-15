@@ -1,0 +1,11 @@
+run_name: prefix_prefix_length10_dolly_ie_s42
+dataset: dolly_ie
+method: prefix
+lr: 0.01
+seed: 42
+batch_size: 16
+bf16: false
+max_input: 512
+max_output: 64
+epochs: 3
+prefix_length: 10

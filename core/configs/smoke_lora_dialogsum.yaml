@@ -10,4 +10,4 @@ max_samples: 32        # tiny subset on purpose
 max_input: 256
 max_output: 64
 seed: 42
-bf16: true
+bf16: false

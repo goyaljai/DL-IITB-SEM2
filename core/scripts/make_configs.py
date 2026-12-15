@@ -39,7 +39,7 @@ def main():
         name = (f"{method}_{k}{v}_{ds}_s{seed}" if knob
                 else f"{method}_{ds}_s{seed}")
         cfg = {"run_name": name, "dataset": ds, "method": method, "lr": LR[method],
-               "seed": seed, "batch_size": 16, "bf16": True, **DATASETS[ds], **knob}
+               "seed": seed, "batch_size": 16, "bf16": False, **DATASETS[ds], **knob}
         with open(f"configs/matrix/{name}.yaml", "w") as f:
             yaml.safe_dump(cfg, f, sort_keys=False)
         n += 1

@@ -16,7 +16,7 @@ for cfg in configs/matrix/*.yaml; do
     echo "HAVE $name"; continue
   fi
   echo "RUN  $name  $(date +%H:%M:%S)"
-  $PY -m src.train --config "$cfg" > "runs/$name.log" 2>&1 \
+  $PY -m src.train --config "$cfg" 2>&1 | tee "runs/$name.log" \
     || echo "FAIL $name" >> runs/failed.txt
 done
 echo MATRIX_DONE
