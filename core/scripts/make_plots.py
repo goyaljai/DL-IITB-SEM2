@@ -34,7 +34,7 @@ PRIMARY = {
     "phrasebank": ("macro_f1", "Macro-F1"),
     "dolly_ie": ("exact_match", "Exact Match"),
     "dialogsum": ("rougeL", "ROUGE-L"),
-    "chebi": ("exact_match", "Exact Match"),
+    "chebi20": ("exact_match", "Exact Match"),
 }
 METHOD_ORDER = ["fullft", "lora", "qlora", "prefix", "prompt", "ptuning",
                 "adapter", "simplexlora"]
@@ -177,7 +177,7 @@ def fig_chebi(rows, out):
     pre-registered fail/survive bars from report.md (RQ3)."""
     per = defaultdict(lambda: defaultdict(list))
     for r in rows:
-        if r["dataset"] != "chebi":
+        if r["dataset"] != "chebi20":
             continue
         for col in ("exact_match", "validity"):
             v = fnum(r.get(col))
