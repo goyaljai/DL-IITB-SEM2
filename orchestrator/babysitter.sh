@@ -17,22 +17,17 @@ mkdir -p "$PKG" "$OUT"
 SKIP_RE="${SKIP_RE:-simplexlora}"
 
 refresh_repo() {
+  if [ -d "$REPO" ]; then
+    (cd "$REPO" && git pull -q) || { echo "[$SLUG] repo ref corrupt — re-cloning"; rm -rf "$REPO"; }
+  fi
   [ -d "$REPO" ] || git clone -b jai git@github.com:goyaljai/DL-IITB-SEM2.git "$REPO"
-  (cd "$REPO" && git pull -q)
 }
 
 # Embed the repo (and any previous results for this slice) directly in the script —
 # Kaggle dataset mounts proved unreliable, so nothing is read from /kaggle/input.
 refresh_repo
 tar czf "$WORK/repo-for-embed.tgz" -C "$HOME" --exclude=.git DL-IITB-SEM2
-B64=$(base64 -w0 "$WORK/repo-for-embed.tgz" 2>/dev/null || base64 "$WORK/repo-for-embed.tgz")
-RB64=""
-[ -f "$REPO/core/results/results-$SLUG.csv" ] && \
-  RB64=$(base64 -w0 "$REPO/core/results/results-$SLUG.csv" 2>/dev/null || base64 "$REPO/core/results/results-$SLUG.csv")
-sed -e "s%{{ONLY_RE}}%$ONLY_RE%g" -e "s%{{STORE}}%$STORE%g" \
-    -e "s%{{SKIP_RE}}%$SKIP_RE%g" -e "s%{{REPO_B64}}%$B64%g" \
-    -e "s%{{RESULTS_B64}}%$RB64%g" \
-    "$HOME/kaggle-orchestrator/script_tpl.py" > "$PKG/script.py"
+python3 "$HOME/kaggle-orchestrator/render.py" "$ONLY_RE" "$STORE" "$SKIP_RE" "$SLUG" "$WORK"
 
 have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
 
