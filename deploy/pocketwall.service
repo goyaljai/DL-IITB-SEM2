@@ -1,0 +1,11 @@
+[Unit]
+Description=PocketWall babysitter cycle (dispatch/poll/harvest/commit)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/pocketwall/repo
+ExecStart=/bin/bash /root/pocketwall/repo/babysitter/babysit.sh
+TimeoutStartSec=7200
+Nice=5

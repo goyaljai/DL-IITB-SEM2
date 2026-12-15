@@ -1,0 +1,10 @@
+[Unit]
+Description=Run PocketWall babysitter every 10 minutes
+
+[Timer]
+OnBootSec=120
+OnUnitActiveSec=600
+Unit=pocketwall.service
+
+[Install]
+WantedBy=timers.target

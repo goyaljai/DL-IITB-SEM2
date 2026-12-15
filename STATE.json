@@ -1,0 +1,19 @@
+{
+  "updated_at": "initial",
+  "cycle": 0,
+  "phase": "P0_LOOP_VALIDATION",
+  "plan": [
+    {"account": "priyankabaiiiii", "kernel": "pw-toy", "phase": "P0_LOOP_VALIDATION", "when": "now", "done": false},
+    {"account": "priyankabaiiiii", "kernel": "pw-dataprep-a", "phase": "P1_DATA_PREP", "when": "after:pw-toy", "done": false},
+    {"account": "jaigoyalbaiiiii", "kernel": "pw-dataprep-b", "phase": "P1_DATA_PREP", "when": "now", "done": false},
+    {"account": "kitanshhhh", "kernel": "pw-dataprep-c", "phase": "P1_DATA_PREP", "when": "now", "done": false}
+  ],
+  "done_kernels": [],
+  "accounts": {
+    "priyankabaiiiii": {"tag": "A", "job": null, "quota_gpu_remaining": null, "quota_checked_at": null, "last_error": null},
+    "jaigoyalbaiiiii": {"tag": "B", "job": null, "quota_gpu_remaining": null, "quota_checked_at": null, "last_error": null},
+    "kitanshhhh": {"tag": "C", "job": null, "quota_gpu_remaining": null, "quota_checked_at": null, "last_error": null}
+  },
+  "artifacts": {},
+  "history": []
+}
