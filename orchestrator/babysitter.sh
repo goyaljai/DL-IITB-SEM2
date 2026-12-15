@@ -25,8 +25,12 @@ refresh_repo() {
 
 # Embed the repo (and any previous results for this slice) directly in the script —
 # Kaggle dataset mounts proved unreliable, so nothing is read from /kaggle/input.
+# flock: the three babysitters share one repo clone — serialize pull+tar or they race.
+exec 200>"$HOME/repo-refresh.lock"
+flock 200
 refresh_repo
 tar czf "$WORK/repo-for-embed.tgz" -C "$HOME" --exclude=.git DL-IITB-SEM2
+flock -u 200
 python3 "$HOME/kaggle-orchestrator/render.py" "$ONLY_RE" "$STORE" "$SKIP_RE" "$SLUG" "$WORK"
 
 have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
