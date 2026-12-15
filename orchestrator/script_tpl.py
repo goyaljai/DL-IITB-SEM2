@@ -75,6 +75,14 @@ subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"],
                check=False)
 
 env = dict(os.environ)
+# Pin to ONE GPU. Kaggle hands us T4x2 and HF Trainer silently wraps the model
+# in DataParallel; that breaks every method built on manual hooks — prefix-tuning
+# v2 died at step 0 with "tensors on cuda:1 vs cuda:0 (wrapper_CUDA_cat)" because
+# hook-created tensors land on the default cuda:0 while the replica runs on
+# cuda:1. SimplexLoRA/adapter hooks are the same bug class, and we can't test DP
+# locally (no 2-GPU box). Single GPU is deterministic AND keeps every arm on
+# identical hardware, so the report's latency/train_min columns stay comparable.
+env["CUDA_VISIBLE_DEVICES"] = "0"
 env["PY"] = sys.executable  # run_matrix.sh must use THIS python, not the old VM venv
 env["SKIP_RE"] = "{{SKIP_RE}}"  # rendered per account; empty = run everything
 if ONLY_RE:
