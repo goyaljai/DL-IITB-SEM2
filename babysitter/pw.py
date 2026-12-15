@@ -118,7 +118,8 @@ def store_update(acc):
     rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(sd),
                        "-m", f"code sync {utcnow()}"], env=kaggle_env(acc), timeout=2400)
     if rc != 0 and ("404" in out + err or "not found" in (out + err).lower()
-                    or "409" in out + err):
+                    or "409" in out + err or "403" in out + err
+                    or "have access" in (out + err).lower()):
         log(f"store-{tag}: version failed ({(out+err)[:120]}), trying create")
         rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(sd)],
                           env=kaggle_env(acc), timeout=2400)
@@ -167,7 +168,8 @@ def bump_dataset(acc, slug_title, src_dir):
     (src_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=1))
     rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(src_dir),
                        "-m", f"update {utcnow()}"], env=kaggle_env(acc), timeout=7200)
-    if rc != 0 and ("404" in out + err or "not found" in (out + err).lower()):
+    if rc != 0 and ("404" in out + err or "not found" in (out + err).lower()
+                    or "403" in out + err or "have access" in (out + err).lower()):
         rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(src_dir)],
                           env=kaggle_env(acc), timeout=7200)
     if rc != 0:
