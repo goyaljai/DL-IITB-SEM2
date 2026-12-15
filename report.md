@@ -200,15 +200,42 @@ Every method arm is run from this repository (see TASKS.md).
 | Dolly-15K, information_extraction only | extraction | ~1.5K | EM / token-F1 | `databricks/databricks-dolly-15k` |
 | DialogSum | summarization | 12,460/500/500 | ROUGE-L | `knkarthick/dialogsum` |
 | ChEBI-20 (case study) | text to SMILES | ~26.4K train | validity %, exact match | github.com/blender-nlp/MolT5 |
+| SEntFiN 1.0 (contamination check) | classification | 9,514 used | Macro-F1 | github.com/pyRis/SEntFiN |
 
 Split policy: PhraseBank and Dolly-IE are split stratified/random 80/10/10 with a
 **fixed seed 42** — every run is scored on identical test examples; run seeds vary
-training randomness only. DialogSum and ChEBI-20 use their official splits.
+training randomness only. DialogSum and ChEBI-20 use their official splits. SEntFiN
+uses unanimous-label rows (9,514 of 10,753) with the same stratified 80/10/10 seed-42 policy.
+
+## 3.1 Contamination check: PhraseBank is inside Flan-T5's training mixture
+
+Mid-project we verified a contamination concern: **Financial PhraseBank is task843
+and task844 of Natural Instructions v2 (NIv2), in the English _training_ split** —
+and NIv2 is a core component of the Flan 2022 collection that Flan-T5 was
+instruction-tuned on (Chung et al., 2022). The backbone has therefore seen these
+exact sentences with sentiment labels before any of our fine-tuning, so PhraseBank
+numbers may be inflated by memorization rather than measuring adaptation alone.
+
+Handling (no arm is silently dropped):
+
+- **PhraseBank results are kept and flagged** as contamination-suspect throughout
+  the results and plots.
+- **SEntFiN 1.0** (Sinha et al., 2021, arXiv:2010.03077 — 10,753 Financial Times
+  headlines, entity-aware sentiment; published after the Flan mixture was cut and
+  absent from all documented Flan buckets) is run as the **clean replication arm**:
+  identical methods, grid, seeds, and metric (Macro-F1), headline-level 3-class.
+- The comparison of arms on contaminated (PhraseBank) vs clean (SEntFiN) data —
+  in particular whether the full-FT-vs-PEFT gap and the method ranking survive —
+  is reported as an explicit analysis question in section 5.
 
 ## 4. Experimental setup
 
-- Compute: GCP g2-standard-8, 1x NVIDIA L4 (23GB), torch 2.6.0+cu124.
-- Backbone frozen except in the fullft arm; bf16 training; fixed data splits.
+- Compute: Kaggle kernels, 1x NVIDIA T4 (15GB) per slice (single GPU pinned —
+  CUDA_VISIBLE_DEVICES=0 — after DataParallel on the dual-T4 instance broke the
+  hook-based methods; also keeps hardware uniform across all arms). Adapter arm and
+  one fullft_dialogsum row were produced earlier on a GCP L4 (23GB); the hardware
+  each row ran on is visible in its peak_gpu_gb/sec_per_epoch columns.
+- Backbone frozen except in the fullft arm; fp32 training (T4 lacks bf16); fixed data splits.
 - Sweeps per arm as in section 2; 3 training seeds for LoRA/QLoRA/SimplexLoRA at
   r in {1,2} (powers H1/H3).
 - Decoding is fixed per config (default greedy) and identical across arms —

@@ -37,9 +37,19 @@ RUNNING on Kaggle v3 (3 kernels, single-T4 pinned, torchao purged) since 2026-12
 
 ## Phase D — ChEBI-20 case study (RQ3; PEFT ladder only, FT cited from MolT5 paper)
 Pre-registered bar: LoRA r8 validity < 50% of the MolT5 full-FT reference.
-- [~] chebi ladder on kernel C: adapter_m64 training now (first RESULT ~03:53 UTC), lora_r32 etc. queued
+- [~] chebi ladder on kernel C: adapter_m64 (validity 0.8164) + lora_r32 (0.8088) done; lora_r8_embed trained, in eval; rest queued
 - [ ] 2-3 manually inspected failure examples (RDKit parse fails / wrong molecules)
 - [ ] Transcribe MolT5 (Edwards et al. 2022) text2mol FT numbers as the reference ceiling
+
+## Phase D2 — SEntFiN contamination check (added 2026-12-15, user-approved)
+PhraseBank confirmed contaminated (NIv2 task843/844, English TRAIN split → inside
+Flan-T5's instruction mixture). SEntFiN 1.0 (Sinha et al., arXiv:2010.03077) added
+as the clean replication arm, headline-level 3-class, same grid+seeds+metric.
+- [x] Loader (unanimous-label rows, 7611/951/952 stratified s42), 40 dataset-first configs
+- [x] fill_report + make_plots wiring; report.md §3.1 contamination section
+- [ ] Runs as dedicated `peft-sentfin` IPYNB on kernel B's account — VPS watcher
+      (~/sentfin-watch.sh) auto-launches it when peft-matrix-b declares SLICE COMPLETE
+- [ ] Contaminated-vs-clean comparison table in the report
 
 ## Phase E — Written deliverables
 - [x] Survey report §2.5: 8 techniques (+ SimplexLoRA) — mechanism, math, pros/cons, compute (report.md)
