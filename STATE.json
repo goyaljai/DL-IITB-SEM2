@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T17:28:53Z",
-  "cycle": 3,
+  "updated_at": "reset",
+  "cycle": 0,
   "phase": "P0_LOOP_VALIDATION",
   "plan": [
     {
@@ -8,124 +8,54 @@
       "kernel": "pw-toy",
       "phase": "P0_LOOP_VALIDATION",
       "when": "now",
-      "done": true
+      "done": false
     },
     {
       "account": "priyankabaiiiii",
       "kernel": "pw-dataprep-a",
       "phase": "P1_DATA_PREP",
       "when": "after:pw-toy",
-      "done": true
+      "done": false
     },
     {
       "account": "jaigoyalbaiiiii",
       "kernel": "pw-dataprep-b",
       "phase": "P1_DATA_PREP",
       "when": "now",
-      "done": true
+      "done": false
     },
     {
       "account": "kitanshhhh",
       "kernel": "pw-dataprep-c",
       "phase": "P1_DATA_PREP",
       "when": "now",
-      "done": true
+      "done": false
     }
   ],
-  "done_kernels": [
-    "pw-toy",
-    "pw-dataprep-b",
-    "pw-dataprep-c"
-  ],
+  "done_kernels": [],
+  "artifacts": {},
+  "history": [],
   "accounts": {
     "priyankabaiiiii": {
       "tag": "A",
-      "job": {
-        "kernel": "pw-dataprep-a",
-        "phase": "P1_DATA_PREP",
-        "action": "dispatch",
-        "retries": 0
-      },
-      "quota_gpu_remaining": 25.0,
-      "quota_checked_at": "2026-12-15T17:28:53Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-15",
-        "count": 2
-      }
+      "job": null,
+      "quota_gpu_remaining": null,
+      "quota_checked_at": null,
+      "last_error": null
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-dataprep-b",
-        "phase": "P1_DATA_PREP",
-        "action": "idle",
-        "retries": 0,
-        "last_error": "store-b update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.2k [00:00<?, ?B/s]\n100%|██████████| 12.2k/12.2k [00:00<00:00, 14.8kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
-        "dispatched_at": "2026-12-15T17:28:47Z"
-      },
-      "quota_gpu_remaining": 25.0,
-      "quota_checked_at": "2026-12-15T17:28:53Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-15",
-        "count": 2
-      }
+      "job": null,
+      "quota_gpu_remaining": null,
+      "quota_checked_at": null,
+      "last_error": null
     },
     "kitanshhhh": {
       "tag": "C",
-      "job": {
-        "kernel": "pw-dataprep-c",
-        "phase": "P1_DATA_PREP",
-        "action": "idle",
-        "retries": 0,
-        "last_error": "store-c update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.2k [00:00<?, ?B/s]\n100%|██████████| 12.2k/12.2k [00:00<00:00, 14.9kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
-        "dispatched_at": "2026-12-15T17:28:47Z"
-      },
-      "quota_gpu_remaining": 25.0,
-      "quota_checked_at": "2026-12-15T17:28:53Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-15",
-        "count": 2
-      }
+      "job": null,
+      "quota_gpu_remaining": null,
+      "quota_checked_at": null,
+      "last_error": null
     }
-  },
-  "artifacts": {
-    "pw-toy": {
-      "priyankabaiiiii": {
-        "harvested_at": "2026-12-15T17:28:53Z",
-        "dryrun": true
-      }
-    },
-    "pw-dataprep-b": {
-      "jaigoyalbaiiiii": {
-        "harvested_at": "2026-12-15T17:28:53Z",
-        "dryrun": true
-      }
-    },
-    "pw-dataprep-c": {
-      "kitanshhhh": {
-        "harvested_at": "2026-12-15T17:28:53Z",
-        "dryrun": true
-      }
-    }
-  },
-  "history": [
-    {
-      "ts": "2026-12-15T17:28:53Z",
-      "event": "harvest",
-      "detail": "DRYRUN priyankabaiiiii/pw-toy"
-    },
-    {
-      "ts": "2026-12-15T17:28:53Z",
-      "event": "harvest",
-      "detail": "DRYRUN jaigoyalbaiiiii/pw-dataprep-b"
-    },
-    {
-      "ts": "2026-12-15T17:28:53Z",
-      "event": "harvest",
-      "detail": "DRYRUN kitanshhhh/pw-dataprep-c"
-    }
-  ]
+  }
 }
