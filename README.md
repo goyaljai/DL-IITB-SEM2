@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-15T17:28:34Z** (cycle 1).
+> **2026-12-15T17:28:47Z** (cycle 2).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,28 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P0_LOOP_VALIDATION | 1 | 2026-12-15T17:28:34Z |
+| P0_LOOP_VALIDATION | 2 | 2026-12-15T17:28:47Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 11.97 h | pw-toy (dispatch) | store-a update failed: Starting upload for file repo.tgz
-Upload successful: repo.tgz (12KB)
-
-  0%|          | 0.00/12.2k [00:00<?, ?B/s]
-100%|██████████| 12.2k/12.2k [00:00<00:00, 14.2kB/s]
-403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion |
-| jaigoyalbaiiiii (B) | 9.85 h | pw-dataprep-b (dispatch) | store-b update failed: Starting upload for file repo.tgz
-Upload successful: repo.tgz (12KB)
-
-  0%|          | 0.00/12.2k [00:00<?, ?B/s]
-100%|██████████| 12.2k/12.2k [00:00<00:00, 14.8kB/s]
-403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion |
-| kitanshhhh (C) | 11.75 h | pw-dataprep-c (dispatch) | store-c update failed: Starting upload for file repo.tgz
-Upload successful: repo.tgz (12KB)
-
-  0%|          | 0.00/12.2k [00:00<?, ?B/s]
-100%|██████████| 12.2k/12.2k [00:00<00:00, 14.9kB/s]
-403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion |
+| priyankabaiiiii (A) | 25.0 h | pw-toy (poll) | ok |
+| jaigoyalbaiiiii (B) | 25.0 h | pw-dataprep-b (poll) | ok |
+| kitanshhhh (C) | 25.0 h | pw-dataprep-c (poll) | ok |
 
 ## Pipeline
 
