@@ -287,6 +287,33 @@ def harvest(acc, job, st):
             st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-data-{tag}"
         hist(st, "harvest", f"dataprep {acc} kept={stats.get('kept')}")
         job["action"] = "done"
+        return
+
+    if job["kernel"].startswith("pw-lora"):
+        stats_p = next(iter(outdir.rglob("stats.json")), None)
+        if not stats_p:
+            raise RuntimeError("no stats.json in lora output")
+        stats = json.loads(stats_p.read_text(encoding="utf-8"))
+        res = REPO / "results" / "lora"
+        res.mkdir(parents=True, exist_ok=True)
+        (res / f"stats-{acc}-c{stats.get('chunk', 0)}.json").write_text(
+            json.dumps(stats, indent=2), encoding="utf-8")
+        for p in outdir.rglob("preview_grid*.png"):
+            g = REPO / "results" / "samples"
+            g.mkdir(parents=True, exist_ok=True)
+            shutil.copy(p, g / f"lora-{acc}-c{stats.get('chunk', 0)}.png")
+        state_dir = next(iter(outdir.rglob("lora-state")), None)
+        if state_dir and any(state_dir.iterdir()):
+            tag = ACCOUNTS[acc]["tag"]
+            updir = STORES / f"ckpt-{tag}"
+            if updir.exists():
+                shutil.rmtree(updir)
+            shutil.copytree(state_dir, updir)
+            bump_dataset(acc, f"pocketwall-ckpt-{tag}", updir)
+            st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-ckpt-{tag}"
+        hist(st, "harvest", f"lora {acc} chunk={stats.get('chunk')} steps={stats.get('steps')}")
+        job["action"] = "done"
+        return
 
 
 def on_complete_next(acc, job, st):

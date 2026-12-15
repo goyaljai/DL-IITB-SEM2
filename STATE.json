@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T18:05:52Z",
-  "cycle": 7,
+  "updated_at": "2026-12-15T18:15:44Z",
+  "cycle": 8,
   "phase": "P0_LOOP_VALIDATION",
   "plan": [
     {
@@ -105,8 +105,8 @@
         "retries": 0,
         "dispatched_at": "2026-12-15T17:55:51Z"
       },
-      "quota_gpu_remaining": 17.86,
-      "quota_checked_at": "2026-12-15T18:05:43Z",
+      "quota_gpu_remaining": 17.69,
+      "quota_checked_at": "2026-12-15T18:15:43Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
