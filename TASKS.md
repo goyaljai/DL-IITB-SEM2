@@ -22,20 +22,31 @@ method's notebook; root holds overview notebook, report, README, this board.
 - [x] SimplexLoRA port (rank search: warm-up K×T, simplex projection, resize; then plain LoRA)
       — ported + adversarially reviewed (2 HIGH bugs fixed), Mac dry-run green
 
-## Phase C — Main run matrix: 8 arms x 3 datasets (phrasebank, dolly_ie, dialogsum) ✅
-Fixed splits (seed 42); 3 training seeds for LoRA/QLoRa/SimplexLoRA.
-COMPLETE 2026-12-15 ~18:33 IST — 166 runs / 120 configs across kernels A/B/C +
-sentfin (Kaggle T4x2-pinned v3 + CPU runners, torchao purged); A and C drained
-their queues before the daily cap (SLICE COMPLETE), no B-reuse needed:
-- [x] fullft (3/3: dialogsum ROUGE-L 0.3315 [VM], dolly EM 0.0464, phrasebank Macro-F1 0.8212)
-- [x] lora r {1,2,4,8} x 3 datasets x 3 seeds (36/36) — best PEFT-family stability (H3)
-- [x] qlora r {1,2,4,8} (36/36) — ≈ LoRA quality (−0.002..−0.017) at 0.34GB vs 1.07GB
-- [x] simplexlora (18/18) — H1 REJECTED: worst on phrasebank at r1-2 (−0.0756 vs LoRA)
-- [x] prefix L {10,20,100} (27/27) — H2 REJECTED as stated: collapses on generation
-      (dialogsum 0.057-0.069) but best PEFT on sentfin 0.8127@L10; phrasebank spike L20
-- [x] prompt L {1,5,10,20} (12/12) — degenerate: constant Macro-F1 0.2484 at every L
-- [x] ptuning MLP {20,50,100} (12/12) — robust mid-pack (best 0.530 mean @L50)
-- [x] adapter m {16,64,256} (9/9, from GCP L4 VM, in git) — best PEFT everywhere, monotone in m
+## Phase C — Main run matrix: 8 arms (dialogsum, dolly_ie, phrasebank; SEntFiN replication in D2) ✅
+Fixed splits (seed 42); 3 training seeds for LoRA/QLoRA/SimplexLoRA.
+COMPLETE 2026-12-15 ~18:33 IST — 166 deduped runs / 118 configs (one config =
+method × knob × dataset; the 48 extra runs are 3-seed replications of
+LoRA-family r ∈ {1,2}) across kernels A/B/C + sentfin (Kaggle T4x2-pinned v3 +
+CPU runners, torchao purged); A and C drained their queues before the daily cap
+(SLICE COMPLETE), no B-reuse needed. Counts below from the deduped CSV
+(per-dataset detail: report Appendix A):
+- [x] fullft (4/4: dialogsum ROUGE-L 0.3315 [VM], dolly token-F1 0.3196,
+      phrasebank Macro-F1 0.8212, sentfin 0.8847)
+- [x] lora r {1,2,4,8} (35/35: 4 datasets + chebi ladder r8/r32/r8+embed) —
+      best PEFT-family stability (H3)
+- [x] qlora r {1,2,4,8} (33/33: 4 datasets + chebi r8) — ≈ LoRA quality
+      (−0.002..−0.017) at 2.5–5.6× less peak memory, 1.7–2.6× the training time
+- [x] simplexlora r {1,2,4,8} (32/32, 4 datasets) — H1 REJECTED: worst on
+      phrasebank at r1-2 (−0.0756 vs LoRA)
+- [x] prefix L {10,20,50,100} (17/17: 4 datasets + chebi L24) — H2 REJECTED as
+      stated: collapses on generation (dialogsum 0.057-0.069) but best
+      prompt-family on sentfin 0.8127@L10; phrasebank spike L20
+- [x] prompt L {10,20,50,100} (16/16, 4 datasets) — degenerate: constant
+      Macro-F1 0.2484 at every L
+- [x] ptuning L {10,20,50,100} (16/16, 4 datasets) — robust mid-pack (best
+      0.530 mean @L50)
+- [x] adapter m {16,64,256} (13/13: 4 datasets + chebi m64; from GCP L4 VM, in
+      git) — best PEFT everywhere, monotone in m
 Results in core/results/results-peft-matrix-{a,b,c}.csv + results-peft-sentfin.csv
 
 ## Phase D — ChEBI-20 case study (RQ3; PEFT ladder only, FT cited from MolT5 paper) ✅
@@ -67,5 +78,11 @@ as the clean replication arm, headline-level 3-class, same grid+seeds+metric.
 - [x] Report filled with final numbers (fill_report.py over 4 shard CSVs, 166 runs):
       §5.0 master comparison table + §5.1-5.9 analyses + §6 cost + §7 verdicts +
       §8 conclusion + Appendix A run matrix; 5 figures regenerated; report.pdf 11pp
-- [~] All 11 notebooks re-executing fresh on Kaggle (11 parallel kernels:
-      6 GPU T4 + 5 CPU; harvest + verify pending — monitor cron active)
+- [~] All 11 notebooks re-executing fresh on Kaggle (11 parallel kernels, one per
+      notebook; no kernel trains anything — they rebuild results.csv from the
+      shards and re-plot). Wave 1: 5 COMPLETE (lora, qlora, prompt, simplexlora,
+      sentfin), 6 died at start on a Kaggle dataset-mount race (empty input at
+      boot, ~10s IndexError) — re-pushed all 6 as CPU v2 (adapter, fullft,
+      ptuning, prefix, chebi, comparison), chebi v2 carries the reworded
+      aggregate-evidence cells 11/13 via refreshed store C; harvest + verify
+      pending — monitor cron active
