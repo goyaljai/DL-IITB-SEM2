@@ -35,6 +35,7 @@ PRIMARY = {
     "dolly_ie": ("exact_match", "Exact Match"),
     "dialogsum": ("rougeL", "ROUGE-L"),
     "chebi20": ("exact_match", "Exact Match"),
+    "sentfin": ("macro_f1", "Macro-F1"),
 }
 METHOD_ORDER = ["fullft", "lora", "qlora", "prefix", "prompt", "ptuning",
                 "adapter", "simplexlora"]

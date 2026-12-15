@@ -1,0 +1,11 @@
+run_name: sentfin_lora_rank1_s44
+dataset: sentfin
+method: lora
+lr: 0.0003
+seed: 44
+batch_size: 16
+bf16: false
+max_input: 128
+max_output: 8
+epochs: 3
+rank: 1

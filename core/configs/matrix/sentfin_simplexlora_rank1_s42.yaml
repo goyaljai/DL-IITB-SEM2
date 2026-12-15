@@ -1,0 +1,11 @@
+run_name: sentfin_simplexlora_rank1_s42
+dataset: sentfin
+method: simplexlora
+lr: 0.0003
+seed: 42
+batch_size: 16
+bf16: false
+max_input: 128
+max_output: 8
+epochs: 3
+rank: 1

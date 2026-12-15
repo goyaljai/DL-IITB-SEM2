@@ -7,7 +7,8 @@ import glob, io, os
 import pandas as pd
 
 METRIC = {"phrasebank": "macro_f1", "dolly_ie": "token_f1",
-          "dialogsum": "rougeL", "chebi20": "validity"}
+          "dialogsum": "rougeL", "chebi20": "validity",
+          "sentfin": "macro_f1"}
 
 
 def load_results():

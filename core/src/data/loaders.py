@@ -97,5 +97,47 @@ def load_chebi20(cache_dir="data/chebi20"):
     return out, "text2smiles"
 
 
+def load_sentfin(seed=42):
+    """SEntFiN 1.0 (Sinha et al., arXiv:2010.03077) — 10,753 financial-news
+    headlines with per-entity sentiment. Added 2026-12-15 as the UNCONTAMINATED
+    replacement check for Financial PhraseBank: PhraseBank is task843/844 in
+    NIv2's English *training* split, which is inside Flan-T5's mixture —
+    SEntFiN (2022) is not in any documented Flan bucket. Kept rows whose
+    entities all share one sentiment -> headline-level 3-class task, same shape
+    as phrasebank. No official split: stratified 80/10/10."""
+    import ast, os, urllib.request
+    from datasets import Dataset
+    url = "https://raw.githubusercontent.com/pyRis/SEntFiN/master/SEntFiN.csv"
+    path = os.path.join("data", "SEntFiN.csv")
+    os.makedirs("data", exist_ok=True)
+    if not os.path.exists(path):
+        urllib.request.urlretrieve(url, path)
+    import csv
+    rows = []
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                dec = ast.literal_eval(r["Decisions"])
+            except (ValueError, SyntaxError):
+                continue
+            labels = set(dec.values())
+            if len(labels) == 1:  # unanimous (incl. single-entity) rows only
+                rows.append({"sentence": r["Title"].strip(),
+                             "label": labels.pop().strip().lower()})
+    ds = Dataset.from_list(rows).class_encode_column("label")
+    names = ds.features["label"].names
+    s1 = ds.train_test_split(test_size=0.2, seed=seed, stratify_by_column="label")
+    s2 = s1["test"].train_test_split(test_size=0.5, seed=seed, stratify_by_column="label")
+
+    def fmt(ex):
+        return {"input_text": "classify sentiment: " + ex["sentence"],
+                "target_text": names[ex["label"]]}
+    out = DatasetDict({k: v.map(fmt, remove_columns=["sentence", "label"])
+                       for k, v in [("train", s1["train"]), ("validation", s2["train"]),
+                                    ("test", s2["test"])]})
+    return out, "classification"
+
+
 LOADERS = {"phrasebank": load_phrasebank, "dolly_ie": load_dolly_ie,
-           "dialogsum": load_dialogsum, "chebi20": load_chebi20}
+           "dialogsum": load_dialogsum, "chebi20": load_chebi20,
+           "sentfin": load_sentfin}
