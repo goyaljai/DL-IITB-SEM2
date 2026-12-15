@@ -63,6 +63,17 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "peft", "datasets", "rouge-score",
                 "bitsandbytes", "rdkit"], check=True)
 
+# Kaggle's base image preinstalls torchao 0.10.0, but current peft hard-raises
+# on anything < 0.16 when wrapping plain (non-quantized) Linear layers with LoRA
+# — every LoRA arm died on v1 with "incompatible version of torchao" (QLoRA was
+# unaffected: the bnb-4bit dispatcher claims its layers first). Nothing we use
+# imports torchao, so remove it rather than upgrade (an upgrade could demand a
+# newer torch than the image ships). With torchao gone, peft's
+# is_torchao_available() returns False and LoRA uses the default dispatcher.
+# check=False: this cleanup must never block the run if torchao is absent.
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"],
+               check=False)
+
 env = dict(os.environ)
 env["PY"] = sys.executable  # run_matrix.sh must use THIS python, not the old VM venv
 env["SKIP_RE"] = "{{SKIP_RE}}"  # rendered per account; empty = run everything

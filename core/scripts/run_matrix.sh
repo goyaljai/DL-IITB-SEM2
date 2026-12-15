@@ -19,4 +19,13 @@ for cfg in configs/matrix/*.yaml; do
   $PY -m src.train --config "$cfg" 2>&1 | tee "runs/$name.log" \
     || echo "FAIL $name" >> runs/failed.txt
 done
-echo MATRIX_DONE
+# The done marker must be truthful: on v1 the unconditional MATRIX_DONE made
+# the babysitter harvest a slice with 36 crashed LoRA arms and EXIT as
+# "COMPLETE". Only claim DONE when nothing failed; otherwise say PARTIAL so the
+# babysitter relaunches (HAVE-skips above make the relaunch resume cleanly).
+if [ -s runs/failed.txt ]; then
+  echo "MATRIX_PARTIAL — failures recorded in runs/failed.txt:"
+  cat runs/failed.txt
+else
+  echo MATRIX_DONE
+fi
