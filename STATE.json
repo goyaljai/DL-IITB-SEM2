@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T17:32:06Z",
-  "cycle": 2,
+  "updated_at": "2026-12-15T17:41:30Z",
+  "cycle": 3,
   "phase": "P0_LOOP_VALIDATION",
   "plan": [
     {
@@ -15,7 +15,7 @@
       "kernel": "pw-dataprep-a",
       "phase": "P1_DATA_PREP",
       "when": "after:pw-toy",
-      "done": false
+      "done": true
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -32,8 +32,17 @@
       "done": true
     }
   ],
-  "done_kernels": [],
-  "artifacts": {},
+  "done_kernels": [
+    "pw-toy"
+  ],
+  "artifacts": {
+    "pw-toy": {
+      "priyankabaiiiii": {
+        "harvested_at": "2026-12-15T17:41:24Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-toy-1797356482"
+      }
+    }
+  },
   "history": [
     {
       "ts": "2026-12-15T17:31:34Z",
@@ -49,21 +58,24 @@
       "ts": "2026-12-15T17:32:06Z",
       "event": "dispatch",
       "detail": "kitanshhhh/pw-dataprep-c"
+    },
+    {
+      "ts": "2026-12-15T17:41:24Z",
+      "event": "harvest",
+      "detail": "toy priyankabaiiiii ok=True"
     }
   ],
   "accounts": {
     "priyankabaiiiii": {
       "tag": "A",
       "job": {
-        "kernel": "pw-toy",
-        "phase": "P0_LOOP_VALIDATION",
-        "action": "poll",
-        "retries": 0,
-        "last_error": "store-a update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.5k [00:00<?, ?B/s]\n100%|██████████| 12.5k/12.5k [00:00<00:00, 15.2kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
-        "dispatched_at": "2026-12-15T17:31:34Z"
+        "kernel": "pw-dataprep-a",
+        "phase": "P1_DATA_PREP",
+        "action": "dispatch",
+        "retries": 0
       },
       "quota_gpu_remaining": 11.97,
-      "quota_checked_at": "2026-12-15T17:31:20Z",
+      "quota_checked_at": "2026-12-15T17:41:20Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
@@ -75,13 +87,13 @@
       "job": {
         "kernel": "pw-dataprep-b",
         "phase": "P1_DATA_PREP",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "last_error": "store-b update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.5k [00:00<?, ?B/s]\n100%|██████████| 12.5k/12.5k [00:00<00:00, 15.2kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
         "dispatched_at": "2026-12-15T17:31:50Z"
       },
-      "quota_gpu_remaining": 9.85,
-      "quota_checked_at": "2026-12-15T17:31:35Z",
+      "quota_gpu_remaining": 9.86,
+      "quota_checked_at": "2026-12-15T17:41:25Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
@@ -93,13 +105,13 @@
       "job": {
         "kernel": "pw-dataprep-c",
         "phase": "P1_DATA_PREP",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "last_error": "store-c update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.5k [00:00<?, ?B/s]\n100%|██████████| 12.5k/12.5k [00:00<00:00, 15.4kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
         "dispatched_at": "2026-12-15T17:32:06Z"
       },
-      "quota_gpu_remaining": 11.75,
-      "quota_checked_at": "2026-12-15T17:31:52Z",
+      "quota_gpu_remaining": 11.76,
+      "quota_checked_at": "2026-12-15T17:41:29Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",

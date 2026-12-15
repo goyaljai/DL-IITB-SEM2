@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-15T17:32:06Z** (cycle 2).
+> **2026-12-15T17:41:30Z** (cycle 3).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P0_LOOP_VALIDATION | 2 | 2026-12-15T17:32:06Z |
+| P0_LOOP_VALIDATION | 3 | 2026-12-15T17:41:30Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 11.97 h | pw-toy (poll) | ok |
-| jaigoyalbaiiiii (B) | 9.85 h | pw-dataprep-b (poll) | ok |
-| kitanshhhh (C) | 11.75 h | pw-dataprep-c (poll) | ok |
+| priyankabaiiiii (A) | 11.97 h | pw-dataprep-a (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 9.86 h | pw-dataprep-b (dispatch) | ok |
+| kitanshhhh (C) | 11.76 h | pw-dataprep-c (dispatch) | ok |
 
 ## Pipeline
 
@@ -40,13 +40,14 @@ flowchart LR
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-15T17:41:24Z | harvest | toy priyankabaiiiii ok=True |
 | 2026-12-15T17:32:06Z | dispatch | kitanshhhh/pw-dataprep-c |
 | 2026-12-15T17:31:50Z | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
 | 2026-12-15T17:31:34Z | dispatch | priyankabaiiiii/pw-toy |
 
 ## Artifacts
 
-_none yet_
+- `pw-toy` on priyankabaiiiii: harvested 2026-12-15T17:41:24Z
 
 ## Roadmap
 
