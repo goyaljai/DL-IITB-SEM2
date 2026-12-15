@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-15T17:41:30Z** (cycle 3).
+> **2026-12-15T17:51:43Z** (cycle 4).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,19 +13,19 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P0_LOOP_VALIDATION | 3 | 2026-12-15T17:41:30Z |
+| P0_LOOP_VALIDATION | 4 | 2026-12-15T17:51:43Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 11.97 h | pw-dataprep-a (dispatch) | ok |
-| jaigoyalbaiiiii (B) | 9.86 h | pw-dataprep-b (dispatch) | ok |
-| kitanshhhh (C) | 11.76 h | pw-dataprep-c (dispatch) | ok |
+| priyankabaiiiii (A) | 18.03 h | pw-dataprep-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 20.14 h | pw-dataprep-b (poll) | ok |
+| kitanshhhh (C) | 18.24 h | pw-dataprep-c (poll) | ok |
 
 ## Pipeline
 
 ```mermaid
 flowchart LR
-  VPS["VPS babysitter\n(flock + systemd timer)"] -->|quota-aware dispatch| K1["Kaggle A\nT4×?"]
+  VPS["VPS babysitter\n(flock + systemd timer)"] -->|quota-aware dispatch| K1["Kaggle A\nT4"]
   VPS --> K2[Kaggle B]
   VPS --> K3[Kaggle C]
   K1 --> O1[kernels output]
@@ -40,6 +40,9 @@ flowchart LR
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-15T17:51:43Z | dispatch | kitanshhhh/pw-dataprep-c |
+| 2026-12-15T17:51:36Z | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
+| 2026-12-15T17:51:26Z | dispatch | priyankabaiiiii/pw-dataprep-a |
 | 2026-12-15T17:41:24Z | harvest | toy priyankabaiiiii ok=True |
 | 2026-12-15T17:32:06Z | dispatch | kitanshhhh/pw-dataprep-c |
 | 2026-12-15T17:31:50Z | dispatch | jaigoyalbaiiiii/pw-dataprep-b |

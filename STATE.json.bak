@@ -1,0 +1,138 @@
+{
+  "updated_at": "2026-12-15T17:51:43Z",
+  "cycle": 4,
+  "phase": "P0_LOOP_VALIDATION",
+  "plan": [
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-toy",
+      "phase": "P0_LOOP_VALIDATION",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-dataprep-a",
+      "phase": "P1_DATA_PREP",
+      "when": "after:pw-toy",
+      "done": true
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-dataprep-b",
+      "phase": "P1_DATA_PREP",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-dataprep-c",
+      "phase": "P1_DATA_PREP",
+      "when": "now",
+      "done": true
+    }
+  ],
+  "done_kernels": [
+    "pw-toy"
+  ],
+  "artifacts": {
+    "pw-toy": {
+      "priyankabaiiiii": {
+        "harvested_at": "2026-12-15T17:41:24Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-toy-1797356482"
+      }
+    }
+  },
+  "history": [
+    {
+      "ts": "2026-12-15T17:31:34Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-toy"
+    },
+    {
+      "ts": "2026-12-15T17:31:50Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-dataprep-b"
+    },
+    {
+      "ts": "2026-12-15T17:32:06Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-dataprep-c"
+    },
+    {
+      "ts": "2026-12-15T17:41:24Z",
+      "event": "harvest",
+      "detail": "toy priyankabaiiiii ok=True"
+    },
+    {
+      "ts": "2026-12-15T17:51:26Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-dataprep-a"
+    },
+    {
+      "ts": "2026-12-15T17:51:36Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-dataprep-b"
+    },
+    {
+      "ts": "2026-12-15T17:51:43Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-dataprep-c"
+    }
+  ],
+  "accounts": {
+    "priyankabaiiiii": {
+      "tag": "A",
+      "job": {
+        "kernel": "pw-dataprep-a",
+        "phase": "P1_DATA_PREP",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-15T17:51:26Z"
+      },
+      "quota_gpu_remaining": 18.03,
+      "quota_checked_at": "2026-12-15T17:51:20Z",
+      "last_error": null,
+      "dispatched_today": {
+        "date": "2026-12-15",
+        "count": 3
+      }
+    },
+    "jaigoyalbaiiiii": {
+      "tag": "B",
+      "job": {
+        "kernel": "pw-dataprep-b",
+        "phase": "P1_DATA_PREP",
+        "action": "poll",
+        "retries": 0,
+        "last_error": "store-b update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.5k [00:00<?, ?B/s]\n100%|██████████| 12.5k/12.5k [00:00<00:00, 15.2kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
+        "dispatched_at": "2026-12-15T17:51:36Z"
+      },
+      "quota_gpu_remaining": 20.14,
+      "quota_checked_at": "2026-12-15T17:51:29Z",
+      "last_error": null,
+      "dispatched_today": {
+        "date": "2026-12-15",
+        "count": 3
+      }
+    },
+    "kitanshhhh": {
+      "tag": "C",
+      "job": {
+        "kernel": "pw-dataprep-c",
+        "phase": "P1_DATA_PREP",
+        "action": "poll",
+        "retries": 0,
+        "last_error": "store-c update failed: Starting upload for file repo.tgz\nUpload successful: repo.tgz (12KB)\n\n  0%|          | 0.00/12.5k [00:00<?, ?B/s]\n100%|██████████| 12.5k/12.5k [00:00<00:00, 15.4kB/s]\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion",
+        "dispatched_at": "2026-12-15T17:51:43Z"
+      },
+      "quota_gpu_remaining": 18.24,
+      "quota_checked_at": "2026-12-15T17:51:37Z",
+      "last_error": null,
+      "dispatched_today": {
+        "date": "2026-12-15",
+        "count": 3
+      }
+    }
+  }
+}
