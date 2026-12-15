@@ -16,21 +16,23 @@ mkdir -p "$PKG" "$OUT"
 
 SKIP_RE="${SKIP_RE:-simplexlora}"
 
+REPO_URL="ssh://git@github.com:goyaljai/DL-IITB-SEM2.git"
 refresh_repo() {
   if [ -d "$REPO" ]; then
-    (cd "$REPO" && git pull -q) || { echo "[$SLUG] repo ref corrupt — re-cloning"; rm -rf "$REPO"; }
+    (cd "$REPO" && git fetch -q origin jai && git reset -q --hard origin/jai)       || echo "[$SLUG] repo refresh failed — keeping last state"
+  else
+    git clone -b jai "$REPO_URL" "$REPO"
   fi
-  [ -d "$REPO" ] || git clone -b jai git@github.com:goyaljai/DL-IITB-SEM2.git "$REPO"
 }
 
 # Embed the repo (and any previous results for this slice) directly in the script —
 # Kaggle dataset mounts proved unreliable, so nothing is read from /kaggle/input.
 # flock: the three babysitters share one repo clone — serialize pull+tar or they race.
-exec 200>"$HOME/repo-refresh.lock"
-flock 200
+LOCKDIR="$HOME/repo-refresh.lock.d"
+while ! mkdir "$LOCKDIR" 2>/dev/null; do sleep 1; done
 refresh_repo
 tar czf "$WORK/repo-for-embed.tgz" -C "$HOME" --exclude=.git DL-IITB-SEM2
-flock -u 200
+rmdir "$LOCKDIR"
 python3 "$HOME/kaggle-orchestrator/render.py" "$ONLY_RE" "$STORE" "$SKIP_RE" "$SLUG" "$WORK"
 
 have_dataset() { kaggle datasets list -m --search "$STORE" 2>/dev/null | grep -q "$STORE"; }
