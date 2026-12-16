@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T16:20:14Z",
-  "cycle": 71,
+  "updated_at": "2026-12-16T16:30:09Z",
+  "cycle": 72,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -480,7 +480,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T16:20:01Z",
+      "quota_checked_at": "2026-12-16T16:30:08Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -492,12 +492,12 @@
       "job": {
         "kernel": "pw-qnn-w",
         "phase": "P6_QNN_NPU",
-        "action": "poll",
-        "retries": 1,
+        "action": "dispatch",
+        "retries": 2,
         "dispatched_at": "2026-12-16T16:20:14Z"
       },
-      "quota_gpu_remaining": 13.85,
-      "quota_checked_at": "2026-12-16T16:20:02Z",
+      "quota_gpu_remaining": 13.84,
+      "quota_checked_at": "2026-12-16T16:30:06Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -508,7 +508,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T16:20:02Z",
+      "quota_checked_at": "2026-12-16T16:30:05Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
