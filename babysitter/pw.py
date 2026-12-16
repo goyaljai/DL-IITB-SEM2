@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
-                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0, "pw-qnn*": 3.0}
+                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 4      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
@@ -823,6 +823,20 @@ def render_readme(st):
     A("  `merges.txt` from the `stabilityai/sd-turbo` tokenizer) — static across")
     A("  all SD-1.x-family models, included in the app, not the artifact")
     A("- **Memory**: full int4 pipeline < 1.2 GB of weights; fits 12 GB devices")
+    A("")
+    A("### Chipset coverage — why variants exist")
+    A("")
+    A("| Chipset | NPU accessible to third parties? | Best variant on that phone |")
+    A("|---|---|---|")
+    A("| Snapdragon (moto, Samsung US, OnePlus, Xiaomi) | ✅ Hexagon via Qualcomm QNN | `qnn` (~1-3s/wallpaper) |")
+    A("| Google Tensor (Pixel) | ❌ TPU is closed; TFLite/AI Edge is the only door | `tflite-gpu` (Mali GPU) |")
+    A("| Samsung Exynos (intl. flagships) | ❌ ENN is closed | `tflite-gpu` (Xclipse = Mali GPU) |")
+    A("| MediaTek Dimensity (budget/mid) | ⚠️ APU needs enterprise NeuroPilot | `tflite-gpu` (GPU delegate) |")
+    A("| Anything else / fallback | — | `cpu-int4` (universal baseline) |")
+    A("")
+    A("_This fragmentation is an industry openness problem, not a technical one:_")
+    A("_every vendor's NPU needs its own compiler, SDK and op coverage. The `cpu-int4`")
+    A("_baseline exists precisely so no device is left behind._")
     A("")
     A("## Data & licenses")
     A("")
