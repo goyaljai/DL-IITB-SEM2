@@ -217,7 +217,7 @@ def harvest(acc, job, st):
     # output completely, reuse it instead of re-downloading gigabytes
     marker_checks = {"pw-toy": lambda d: (d / "artifact.json").is_file(),
                      "pw-dataprep": lambda d: next(iter(d.rglob("stats.json")), None) is not None
-                         and any(iter(next(iter(d.rglob("processed")), d))),
+                         and next(iter(d.rglob("processed")), None) is not None,
                      "pw-lora": lambda d: next(iter(d.rglob("stats.json")), None) is not None}
     prefix = "pw-toy" if job["kernel"] == "pw-toy" else         ("pw-dataprep" if job["kernel"].startswith("pw-dataprep") else "pw-lora")
     check = marker_checks[prefix]
