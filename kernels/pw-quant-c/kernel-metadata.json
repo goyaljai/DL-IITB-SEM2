@@ -1,0 +1,16 @@
+{
+ "id": "kitanshhhh/pw-quant-c",
+ "title": "pw-quant-c",
+ "code_file": "quant.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "kitanshhhh/pocketwall-store-c",
+  "kitanshhhh/pocketwall-ckpt-c"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

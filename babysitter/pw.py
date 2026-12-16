@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
-                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0}
+                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 4      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
@@ -85,6 +85,7 @@ def save_state(st):
 def hist(st, event, detail=""):
     st["history"].append({"ts": utcnow(), "event": event, "detail": detail[:300]})
     del st["history"][:-200]
+
 
 
 # ---------------------------------------------------------------- kaggle ops
@@ -202,12 +203,46 @@ def kernel_status(acc, slug):
         else "unknown"
 
 
+def make_public(acc, slug_title):
+    """Flip a pipeline dataset to public (probe-verified: metadata --update
+    with isPrivate=false; anonymous download returns 200 after)."""
+    tmpd = STORES / f"pub-{ACCOUNTS[acc]['tag']}"
+    tmpd.mkdir(parents=True, exist_ok=True)
+    env = kaggle_env(acc)
+    for attempt in range(8):
+        rc, out, err = sh([str(VENV / "kaggle"), "datasets", "metadata", "-p", str(tmpd),
+                           f"{acc}/{slug_title}"], env=env, timeout=300)
+        if rc != 0:
+            time.sleep(60)
+            continue
+        mp = tmpd / "dataset-metadata.json"
+        try:
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            if m.get("info", {}).get("isPrivate") is False:
+                return True
+            m.setdefault("info", {})["isPrivate"] = False
+            mp.write_text(json.dumps(m), encoding="utf-8")
+        except Exception as e:
+            log(f"make_public({slug_title}) parse: {e}")
+            time.sleep(60)
+            continue
+        rc, out, err = sh([str(VENV / "kaggle"), "datasets", "metadata", "-p", str(tmpd),
+                           f"{acc}/{slug_title}", "--update"], env=env, timeout=300)
+        if rc == 0:
+            log(f"dataset {slug_title} is now public")
+            return True
+        time.sleep(60)
+    log(f"make_public({slug_title}) FAILED after retries")
+    return False
+
+
 def bump_dataset(acc, slug_title, src_dir):
     meta = {"title": slug_title, "id": f"{acc}/{slug_title}",
             "licenses": [{"name": "CC0-1.0"}]}
     (src_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=1),
                                                    encoding="utf-8")
     dataset_version(acc, src_dir, f"update {utcnow()}", can_create=True)
+    make_public(acc, slug_title)
 
 
 OUTPUT_PATTERN = "stats.json|captions_*.jsonl|thumbnail_grid*.png|artifact.json|processed/**"
@@ -326,15 +361,56 @@ def harvest(acc, job, st):
             shutil.copy(p, g / f"lora-{acc}-c{stats.get('chunk', 0)}.png")
         state_dir = next(iter(outdir.rglob("lora-state")), None)
         if state_dir and any(state_dir.iterdir()):
-            # keep checkpoints on the VPS only: the durable copy is the kernel
-            # output on Kaggle; a dataset upload would re-push ~600MB x3 that
-            # nothing consumes (chunk-resume is superseded by the full runs)
+            # local full checkpoint (weights + optimizer) on the VPS
             models = HOME / "pocketwall" / "models"
             models.mkdir(parents=True, exist_ok=True)
             shutil.copy(state_dir / "lora_state.pt",
                         models / f"{acc}-{job['kernel']}.pt")
             st["artifacts"][job["kernel"]][acc]["checkpoint"] = str(models / f"{acc}-{job['kernel']}.pt")
+            # slim dataset (weights only) — the quantize kernel's input
+            slim_src = state_dir / "lora_slim.pt"
+            slim = models / f"{acc}-lora-slim.pt"
+            if slim_src.is_file():
+                shutil.copy(slim_src, slim)
+            else:
+                slim = None
+            tag = ACCOUNTS[acc]["tag"]
+            if slim is not None:
+                updir = STORES / f"ckpt-{tag}"
+                if updir.exists():
+                    shutil.rmtree(updir)
+                updir.mkdir(parents=True, exist_ok=True)
+                shutil.copy(slim, updir / "lora_state.pt")
+                bump_dataset(acc, f"pocketwall-ckpt-{tag}", updir)
+                st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-ckpt-{tag}"
         hist(st, "harvest", f"lora {acc} chunk={stats.get('chunk')} steps={stats.get('steps')}")
+        job["action"] = "done"
+        return
+
+    if job["kernel"].startswith("pw-quant"):
+        stats_p = next(iter(outdir.rglob("stats.json")), None)
+        if not stats_p:
+            raise RuntimeError("no stats.json in quant output")
+        stats = json.loads(stats_p.read_text(encoding="utf-8"))
+        res = REPO / "results" / "quant"
+        res.mkdir(parents=True, exist_ok=True)
+        (res / f"stats-{acc}.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+        for pth in outdir.rglob("preview_grid*.png"):
+            g = REPO / "results" / "samples"
+            g.mkdir(parents=True, exist_ok=True)
+            shutil.copy(pth, g / f"quant-{acc}.png")
+        onnx_dir = next(iter(outdir.rglob("onnx")), None)
+        if onnx_dir and any(onnx_dir.iterdir()):
+            tag = ACCOUNTS[acc]["tag"]
+            updir = STORES / f"artifact-{tag}"
+            if updir.exists():
+                shutil.rmtree(updir)
+            shutil.copytree(onnx_dir, updir)
+            for junk in updir.glob("*.fp32.onnx"):
+                junk.unlink()
+            bump_dataset(acc, f"pocketwall-artifact-{tag}", updir)
+            st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-artifact-{tag}"
+        hist(st, "harvest", f"quant {acc} clip={stats.get('clip_mean')} artifact={stats.get('artifact_mb')}MB")
         job["action"] = "done"
         return
 
