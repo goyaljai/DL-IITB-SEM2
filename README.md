@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T14:16:46Z** (cycle 59).
+> **2026-12-16T14:26:56Z** (cycle 60).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 59 | 2026-12-16T14:16:46Z |
+| P3_QUANT_EXPORT | 60 | 2026-12-16T14:26:56Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 13.94 h | pw-tflite-w (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 13.94 h | pw-tflite-w (poll) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T14:26 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:06 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:46 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
@@ -82,7 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-15T17:41 | harvest | toy priyankabaiiiii ok=True |
 | 2026-12-15T17:32 | dispatch | kitanshhhh/pw-dataprep-c |
 | 2026-12-15T17:31 | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
-| 2026-12-15T17:31 | dispatch | priyankabaiiiii/pw-toy |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T14:26:56Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:06:52Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:46:54Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36:42Z | requeue | jaigoyalbaiiiii/pw-tflite-w |
@@ -127,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T10:04:55Z | harvest | quant kitanshhhh clip=0.2057 artifact=1157MB |
 | 2026-12-16T09:52:29Z | harvest | quant priyankabaiiiii clip=0.2051 artifact=1157MB |
 | 2026-12-16T09:38:59Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
-| 2026-12-16T09:38:58Z | dispatch | kitanshhhh/pw-quant-c |
 
 ## Artifacts
 
