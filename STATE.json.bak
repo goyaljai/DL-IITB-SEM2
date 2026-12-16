@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T14:36:48Z",
-  "cycle": 61,
+  "updated_at": "2026-12-16T14:46:47Z",
+  "cycle": 62,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -150,7 +150,7 @@
       "kernel": "pw-tflite-w",
       "phase": "P4_TFLITE_WINNER",
       "when": "after-all:pw-quant",
-      "done": false
+      "done": true
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -452,7 +452,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T14:36:47Z",
+      "quota_checked_at": "2026-12-16T14:46:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -461,9 +461,15 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": null,
+      "job": {
+        "kernel": "pw-tflite-w",
+        "phase": "P4_TFLITE_WINNER",
+        "action": "dispatch",
+        "retries": 0,
+        "last_error": "deferred: daily dispatch cap"
+      },
       "quota_gpu_remaining": 13.91,
-      "quota_checked_at": "2026-12-16T14:36:47Z",
+      "quota_checked_at": "2026-12-16T14:46:47Z",
       "last_error": "kernel failed after 2 retries",
       "dispatched_today": {
         "date": "2026-12-16",
@@ -474,7 +480,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T14:36:47Z",
+      "quota_checked_at": "2026-12-16T14:46:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
