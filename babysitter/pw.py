@@ -733,6 +733,45 @@ def render_readme(st):
             done = False
         A(f"- [{'x' if done else ' '}] {name}")
     A("")
+    A("## Model downloads & winner")
+    A("")
+    qdir = REPO / "results" / "quant"
+    qstats = sorted(qdir.glob("stats-*.json")) if qdir.is_dir() else []
+    qa = st.get("artifacts", {}).get("pw-quant", {})
+    if qstats:
+        rows = []
+        for qf in qstats:
+            s = json.loads(qf.read_text(encoding="utf-8"))
+            acc = s.get("account", "?")
+            ds = qa.get(acc, {}).get("dataset", "")
+            url = f"https://www.kaggle.com/datasets/{ds}" if ds else "_quantizing_"
+            rows.append((s.get("clip_mean", 0), acc, s.get("seed"), url,
+                         s.get("unet_artifact", "?"), s.get("artifact_mb")))
+        rows.sort(reverse=True)
+        A("| Rank | Account (seed) | CLIP mean | Unet artifact | Size | Download |")
+        A("|---|---|---|---|---|---|")
+        for rank, (cm, acc, seed, url, ua, mb) in enumerate(rows, 1):
+            star = " 🏆 **WINNER**" if rank == 1 else ""
+            A(f"| {rank} | {acc} (seed {seed}){star} | {cm:.4f} | `{ua}` | ~{mb} MB | {url} |")
+        A("")
+        A(f"**The phone model = the 🏆 winner above** (`{rows[0][4]}`); the tflite-gpu")
+        A("variant of the same winner builds in P4 and lands as")
+        A("`pocketwall-artifact-winner-tflite`.")
+    else:
+        A("_Quantization in progress — the CLIP-scored table with download links")
+        A("appears here automatically once the quant kernels land._")
+    A("")
+    A("## Variant roadmap")
+    A("")
+    A("| Variant | Target device | Status |")
+    A("|---|---|---|")
+    A("| `cpu-int4` | everything | ✅ this run (universal baseline) |")
+    A("| `tflite-gpu` | Pixel / Mali GPUs | 🔄 P4 — winner auto-converts |")
+    A("| `qnn-v75` / `-v79` | Snapdragon Hexagon NPU (1-3s/wallpaper) | ⏳ P6 — needs a free")
+    A("[Qualcomm AI Hub](https://app.aihub.qualcomm.com) API token (Settings → API Token),")
+    A("then `pip install qai-hub && qai-hub configure --api_token <TOKEN>` on the VPS; the")
+    A("compile job targets your moto's exact SoC (`adb shell getprop ro.soc.model`) |")
+    A("")
     A("## On-device deployment (Android)")
     A("")
     A("The quantized artifacts are standard ONNX — they run on any modern Android")
