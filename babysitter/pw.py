@@ -848,6 +848,8 @@ def render_readme(st):
     A("  auto-captioned with BLIP. No human faces by policy.")
     A("- Base weights: SD-Turbo lineage (CreativeML OpenRAIL-M).")
     A("- Code datasets/checkpoints rotate per Kaggle account; see `STATE.json` for pointers.")
+    A("- Captioned corpus (canonical): [pocketwall-data-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-data-a)"
+      " — ~8.3k 512×896 tall crops + BLIP captions, Unsplash-sourced.")
     A("")
     A("## Repo map")
     A("")
