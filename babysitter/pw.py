@@ -404,8 +404,9 @@ def harvest(acc, job, st):
             if updir.exists():
                 shutil.rmtree(updir)
             shutil.copytree(onnx_dir, updir)
-            for junk in updir.glob("*.fp32.onnx"):
-                junk.unlink()
+            for pat in ("*.fp32.onnx", "*.fp32.onnx.data", "*.fp16.onnx"):
+                for junk in updir.glob(pat):
+                    junk.unlink()
             bump_dataset(acc, f"pocketwall-artifact-{tag}", updir)
             st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-artifact-{tag}"
         hist(st, "harvest", f"quant {acc} clip={stats.get('clip_mean')} artifact={stats.get('artifact_mb')}MB")
