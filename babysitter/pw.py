@@ -120,7 +120,7 @@ def dataset_version(acc, d, msg, can_create):
     last = ""
     for attempt in range(4):
         rc, out, err = sh([str(VENV / "kaggle"), "datasets", "version", "-p", str(d),
-                           "-m", msg], env=kaggle_env(acc), timeout=7200)
+                           "-m", msg], env=kaggle_env(acc), timeout=14400)
         if rc == 0:
             return None
         last = out + err
@@ -132,7 +132,7 @@ def dataset_version(acc, d, msg, can_create):
         if can_create and ("404" in last or "not found" in low
                            or "403" in last or "have access" in low):
             rc, out, err = sh([str(VENV / "kaggle"), "datasets", "create", "-p", str(d)],
-                              env=kaggle_env(acc), timeout=7200)
+                              env=kaggle_env(acc), timeout=14400)
             if rc == 0:
                 return None
             last = out + err
@@ -213,6 +213,23 @@ OUTPUT_PATTERN = "stats.json|captions_*.jsonl|thumbnail_grid*.png|artifact.json|
 
 
 def harvest(acc, job, st):
+    # resumable harvest: if a previous attempt already downloaded this kernel's
+    # output completely, reuse it instead of re-downloading gigabytes
+    marker_checks = {"pw-toy": lambda d: (d / "artifact.json").is_file(),
+                     "pw-dataprep": lambda d: next(iter(d.rglob("stats.json")), None) is not None
+                         and any(iter(next(iter(d.rglob("processed")), d))),
+                     "pw-lora": lambda d: next(iter(d.rglob("stats.json")), None) is not None}
+    prefix = "pw-toy" if job["kernel"] == "pw-toy" else         ("pw-dataprep" if job["kernel"].startswith("pw-dataprep") else "pw-lora")
+    check = marker_checks[prefix]
+    outdir = None
+    for d in sorted(HARVEST.glob(f"{job['kernel']}-*"), key=lambda p: p.stat().st_mtime,
+                    reverse=True):
+        if d.is_dir() and check(d):
+            outdir = d
+            log(f"reusing fully-downloaded harvest dir {d.name}")
+            break
+    if outdir is None:
+        outdir = HARVEST / f"{job['kernel']}-{int(time.time())}"
     if DRYRUN:
         dest = REPO / "results" / ("toy" if job["kernel"] == "pw-toy" else "dataprep")
         dest.mkdir(parents=True, exist_ok=True)
@@ -229,20 +246,23 @@ def harvest(acc, job, st):
         hist(st, "harvest", f"DRYRUN {acc}/{job['kernel']}")
         return
     outdir = HARVEST / f"{job['kernel']}-{int(time.time())}"
-    outdir.mkdir(parents=True, exist_ok=True)
-    env = kaggle_env(acc)
-    rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output", f"{acc}/{job['kernel']}",
-                       "-p", str(outdir), "-F", OUTPUT_PATTERN],
-                      env=env, timeout=10800)
-    if rc != 0:
-        log(f"patterned output failed ({(out+err)[:120]}), falling back to full output")
-        shutil.rmtree(outdir, ignore_errors=True)
+    reused = next(iter(outdir.rglob("stats.json")), None) is not None or         (outdir / "artifact.json").is_file()
+    if not reused:
         outdir.mkdir(parents=True, exist_ok=True)
-        rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output",
-                           f"{acc}/{job['kernel']}", "-p", str(outdir)],
+        env = kaggle_env(acc)
+        rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output", f"{acc}/{job['kernel']}",
+                           "-p", str(outdir), "-F", OUTPUT_PATTERN],
                           env=env, timeout=10800)
-    if rc != 0:
-        raise RuntimeError(f"kernels output failed: {(out + err)[:200]}")
+        if rc != 0:
+            log(f"patterned output failed ({(out+err)[:120]}), falling back to full output")
+            shutil.rmtree(outdir, ignore_errors=True)
+            outdir.mkdir(parents=True, exist_ok=True)
+            rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output",
+                               f"{acc}/{job['kernel']}", "-p", str(outdir)],
+                              env=env, timeout=10800)
+        if rc != 0:
+            shutil.rmtree(outdir, ignore_errors=True)
+            raise RuntimeError(f"kernels output failed: {(out + err)[:200]}")
     st["artifacts"].setdefault(job["kernel"], {})[acc] = {
         "harvested_at": utcnow(), "harvest_dir": str(outdir)}
 
