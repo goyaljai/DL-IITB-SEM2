@@ -1,0 +1,18 @@
+{
+ "id": "jaigoyalbaiiiii/pw-tflite-w",
+ "title": "pw-tflite-w",
+ "code_file": "tflite.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jaigoyalbaiiiii/pocketwall-store-b",
+  "priyankabaiiiii/pocketwall-ckpt-a",
+  "jaigoyalbaiiiii/pocketwall-ckpt-b",
+  "kitanshhhh/pocketwall-ckpt-c"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

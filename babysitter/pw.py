@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
-                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0}
+                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 4      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
@@ -414,6 +414,30 @@ def harvest(acc, job, st):
         job["action"] = "done"
         return
 
+    if job["kernel"].startswith("pw-tflite"):
+        stats_p = next(iter(outdir.rglob("stats.json")), None)
+        if not stats_p:
+            raise RuntimeError("no stats.json in tflite output")
+        stats = json.loads(stats_p.read_text(encoding="utf-8"))
+        res = REPO / "results" / "tflite"
+        res.mkdir(parents=True, exist_ok=True)
+        (res / f"stats-{acc}.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+        for pth in outdir.rglob("preview_grid*.png"):
+            g = REPO / "results" / "samples"
+            g.mkdir(parents=True, exist_ok=True)
+            shutil.copy(pth, g / f"tflite-{acc}.png")
+        tf_dir = next(iter(outdir.rglob("tflite")), None)
+        if tf_dir and any(tf_dir.iterdir()):
+            updir = STORES / f"tflite-{ACCOUNTS[acc]['tag']}"
+            if updir.exists():
+                shutil.rmtree(updir)
+            shutil.copytree(tf_dir, updir)
+            bump_dataset(acc, f"pocketwall-artifact-winner-tflite", updir)
+            st["artifacts"][job["kernel"]][acc]["dataset"] = "pocketwall-artifact-winner-tflite"
+        hist(st, "harvest", f"tflite {acc} winner={stats.get('winner')} mode={stats.get('mode')}")
+        job["action"] = "done"
+        return
+
 
 def on_complete_next(acc, job, st):
     """Move the plan forward for this account. Returns the replacement job or None."""
@@ -468,7 +492,13 @@ def process_account(acc, accst, st):
                 if item["account"] != acc or item["done"]:
                     continue
                 when = item.get("when", "now")
-                if not (when == "now" or when.startswith("after:") and \
+                if when.startswith("after-all:"):
+                    prefix = when.split("after-all:", 1)[1]
+                    deps = [i2["kernel"] for i2 in st["plan"]
+                            if i2["kernel"].startswith(prefix) and i2["account"] == acc]
+                    if not deps or not all(d in st["done_kernels"] for d in deps):
+                        continue
+                elif not (when == "now" or when.startswith("after:") and \
                         when.split("after:", 1)[1] in st["done_kernels"]):
                     continue
                 if item["kernel"].startswith("pw-lora-") and "-c" in item["kernel"]:
