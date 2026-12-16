@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T14:26:56Z",
-  "cycle": 60,
+  "updated_at": "2026-12-16T14:36:48Z",
+  "cycle": 61,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -150,7 +150,7 @@
       "kernel": "pw-tflite-w",
       "phase": "P4_TFLITE_WINNER",
       "when": "after-all:pw-quant",
-      "done": true
+      "done": false
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -435,6 +435,16 @@
       "ts": "2026-12-16T14:26:56Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-tflite-w"
+    },
+    {
+      "ts": "2026-12-16T14:36:48Z",
+      "event": "fail",
+      "detail": "jaigoyalbaiiiii/pw-tflite-w"
+    },
+    {
+      "ts": "2026-12-16T14:36:48Z",
+      "event": "requeue",
+      "detail": "jaigoyalbaiiiii/pw-tflite-w"
     }
   ],
   "accounts": {
@@ -442,7 +452,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T14:26:46Z",
+      "quota_checked_at": "2026-12-16T14:36:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -451,16 +461,10 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-tflite-w",
-        "phase": "P4_TFLITE_WINNER",
-        "action": "poll",
-        "retries": 2,
-        "dispatched_at": "2026-12-16T14:26:56Z"
-      },
-      "quota_gpu_remaining": 13.94,
-      "quota_checked_at": "2026-12-16T14:26:47Z",
-      "last_error": null,
+      "job": null,
+      "quota_gpu_remaining": 13.91,
+      "quota_checked_at": "2026-12-16T14:36:47Z",
+      "last_error": "kernel failed after 2 retries",
       "dispatched_today": {
         "date": "2026-12-16",
         "count": 12
@@ -470,7 +474,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T14:26:46Z",
+      "quota_checked_at": "2026-12-16T14:36:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
