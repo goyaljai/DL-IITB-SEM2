@@ -134,7 +134,7 @@ three components:
 \toprule
 Component & Size & Role \\
 \midrule
-CLIP text encoder & $\approx$123M & Turns the prompt into 77 embedding vectors of length 768 \\
+CLIP text encoder & $\approx$123M & Turns the prompt into 77 embedding vectors of length 1024 \\
 UNet & $\approx$860M & Removes noise from a latent, step by step, guided by those embeddings \\
 VAE (decoder) & $\approx$84M & Converts a $64 \times 112$ latent into a $512 \times 896$ image \\
 \bottomrule
@@ -328,8 +328,13 @@ pairs and lets a metric choose.
 
 \subsection{The judge: CLIP score}
 
-For a generated image $I$ and its prompt $p$, let $E_I$ and $E_p$ be CLIP's
-image and text embeddings. The \textbf{CLIP score} is
+\textbf{CLIP} (Contrastive Language--Image Pre-training) is a model trained on
+hundreds of millions of image--caption pairs to place images and their
+descriptions in one shared embedding space: two ``towers'' --- an image encoder
+and a text encoder --- map any image and any sentence to vectors of the same
+size, such that matching pairs end up close together. For a generated image $I$
+and its prompt $p$, let $E_I$ and $E_p$ be those embeddings. The \textbf{CLIP
+score} is
 \[
 \mathrm{CLIP}(I, p) \;=\; 100 \times \frac{E_I \cdot E_p}{\|E_I\|\,\|E_p\|}.
 \]
@@ -343,6 +348,32 @@ must decide \emph{by itself, at night}. CLIP score is the cheapest automatic
 proxy for prompt fidelity, and the three candidates differ only by seed --- the
 differences CLIP measures are exactly the ones that matter.
 \end{callout}
+
+\subsection{Results of the first production round}
+
+The full pipeline ran end to end on three T4 GPUs. Each fine-tune
+completed 20{,}000 steps over 24{,}996 training pairs in about five hours,
+converging to a mean training loss of $\approx 0.16$. The quantized
+candidates scored:
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Run (seed) & mean CLIP & UNet artifact & notes \\
+\midrule
+A (11) & 0.2051 & int8, 0.86\,GB & \\
+B (22) & 0.1929 & int8, 0.86\,GB & \\
+C (33) & \textbf{0.2057} & int8, 0.86\,GB & \textbf{winner} --- feeds all variants \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each candidate was also smoke-tested (an ONNX Runtime forward pass must return
+a finite $1{\times}4{\times}112{\times}64$ latent) and previewed on eight fixed
+prompts before the gate accepted it. The winner's merged weights then feed the
+three device variants: the CPU build (int8/int4 ONNX), the TFLite build for
+GPU-delegate chipsets, and the QNN context binary for Hexagon NPUs ---
+published as model artifacts for the app to download.
 
 \section{Quantization: from gigabytes to grams}
 
@@ -394,12 +425,16 @@ buys little speed on CPU. int4 block-wise quantization cuts the UNet to
 $\approx$0.55\,GB --- the difference between a 2\,GB download and a 1\,GB one,
 and between fitting and not fitting on a 4\,GB device. Diffusion UNets tolerate
 int4 well because each block's weights are locally similar; the fallback to
-int8 is one flag away if a device misbehaves.
+int8 is one flag away if a device misbehaves. The first production round
+shipped the int8 build (total $\approx$1.2\,GB with text encoder and VAE); the
+int4 path slots in as the toolchain lands.
 \end{callout}
 
 \subsection{The export chain, line by line}
 
-The quantization kernel does four things, all on one T4 worker:
+The quantization kernel does four things on a T4 worker; the NPU compile of
+Section 7.3 then runs on the coordinator, which needs no GPU --- it is pure
+API orchestration:
 
 \begin{codebox}
 unet.add\_adapter(lora\_config)                       \# recreate the adapter\\
@@ -407,11 +442,28 @@ unet.load\_state\_dict(torch.load(ckpt)['unet\_lora'], strict=False)\\
 for m in unet.modules():                              \# fold B@A into W\\
 \ \ \ \ if hasattr(m, 'merge'): m.merge()\\
 pipe.unload\_lora\_weights()                          \# drop the wrappers\\
-torch.onnx.export(unet, ..., opset\_version=14)       \# standard ONNX graph
+torch.onnx.export(unet, ..., opset\_version=18,\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ external\_data=True)      \# graph + weights sidecar
 \end{codebox}
 
 Merging first (Section 4) means the exported graph is a \emph{plain} UNet: no
 adapter branches, no extra ops --- exactly what phone runtimes expect.
+
+\begin{callout}{amber}{Two export rules that save hours}
+\textbf{(1) Export at opset 18.} Modern exporters emit opset 18 natively.
+LayerNormalization was introduced in opset 17; below 17, exporters either
+decompose the op into primitives or fail outright, and the ONNX version
+converter has no downgrade path for it --- so keep the requested opset at 17 or
+above, and 18 is what the exporter produces without conversion. ONNX Runtime
+and the quantizers accept opset 18 directly. \textbf{(2) Use the external-data
+format for big models.} The 860M-parameter UNet in fp32 is $3.4$\,GB; a single
+ONNX protobuf cannot exceed $2$\,GB. With \texttt{external\_data=True} the
+exporter writes a small graph file plus a \texttt{.data} sidecar of raw weights
+--- ship the pair together, since loaders resolve the sidecar by relative path.
+This also matters for quantization: the ONNX Runtime quantizers require fp32
+graphs, so quantize the fp32-with-external-data export (Section 6.2), never an
+fp16 one --- and the int8/int4 outputs land far below the protobuf limit.
+\end{callout}
 
 \section{On-device inference}
 
@@ -422,7 +474,7 @@ pipeline optimises bytes (Section 6) before latency (this section). Generation
 on the phone is the training loop run backwards:
 
 \begin{codebox}
-emb = text\_encoder(tokenize(prompt))                 \# 77 x 768\\
+emb = text\_encoder(tokenize(prompt))                 \# 77 x 1024\\
 latent = randn(1, 4, 64, 112)                        \# pure noise\\
 for t in [999, 749, 499, 249]:                       \# 4 steps\\
 \ \ \ \ noise = unet(latent, t, emb)                 \# int4, on device\\
@@ -482,8 +534,8 @@ Hub} replaces that with a cloud API:
 \begin{codebox}
 job = hub.submit\_compile\_job(\\
 \ \ \ \ model='unet.fp32.onnx', device=hub.Device('Samsung Galaxy S24 (Family)'),\\
-\ \ \ \ input\_specs=dict(sample=(1,4,64,112), timestep=(1,),\\
-\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ encoder\_hidden\_states=(1,77,768)),\\
+\ \ \ \ input\_specs=dict(sample=(1,4,112,64), timestep=(1,),\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ encoder\_hidden\_states=(1,77,1024)),\\
 \ \ \ \ options='--target\_runtime onnx')\\
 qjob = hub.submit\_quantize\_job(model=job.get\_target\_model(),\\
 \ \ \ \ calibration\_data=calibration\_batches,\\
@@ -493,15 +545,20 @@ qnn\_job = hub.submit\_compile\_job(model=qjob.get\_target\_model(), device=devi
 \ \ \ \ options='--target\_runtime qnn\_context\_binary --quantize\_io')
 \end{codebox}
 
-Three server-side jobs: (1) compile to optimized ONNX, (2) post-training
-quantization to w8a8 using \emph{calibration batches} --- a few hundred example
-inputs that teach the quantizer the real activation ranges (we feed latent noise
-and real caption embeddings), (3) compile the quantized graph to a Hexagon
-context binary. The reason this is worth it: Hexagon executes dense
-low-precision multiply-accumulate natively, and QDQ graphs map the operations
-one-to-one onto that path --- the source of the roughly 3$\times$ speedup over
-float execution. The binary downloads as a file; the app ships it and the QNN
-runtime executes it on the NPU.
+Three steps take the merged UNet to the NPU. First the weights are quantized
+to int8 (Section 6) and the result is exported as a single-file ONNX graph.
+Then one server-side compile job converts it for the target Hexagon ---
+\texttt{--target\_runtime precompiled\_qnn\_onnx} --- producing a
+\emph{precompiled QNN artifact}: the model compiled to the NPU's instruction
+set, wrapped for ONNX-Runtime-style consumption. (The workbench can also run
+the post-training quantization itself, w8a8 with \emph{calibration batches} ---
+a few hundred example inputs that teach the quantizer the real activation
+ranges; feeding latent noise and real caption embeddings preserves accuracy
+alongside the latency win.) The reason any of this is worth it: Hexagon
+executes dense low-precision multiply-accumulate natively, and quantized graphs
+map the operations one-to-one onto that path --- the source of the roughly
+3$\times$ speedup over float execution. The compiled artifact downloads as a
+file; the app ships it and the QNN runtime executes it on the NPU.
 
 \begin{callout}{amber}{Why calibration data?}
 Quantization needs to know the \emph{range} of every activation, not just the
@@ -541,10 +598,45 @@ device-optimised packages.
 \section{Glossary}
 
 \begin{description}[leftmargin=2em, style=nextline]
+\item[Checkpoint] A saved snapshot of trained weights. Here it means the
+$B$ and $A$ matrices of one LoRA run (about 45\,M parameters, $\approx$50\,MB)
+--- tiny because the 860M-parameter base is frozen and never saved.
+\item[CLIP] A dual-encoder model that maps images and sentences into one shared
+embedding space, trained on image--caption pairs; the plumbing behind the
+automatic judge (Section 5.2).
+\item[NPU (Neural Processing Unit)] The matrix-math accelerator inside a phone
+chipset (Hexagon on Snapdragon, Tensor on Pixel, APU on MediaTek). Runs
+low-precision multiply-accumulate natively --- the fastest and most
+power-efficient place to execute a quantized model, but each vendor's NPU only
+accepts models compiled through its own tool chain.
+\item[QNN] Qualcomm's neural-processing runtime and compiler for Hexagon NPUs.
+The app ships our \emph{precompiled QNN} artifact; the QNN runtime executes it
+on the NPU without ever seeing a generic model format.
+\item[TFLite (TensorFlow Lite)] Google's on-device inference runtime and its
+compact \texttt{.tflite} model format; runs on CPU or, via the GPU delegate, on
+the phone GPU. The natural path on Pixel/Exynos/MediaTek, where the NPU is
+closed to third parties.
+\item[ONNX (Open Neural Network Exchange)] A vendor-neutral format for model
+graphs: one exported file any compliant runtime can execute. Our universal CPU
+artifact is ONNX; the exported graph travels with a \texttt{.data} sidecar of
+raw weights when it exceeds the 2\,GB protobuf limit (Section 6.3).
+\item[VAE (Variational Autoencoder)] The compress/decompress pair around the
+UNet: its encoder squeezes a $512 \times 896$ image into a
+$4 \times 64 \times 112$ latent; its decoder turns a latent back into pixels.
 \item[Latent] The $4 \times 64 \times 112$ compressed representation of an
 image inside the VAE's space; the UNet works entirely here.
 \item[LoRA rank ($r$)] The width of the low-rank correction; higher $r$ means
 more capacity and more parameters.
+\item[int8 / int4] Integer weight formats: int8 stores each weight in one byte,
+int4 in half a nibble-packed byte, both through per-block scales
+(Section 6.2). Fewer bits, smaller file, faster integer math --- at a small,
+block-wise-controlled accuracy cost.
+\item[w8a8] ``Weights int8, activations int8'': the quantization recipe where
+both the stored weights and the intermediate activations are 8-bit, which is
+what NPU execute engines are built around.
+\item[Quantization] Mapping fp32 weights (and activations) to low-bit integers
+through per-block scales --- the shrink from gigabytes to phone size
+(Section 6).
 \item[Guidance scale] How strongly the text condition steers generation;
 $0$ for SD-Turbo (distilled in), $>1$ for classic SD.
 \item[QDQ] The ONNX quantization pattern: fp32 weights wrapped in
