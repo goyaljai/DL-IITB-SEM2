@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T00:47:07Z",
-  "cycle": 9,
-  "phase": "P0_LOOP_VALIDATION",
+  "updated_at": "2026-12-16T00:54:51Z",
+  "cycle": 10,
+  "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
       "account": "priyankabaiiiii",
@@ -30,10 +30,116 @@
       "phase": "P1_DATA_PREP",
       "when": "now",
       "done": true
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-a",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-a-c1",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-a-c2",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-b",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-b-c1",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-b-c2",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-c",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-c-c1",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-c-c2",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-quant-a",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-a",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-quant-b",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-b",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-quant-c",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-c",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-full-a",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-full-b",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-full-c",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
     }
   ],
   "done_kernels": [
-    "pw-toy"
+    "pw-toy",
+    "pw-dataprep-b"
   ],
   "artifacts": {
     "pw-toy": {
@@ -45,7 +151,8 @@
     "pw-dataprep-b": {
       "jaigoyalbaiiiii": {
         "harvested_at": "2026-12-15T20:06:30Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546"
+        "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546",
+        "dataset": "jaigoyalbaiiiii/pocketwall-data-b"
       }
     }
   },
@@ -105,17 +212,15 @@
     "priyankabaiiiii": {
       "tag": "A",
       "job": {
-        "kernel": "pw-dataprep-a",
-        "phase": "P1_DATA_PREP",
+        "kernel": "pw-lora-full-a",
+        "phase": "P2_LORA_TUNE",
         "action": "poll",
         "retries": 0,
-        "dispatched_at": "2026-12-15T17:55:51Z",
-        "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797379616\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797379616/captions_shard0.jsonl\nDownloading --",
-        "harvest_retries": 1
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 17.72,
-      "quota_checked_at": "2026-12-16T00:06:54Z",
-      "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797379616\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797379616/captions_shard0.jsonl\nDownloading --",
+      "quota_checked_at": "2026-12-16T00:53:00Z",
+      "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
       "dispatched_today": {
         "date": "2026-12-15",
         "count": 4
@@ -124,13 +229,11 @@
     "jaigoyalbaiiiii": {
       "tag": "B",
       "job": {
-        "kernel": "pw-dataprep-b",
-        "phase": "P1_DATA_PREP",
+        "kernel": "pw-lora-full-b",
+        "phase": "P2_LORA_TUNE",
         "action": "poll",
         "retries": 0,
-        "last_error": "timeout: Command '['/root/pocketwall-venv/bin/kaggle', 'datasets', 'version', '-p', '/root/pocketwall/stores/data-b', '-m', 'update 2026-12-15T20:06:41Z']' timed out after 7200 seconds",
-        "dispatched_at": "2026-12-15T17:55:58Z",
-        "harvest_retries": 1
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 19.88,
       "quota_checked_at": "2026-12-15T18:15:45Z",
@@ -143,13 +246,11 @@
     "kitanshhhh": {
       "tag": "C",
       "job": {
-        "kernel": "pw-dataprep-c",
-        "phase": "P1_DATA_PREP",
+        "kernel": "pw-lora-full-c",
+        "phase": "P2_LORA_TUNE",
         "action": "poll",
         "retries": 0,
-        "last_error": "timeout: Command '['/root/pocketwall-venv/bin/kaggle', 'kernels', 'output', 'kitanshhhh/pw-dataprep-c', '-p', '/root/pocketwall/harvest/pw-dataprep-c-1797372404']' timed out after 7200 seconds",
-        "dispatched_at": "2026-12-15T17:56:07Z",
-        "harvest_retries": 1
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 17.98,
       "quota_checked_at": "2026-12-15T22:06:42Z",

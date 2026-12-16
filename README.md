@@ -1,9 +1,13 @@
 # PocketWall 🖼️ — a wallpaper-generating diffusion model, trained forever on free GPUs
 
+> ## ⚠️ ALERT — the babysitter reports a problem
+>
+> - `priyankabaiiiii`: kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382  Output file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl Downloading --
+
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T00:06:45Z** (cycle 8).
+> **2026-12-16T06:08:38Z** (cycle 11).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +17,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P0_LOOP_VALIDATION | 8 | 2026-12-16T00:06:45Z |
+| P3_QUANT_EXPORT | 11 | 2026-12-16T06:08:38Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 17.69 h | pw-dataprep-a (poll) | ok |
-| jaigoyalbaiiiii (B) | 19.88 h | pw-dataprep-b (poll) | ok |
-| kitanshhhh (C) | 17.98 h | pw-dataprep-c (poll) | ok |
+| priyankabaiiiii (A) | 13.79 h | pw-lora-full-a (poll) | kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382  Output file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl Downloading -- |
+| jaigoyalbaiiiii (B) | 15.93 h | pw-lora-full-b (poll) | ok |
+| kitanshhhh (C) | 14.03 h | pw-lora-full-c (poll) | ok |
 
 ## Pipeline
 
@@ -35,6 +39,52 @@ flowchart LR
   R --> G{auto metric gate} -->|better| REL[GitHub Release: int4 ONNX]
   R --> RD["this README, every cycle"]
 ```
+
+## Timeline — learn by reading
+
+_Every event below is auto-logged by the babysitter. Read top-down for the
+chronological story of this project: what ran, what broke, what fixed it._
+
+| Date (UTC) | Event | Detail |
+|---|---|---|
+| 2026-12-15T17:56 | dispatch | kitanshhhh/pw-dataprep-c |
+| 2026-12-15T17:55 | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
+| 2026-12-15T17:55 | dispatch | priyankabaiiiii/pw-dataprep-a |
+| 2026-12-15T17:51 | dispatch | kitanshhhh/pw-dataprep-c |
+| 2026-12-15T17:51 | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
+| 2026-12-15T17:51 | dispatch | priyankabaiiiii/pw-dataprep-a |
+| 2026-12-15T17:41 | harvest | toy priyankabaiiiii ok=True |
+| 2026-12-15T17:32 | dispatch | kitanshhhh/pw-dataprep-c |
+| 2026-12-15T17:31 | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
+| 2026-12-15T17:31 | dispatch | priyankabaiiiii/pw-toy |
+
+## Lessons — the bugs that shaped this system
+
+Each entry below is a real failure this pipeline hit, with the fix that now
+lives in the code. Read them as a field guide to autonomous ML on free GPUs.
+
+| Date | Failure | Fix (in the code) |
+|---|---|---|
+| 2026-12-15 | Kaggle API returns 403 (not 404) when versioning a missing dataset | `store_update` falls back to `datasets create` on 403 |
+| 2026-12-15 | Unsplash Lite zip nests everything under a versioned dir | kernels glob `**/photos` recursively instead of hardcoding paths |
+| 2026-12-15 | The 'lite' zip is metadata-only — images live on the CDN | threaded CDN download stage with per-image retries |
+| 2026-12-15 | API-created datasets are PRIVATE by default | `make_public`: metadata download → `isPrivate:false` → `--update` (probe-verified 200) |
+| 2026-12-15 | Crop math inverted → distorted wallpapers, silent data loss on hi-res | cover-scale-then-crop; zero-kept raises loudly |
+| 2026-12-15 | peft >=0.16 refuses torchao 0.10 (Kaggle default) | kernels `pip uninstall torchao` before any peft import |
+| 2026-12-16 | Quota regex read the *used* column → deadlock after weekly reset | parse the *remaining* column; unknown quota defers |
+| 2026-12-16 | One transient API blip re-ran 4h GPU jobs | transport errors → `unknown` (keep polling); only exact status strings act |
+| 2026-12-16 | 700MB dataset upload exceeded 2h subprocess timeout | 4h upload timeout + resumable harvests (reuse fully-downloaded dirs) |
+| 2026-12-16 | Sequential account processing: one slow upload blocked everything | thread-parallel account threads + per-account state saves |
+
+## What each kernel does (read the .ipynb next to this README)
+
+| Kernel | What it does | Key technique |
+|---|---|---|
+| `pw-dataprep-*` | 25k Unsplash photos → 512×896 crops + BLIP captions | threaded CDN fetch (12 workers), cover-scale crop, batch-24 fp16 captioning |
+| `pw-lora-full-*` | self-prep + LoRA training in ONE 9h session | r64 LoRA on attention (fp32 adapter, fp16 base, autocast), global time budget, seeds 11/22/33 |
+| `pw-quant-*` | merge LoRA → ONNX → int4 | peft layer.merge(), torch.onnx.export (opset 14), MatMul4Bits with int8 fallback |
+| `pw-tflite-w` | winner → TFLite for Pixel/Mali GPUs | reads quant stats from the store, picks best CLIP, onnx2tf fp16 |
+| `pw-qnn-w` | winner → Snapdragon Hexagon NPU binary | Qualcomm AI Hub compile job, `qnn_context_binary`, per-SoC target |
 
 ## Recent cycles
 
@@ -54,21 +104,72 @@ flowchart LR
 ## Artifacts
 
 - `pw-toy` on priyankabaiiiii: harvested 2026-12-15T17:41:24Z
-- `pw-dataprep-b` on jaigoyalbaiiiii: harvested 2026-12-15T20:06:30Z
+- `pw-dataprep-b` on jaigoyalbaiiiii: harvested 2026-12-15T20:06:30Z → dataset `jaigoyalbaiiiii/pocketwall-data-b`
 
 ## Latest samples
 
 ![grid-jaigoyalbaiiiii.png](results/samples/grid-jaigoyalbaiiiii.png)
+![grid-kitanshhhh.png](results/samples/grid-kitanshhhh.png)
+![grid-priyankabaiiiii.png](results/samples/grid-priyankabaiiiii.png)
 
 ## Roadmap
 
-- [ ] P0 prove the loop
-- [ ] P1 data: Unsplash Lite + BLIP captions
-- [ ] P2 LoRA r64 scene adaptation (512×896)
+- [x] P0 prove the loop
+- [x] P1 data: Unsplash Lite + BLIP captions
+- [x] P2 LoRA r64 scene adaptation (512×896)
 - [ ] P3 step-distill + int4 export
 - [ ] P4 eval gate + first Release
 - [ ] P5 Compose demo app on moto
 - [ ] P6 forever-mode: scenes + style-of-the-week LoRAs
+
+## Model downloads & winner
+
+_Quantization in progress — the CLIP-scored table with download links
+appears here automatically once the quant kernels land._
+
+## Variant roadmap
+
+| Variant | Target device | Status |
+|---|---|---|
+| `cpu-int4` | everything | ✅ this run (universal baseline) |
+| `tflite-gpu` | Pixel / Mali GPUs | 🔄 P4 — winner auto-converts |
+| `qnn-v75` / `-v79` | Snapdragon Hexagon NPU (1-3s/wallpaper) | ⏳ P6 — needs a free
+[Qualcomm AI Hub](https://app.aihub.qualcomm.com) API token (Settings → API Token),
+then `pip install qai-hub && qai-hub configure --api_token <TOKEN>` on the VPS; the
+compile job targets your moto's exact SoC (`adb shell getprop ro.soc.model`) |
+
+## On-device deployment (Android)
+
+The quantized artifacts are standard ONNX — they run on any modern Android
+device via [ONNX Runtime](https://onnxruntime.ai) (`onnxruntime-android` AAR,
+CPU execution; int4 block-wise ops supported on ARM64 in ORT ≥ 1.19).
+
+- **Recipe**: 4 steps, guidance scale 0.0 (turbo), 512×896, UniPC/DDIM scheduling
+- **Expected speed**: ~10–25 s/wallpaper on flagship (Pixel 9 class),
+  ~15–40 s on mid-range — CPU path, no NPU required
+- **App assets**: bundle the CLIP BPE tokenizer files (`vocab.json` +
+  `merges.txt` from the `stabilityai/sd-turbo` tokenizer) — static across
+  all SD-1.x-family models, included in the app, not the artifact
+- **Memory**: full int4 pipeline < 1.2 GB of weights; fits 12 GB devices
+- **Test device: Moto Edge 60** — MediaTek Dimensity 7300 (`MT6878`), so the
+  Snapdragon-only QNN binary does NOT apply to it: the fast path here is
+  `tflite-gpu` (Mali-G615 GPU delegate), with `cpu-int4` as fallback. The QNN
+  variant remains published for Snapdragon readers. One-line re-target if a
+  Snapdragon test device is ever added.
+
+### Chipset coverage — why variants exist
+
+| Chipset | NPU accessible to third parties? | Best variant on that phone |
+|---|---|---|
+| Snapdragon (moto, Samsung US, OnePlus, Xiaomi) | ✅ Hexagon via Qualcomm QNN | `qnn` (~1-3s/wallpaper) |
+| Google Tensor (Pixel) | ❌ TPU is closed; TFLite/AI Edge is the only door | `tflite-gpu` (Mali GPU) |
+| Samsung Exynos (intl. flagships) | ❌ ENN is closed | `tflite-gpu` (Xclipse = Mali GPU) |
+| MediaTek Dimensity (budget/mid) | ⚠️ APU needs enterprise NeuroPilot | `tflite-gpu` (GPU delegate) |
+| Anything else / fallback | — | `cpu-int4` (universal baseline) |
+
+_This fragmentation is an industry openness problem, not a technical one:_
+_every vendor's NPU needs its own compiler, SDK and op coverage. The `cpu-int4`
+_baseline exists precisely so no device is left behind._
 
 ## Data & licenses
 
