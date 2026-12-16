@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T13:56:48Z** (cycle 57).
+> **2026-12-16T14:06:52Z** (cycle 58).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 57 | 2026-12-16T13:56:48Z |
+| P3_QUANT_EXPORT | 58 | 2026-12-16T14:06:52Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 13.97 h | pw-tflite-w (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 13.97 h | pw-tflite-w (poll) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T14:06 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:46 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36 | fail | jaigoyalbaiiiii/pw-tflite-w |
@@ -115,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T14:06:52Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:46:54Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36:42Z | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T13:36:42Z | fail | jaigoyalbaiiiii/pw-tflite-w |
@@ -126,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T09:52:29Z | harvest | quant priyankabaiiiii clip=0.2051 artifact=1157MB |
 | 2026-12-16T09:38:59Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
 | 2026-12-16T09:38:58Z | dispatch | kitanshhhh/pw-quant-c |
-| 2026-12-16T09:28:59Z | dispatch | priyankabaiiiii/pw-quant-a |
 
 ## Artifacts
 

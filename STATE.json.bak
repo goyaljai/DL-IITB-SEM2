@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T13:46:54Z",
-  "cycle": 56,
+  "updated_at": "2026-12-16T13:56:48Z",
+  "cycle": 57,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -432,7 +432,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T13:46:43Z",
+      "quota_checked_at": "2026-12-16T13:56:45Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -444,12 +444,12 @@
       "job": {
         "kernel": "pw-tflite-w",
         "phase": "P4_TFLITE_WINNER",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-16T13:46:54Z"
       },
-      "quota_gpu_remaining": 14.0,
-      "quota_checked_at": "2026-12-16T13:46:43Z",
+      "quota_gpu_remaining": 13.97,
+      "quota_checked_at": "2026-12-16T13:56:46Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -460,7 +460,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T13:46:43Z",
+      "quota_checked_at": "2026-12-16T13:56:46Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
