@@ -1,0 +1,241 @@
+{
+ "SF42": [
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "zero_shot"
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "full_ft",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "lora",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "dora",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "qlora",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "simplexlora",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "prefix",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "prompt",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "ptuning",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "adapter",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "ia3",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "lora_prefix",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "lora_adapter",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "lora_ah",
+   "seed": 42
+  },
+  {
+   "experiment": "E1",
+   "dataset": "sentfin",
+   "method": "prefix_ah",
+   "seed": 42
+  }
+ ],
+ "SFSPEED": [
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "zero_shot",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "full_ft",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "lora",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "dora",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "qlora",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "simplexlora",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "prefix",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "prompt",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "ptuning",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "adapter",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "ia3",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "lora_prefix",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "lora_adapter",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "lora_ah",
+   "kind": "speed"
+  },
+  {
+   "experiment": "E8",
+   "dataset": "sentfin",
+   "method": "prefix_ah",
+   "kind": "speed"
+  }
+ ],
+ "SFFORGET": [
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "full_ft",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "lora",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "dora",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "qlora",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "prefix",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "prompt",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "adapter",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "ia3",
+   "kind": "forgetting"
+  },
+  {
+   "experiment": "E6",
+   "dataset": "sentfin",
+   "method": "simplexlora",
+   "kind": "forgetting"
+  }
+ ]
+}

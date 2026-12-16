@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="612pt" height="906.48pt" viewBox="0 0 612 906.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T18:42:29.490012</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 906.48 
+L 612 906.48 
+L 612 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 144.72 743.04 
+L 445.68 743.04 
+Q 455.76 743.04 455.76 732.96 
+L 455.76 384.48 
+Q 455.76 374.4 445.68 374.4 
+L 144.72 374.4 
+Q 134.64 374.4 134.64 384.48 
+L 134.64 732.96 
+Q 134.64 743.04 144.72 743.04 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 295.2 689.76 
+Q 295.2 678.96 295.2 669.278034 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 293.6 672.478034 
+L 295.2 669.278034 
+L 296.8 672.478034 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 295.2 587.52 
+Q 295.2 565.92 295.2 545.438034 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 293.6 548.638034 
+L 295.2 545.438034 
+L 296.8 548.638034 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 295.2 498.24 
+Q 295.2 469.44 295.2 441.758034 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 293.6 444.958034 
+L 295.2 441.758034 
+L 296.8 444.958034 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 192.24 208.8 
+L 398.16 208.8 
+Q 406.8 208.8 406.8 200.16 
+L 406.8 116.64 
+Q 406.8 108 398.16 108 
+L 192.24 108 
+Q 183.6 108 183.6 116.64 
+L 183.6 200.16 
+Q 183.6 208.8 192.24 208.8 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 195.12 666.72 
+L 395.28 666.72 
+Q 399.6 666.72 399.6 662.4 
+L 399.6 591.84 
+Q 399.6 587.52 395.28 587.52 
+L 195.12 587.52 
+Q 190.8 587.52 190.8 591.84 
+L 190.8 662.4 
+Q 190.8 666.72 195.12 666.72 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 216.72 658.08 
+L 244.08 658.08 
+Q 247.68 658.08 247.68 654.48 
+L 247.68 630 
+Q 247.68 626.4 244.08 626.4 
+L 216.72 626.4 
+Q 213.12 626.4 213.12 630 
+L 213.12 654.48 
+Q 213.12 658.08 216.72 658.08 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 259.92 658.08 
+L 287.28 658.08 
+Q 290.88 658.08 290.88 654.48 
+L 290.88 630 
+Q 290.88 626.4 287.28 626.4 
+L 259.92 626.4 
+Q 256.32 626.4 256.32 630 
+L 256.32 654.48 
+Q 256.32 658.08 259.92 658.08 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 303.12 658.08 
+L 330.48 658.08 
+Q 334.08 658.08 334.08 654.48 
+L 334.08 630 
+Q 334.08 626.4 330.48 626.4 
+L 303.12 626.4 
+Q 299.52 626.4 299.52 630 
+L 299.52 654.48 
+Q 299.52 658.08 303.12 658.08 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 346.32 658.08 
+L 373.68 658.08 
+Q 377.28 658.08 377.28 654.48 
+L 377.28 630 
+Q 377.28 626.4 373.68 626.4 
+L 346.32 626.4 
+Q 342.72 626.4 342.72 630 
+L 342.72 654.48 
+Q 342.72 658.08 346.32 658.08 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #ffffff; stroke: #171717; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 195.12 542.88 
+L 395.28 542.88 
+Q 399.6 542.88 399.6 538.56 
+L 399.6 502.56 
+Q 399.6 498.24 395.28 498.24 
+L 195.12 498.24 
+Q 190.8 498.24 190.8 502.56 
+L 190.8 538.56 
+Q 190.8 542.88 195.12 542.88 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 484.56 645.12 
+L 506.16 645.12 
+Q 510.48 645.12 510.48 640.8 
+L 510.48 635.04 
+Q 510.48 630.72 506.16 630.72 
+L 484.56 630.72 
+Q 480.24 630.72 480.24 635.04 
+L 480.24 640.8 
+Q 480.24 645.12 484.56 645.12 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 484.56 668.16 
+L 506.16 668.16 
+Q 510.48 668.16 510.48 663.84 
+L 510.48 658.08 
+Q 510.48 653.76 506.16 653.76 
+L 484.56 653.76 
+Q 480.24 653.76 480.24 658.08 
+L 480.24 663.84 
+Q 480.24 668.16 484.56 668.16 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 217.44 208.8 
+Q 217.44 290.88 217.44 370.723932 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 219.64 366.323932 
+L 217.44 370.723932 
+L 215.24 366.323932 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 236.16 393.12 
+Q 236.16 301.68 236.16 212.476068 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 233.96 216.876068 
+L 236.16 212.476068 
+L 238.36 216.876068 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 285.84 208.8 
+Q 285.84 290.88 285.84 370.723932 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 288.04 366.323932 
+L 285.84 370.723932 
+L 283.64 366.323932 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 304.56 393.12 
+Q 304.56 301.68 304.56 212.476068 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 302.36 216.876068 
+L 304.56 212.476068 
+L 306.76 216.876068 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 354.24 208.8 
+Q 354.24 290.88 354.24 370.723932 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 356.44 366.323932 
+L 354.24 370.723932 
+L 352.04 366.323932 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 372.96 393.12 
+Q 372.96 301.68 372.96 212.476068 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 370.76 216.876068 
+L 372.96 212.476068 
+L 375.16 216.876068 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 480.24 591.84 
+Q 495.36 591.84 508.243932 591.84 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 589.84 
+L 508.243932 591.84 
+L 504.243932 593.84 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 480.24 614.88 
+Q 495.36 614.88 508.243932 614.88 
+" clip-path="url(#p6d2311979a)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 612.88 
+L 508.243932 614.88 
+L 504.243932 616.88 
+z
+" clip-path="url(#p6d2311979a)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="230.4" y="643.645156" transform="rotate(-0 230.4 643.645156)">q</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="273.6" y="645.319922" transform="rotate(-0 273.6 645.319922)">k</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="316.8" y="644.485195" transform="rotate(-0 316.8 644.485195)">v</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="360" y="644.485195" transform="rotate(-0 360 644.485195)">o</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="522.62875" transform="rotate(-0 295.2 522.62875)">Feed-forward (FFN), trainable</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(36.988477 144.876482)">Optimizer</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.36293 158.093049)">State</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="183.896641" transform="rotate(-0 61.2 183.896641)">(32 bit)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(35.52832 289.596482)">Adapters /</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(19.184414 301.913987)">trainable params</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="328.616641" transform="rotate(-0 61.2 328.616641)">(fp32)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.650039 556.121404)">Base</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(46.035703 568.631682)">Model</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="39.333281" transform="rotate(-0 295.2 39.333281)">Full Fine-tuning</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #8a8a8a" x="295.2" y="68.825937" transform="rotate(-0 295.2 68.825937)">(No Adapters)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #8c8c8c" x="295.2" y="160.598047" transform="rotate(-0 295.2 160.598047)">for all 77M weights</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="295.2" y="764.678047" transform="rotate(-0 295.2 764.678047)">FLAN-T5-small (fp32)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Liberation Sans'; text-anchor: start; fill: #8c8c8c" x="146.16" y="405.010156" transform="rotate(-0 146.16 405.010156)">every encoder / decoder layer</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="701.90875" transform="rotate(-0 295.2 701.90875)">layer input  x</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="432.62875" transform="rotate(-0 295.2 432.62875)">layer output  h</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="605.746875" transform="rotate(-0 295.2 605.746875)">Self-attention, trainable</text>
+   </g>
+   <g id="text_19">
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(408.24 468.974141)">layer norms</text>
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(408.24 477.596727)">and token</text>
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(408.24 484.878437)">embeddings</text>
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(408.24 493.502617)">are trainable</text>
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(408.24 501.189141)">too</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #3a3a3a" x="295.2" y="727.570156" transform="rotate(-0 295.2 727.570156)">every weight is updated: 76,961,152 trainable (100%)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="794.327344" transform="rotate(-0 295.2 794.327344)">76,961,152 trainable (100%)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="593.90875" transform="rotate(-0 517.68 593.90875)">Parameter Updates</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="617.739375" transform="rotate(-0 517.68 617.739375)">Gradient Flow</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="640.779375" transform="rotate(-0 517.68 640.779375)">Trainable</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="663.6725" transform="rotate(-0 517.68 663.6725)">Frozen</text>
+   </g>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="832.764287" transform="rotate(-0 25.2 832.764287)">Figure 1:  </text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="75.6" y="832.764287" transform="rotate(-0 75.6 832.764287)">Full fine-tuning of FLAN-T5-small. Every weight of the base model is trainable and has its own optimizer</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="847.506287" transform="rotate(-0 25.2 847.506287)">state, so the optimizer-state block is large. No adapters are added.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6d2311979a">
+   <rect x="0" y="0" width="612" height="906.48"/>
+  </clipPath>
+ </defs>
+</svg>

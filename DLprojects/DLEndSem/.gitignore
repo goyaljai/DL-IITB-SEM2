@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+
+# Downloaded data and trained weights (rebuilt or kept on Google Drive)
+data_cache/
+artifacts/
+results/predictions/
+
+# Local test runs of the notebooks
+.nbsrc/executed/
+.nbsrc/local_outputs/
+.nbsrc/fake_outputs/

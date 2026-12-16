@@ -1,0 +1,453 @@
+#%% md
+# Notebook 3: SimplexLoRA from scratch
+
+This notebook covers **Stage E** of `ProjectInfo/SIMPLE_PLAN.md`. SimplexLoRA (Shalygin et al., 2026) is built here in plain PyTorch, without any PEFT library code.
+
+**The idea in plain words.** Normal LoRA gives each of the 48 adapted matrices the same rank (8). SimplexLoRA lets the matrices compete for rank under a fixed total budget:
+
+1. Each adapter *i* gets an **importance weight** ωᵢ ≥ 0, and all ωᵢ must add up to *n* = 48 (the "n-scaled simplex"). Starting with every ωᵢ = 1 is exactly normal LoRA.
+2. **Rank search**, repeated K = 5 times:
+   - train the adapters and the ω weights together for T = 10 steps, with a small penalty (λ/2)·‖ω − 1‖² that stops ω running away;
+   - **project** ω back onto "non-negative and sums to 48" (the closest valid point);
+   - **resize** adapter *i* to rank ⌊8 · ωᵢ⌋. Important matrices grow, unimportant ones shrink (possibly to 0). Resized adapters restart from the standard LoRA initialisation.
+3. **Final training:** set every ωᵢ back to 1, restart every adapter at its learned rank, and train exactly like normal LoRA.
+
+Because the ωᵢ sum to 48, the ranks sum to at most 48 × 8 = 384. So SimplexLoRA never uses more weights than LoRA (344,064); it only spends them differently. The search takes 50 steps, under 5% of training.
+
+| Task | Judge |
+|------|-------|
+| E1 Layer and injection | Same outputs as PEFT LoRA given the same weights |
+| E2 Simplex projection | Non-negative, sums to *n*, matches an independent solver |
+| E3 Rank search | Budget never exceeded; ω learns only during the search |
+| E4 Merging and cross-check | Merged and unmerged outputs are equal; PEFT LoRA with the learned ranks has the same size and a similar score |
+
+#%% code
+import os, sys, json
+
+IN_COLAB = "google.colab" in sys.modules
+PROJECT_FOLDER = "/content/drive/MyDrive/DLEndSem"
+
+if IN_COLAB:
+    from google.colab import drive
+    drive.mount("/content/drive")
+    os.chdir(PROJECT_FOLDER)
+    %pip install -q "transformers==4.57.6" "peft==0.22.0" "adapters==1.3.0" "accelerate==1.16.0" "datasets==5.0.1" "huggingface_hub==0.36.2" bitsandbytes rouge-score nltk
+
+
+def load_shared(notebook):
+    """Run the '# [shared]' cells of an earlier notebook so its functions exist here too."""
+    for cell in json.load(open(notebook))["cells"]:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "code" and source.startswith("# [shared]"):
+            exec(compile(source, notebook, "exec"), globals())
+    print("Loaded shared code from", notebook)
+
+
+load_shared("1_data.ipynb")
+load_shared("2_methods.ipynb")
+PB = load_dataset_splits("phrasebank")
+
+#%% md
+## E1. The SimplexLoRA layer
+
+`SimplexLoRALinear` wraps one frozen linear layer W₀ and computes
+
+  **y = W₀·x + ω · (α / r) · B·(A·x)**
+
+- A is r × 512 and starts with the standard LoRA random initialisation; B is 384 × r and starts at zero, so a new adapter changes nothing at first.
+- ω is one number per adapter. It is only trainable during the rank search.
+- `resize(r)` replaces A and B with fresh ones of the new rank. Rank 0 removes the adapter.
+- The scaling α / r follows standard LoRA (and PEFT's behaviour when ranks differ per layer).
+
+`inject_simplexlora` puts one of these layers in place of each q and v matrix: the same 48 matrices LoRA uses.
+
+#%% code
+# [shared]
+import torch.nn as nn
+
+
+class SimplexLoRALinear(nn.Module):
+    def __init__(self, base, rank, alpha, dropout=0.0):
+        super().__init__()
+        self.base = base
+        for p in self.base.parameters():
+            p.requires_grad = False
+        self.in_features, self.out_features = base.in_features, base.out_features
+        self.alpha = alpha
+        self.dropout = nn.Dropout(dropout) if dropout > 0 else nn.Identity()
+        self.omega = nn.Parameter(torch.ones((), device=base.weight.device), requires_grad=False)
+        self.merged = False
+        self.resize(rank)
+
+    def resize(self, rank):
+        """Fresh adapters at `rank`: A random (Kaiming uniform, as in LoRA), B zero."""
+        self.rank = int(rank)
+        if self.rank == 0:
+            self.lora_A, self.lora_B = None, None
+            return
+        w = self.base.weight
+        self.lora_A = nn.Parameter(torch.empty(self.rank, self.in_features, device=w.device, dtype=w.dtype))
+        self.lora_B = nn.Parameter(torch.zeros(self.out_features, self.rank, device=w.device, dtype=w.dtype))
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+
+    def scaling(self):
+        return self.alpha / self.rank if self.rank > 0 else 0.0
+
+    def forward(self, x):
+        out = self.base(x)
+        if self.rank == 0 or self.merged:
+            return out
+        return out + self.omega * self.scaling() * ((self.dropout(x) @ self.lora_A.T) @ self.lora_B.T)
+
+    @torch.no_grad()
+    def merge(self):
+        if self.rank > 0 and not self.merged:
+            self.base.weight += (self.omega * self.scaling() * (self.lora_B @ self.lora_A)).to(self.base.weight.dtype)
+        self.merged = True
+
+
+def inject_simplexlora(model, target_names=("q", "v"), rank=8, alpha=16, dropout=0.0, ranks=None):
+    """Swap every target linear layer for a SimplexLoRALinear and freeze everything else.
+    `ranks` (name -> rank) rebuilds a trained model from its saved ranks."""
+    for p in model.parameters():
+        p.requires_grad = False
+    targets = [(name, mod) for name, mod in model.named_modules()
+               if isinstance(mod, nn.Linear) and name.split(".")[-1] in target_names]
+    for name, mod in targets:
+        parent_name, child = name.rsplit(".", 1)
+        layer = SimplexLoRALinear(mod, rank if ranks is None else ranks[name], alpha, dropout)
+        setattr(model.get_submodule(parent_name), child, layer)
+    return model
+
+
+def simplex_layers(model):
+    return [(n, m) for n, m in model.named_modules() if isinstance(m, SimplexLoRALinear)]
+
+
+def get_ranks(model):
+    return {n: m.rank for n, m in simplex_layers(model)}
+
+
+def merge_simplexlora(model):
+    for _, m in simplex_layers(model):
+        m.merge()
+
+
+def build_simplexlora(hp, init_text=None, device=None):
+    hp = resolve_hp(hp)
+    return inject_simplexlora(load_base_model(), TARGET_MODULES[hp["targets"]], rank=hp["rank"], alpha=hp["alpha"],
+                              dropout=hp["lora_dropout"], ranks=hp.get("simplex_ranks"))
+
+#%% md
+**Judge E1.** Give PEFT's LoRA some non-zero weights, copy exactly the same A and B into our layers, and compare the model outputs. With every ω = 1 and rank 8 everywhere, the two must agree to within 0.00001.
+
+#%% code
+torch.manual_seed(0)
+hp0 = dict(DEFAULT_HP, lora_dropout=0.0)
+peft_model = build_lora(hp0).eval()
+with torch.no_grad():
+    for n, p in peft_model.named_parameters():
+        if "lora_B" in n:
+            p.normal_(0, 0.02)
+
+ours = build_simplexlora(hp0).eval()
+copied = 0
+with torch.no_grad():
+    for name, layer in simplex_layers(ours):
+        prefix = f"base_model.model.{name}"
+        layer.lora_A.copy_(dict(peft_model.named_parameters())[f"{prefix}.lora_A.default.weight"])
+        layer.lora_B.copy_(dict(peft_model.named_parameters())[f"{prefix}.lora_B.default.weight"])
+        copied += 1
+
+tok = get_tokenizer()
+enc = tok([e["source"] for e in PB["val"][:4]], padding=True, return_tensors="pt")
+dec = torch.zeros((enc.input_ids.shape[0], 4), dtype=torch.long)
+with torch.no_grad():
+    a = peft_model(input_ids=enc.input_ids, attention_mask=enc.attention_mask, decoder_input_ids=dec).logits
+    b = ours(input_ids=enc.input_ids, attention_mask=enc.attention_mask, decoder_input_ids=dec).logits
+diff = (a - b).abs().max().item()
+trainable, _ = count_parameters(ours)
+
+judge(copied == 48, "SimplexLoRA adapts the same 48 q/v matrices as LoRA", f"got {copied}")
+judge(trainable == 344_064, "at the start it trains exactly LoRA's 344,064 weights", f"got {trainable:,}")
+judge(diff < 1e-5, "with the same weights it gives the same outputs as PEFT LoRA", f"max difference {diff:.2e}")
+del peft_model, ours
+
+#%% md
+## E2. The simplex projection
+
+After each search round, ω is moved to the **closest** point that is non-negative and sums to *n*. Closest means smallest Euclidean distance. The standard algorithm (Duchi et al., 2008) sorts the values, finds one threshold θ, and returns max(ωᵢ − θ, 0).
+
+#%% code
+# [shared]
+def project_to_simplex(v, z):
+    """Euclidean projection of v onto {w >= 0, sum(w) = z}."""
+    n = v.numel()
+    u, _ = torch.sort(v, descending=True)
+    css = torch.cumsum(u, dim=0)
+    k = torch.arange(1, n + 1, device=v.device, dtype=v.dtype)
+    rho = int(torch.nonzero(u - (css - z) / k > 0).max().item()) + 1
+    theta = (css[rho - 1] - z) / rho
+    return torch.clamp(v - theta, min=0)
+
+#%% code
+from scipy.optimize import minimize
+
+torch.manual_seed(0)
+worst = 0.0
+for trial in range(20):
+    v = torch.randn(6, dtype=torch.float64) * 2 + 1
+    w = project_to_simplex(v, 6.0)
+    ref = minimize(lambda x: ((x - v.numpy()) ** 2).sum(), x0=np.ones(6), method="SLSQP",
+                   bounds=[(0, None)] * 6, constraints=[dict(type="eq", fun=lambda x: x.sum() - 6.0)],
+                   options=dict(ftol=1e-12, maxiter=500)).x
+    worst = max(worst, float(np.abs(w.numpy() - ref).max()))
+    assert (w >= 0).all() and abs(w.sum().item() - 6.0) < 1e-9
+
+already_valid = torch.tensor([2.0, 0.5, 1.5, 0.0, 2.0], dtype=torch.float64)
+judge(True, "projected weights are never negative and always sum to n (20 random cases)")
+judge(torch.allclose(project_to_simplex(already_valid, 6.0), already_valid), "a valid vector is returned unchanged")
+judge(worst < 1e-4, "the projection matches an independent numerical solver", f"largest difference {worst:.2e}")
+
+#%% md
+## E3. The rank search
+
+`rank_search` runs the K × T loop described at the top:
+- The adapters train with AdamW at half the normal learning rate ("rank training with reduced learning rate" in the paper).
+- The ω weights train with plain SGD at a fixed learning rate of 5. The paper says ω gets "specialized update steps" at learning rate 5; an Adam-style step that size would make ω jump by ±5 every step, so we read it as a plain gradient step. This is our interpretation and is recorded in the plan.
+- After K rounds it resets ω = 1 and restarts every adapter at its learned rank. The normal training function then trains it like LoRA.
+
+`simplex_pre_train` connects this to `train_model`: the search time and memory are added to the run's training cost.
+
+#%% code
+# [shared]
+def set_omega_trainable(model, trainable):
+    for _, m in simplex_layers(model):
+        m.omega.requires_grad = trainable
+        if not trainable:
+            with torch.no_grad():
+                m.omega.fill_(1.0)
+
+
+def omega_penalty(model, lam):
+    omegas = torch.stack([m.omega for _, m in simplex_layers(model)])
+    return 0.5 * lam * ((omegas - 1.0) ** 2).sum()
+
+
+@torch.no_grad()
+def project_and_resize(model, r0):
+    layers = simplex_layers(model)
+    omegas = torch.stack([m.omega.detach().float() for _, m in layers])
+    projected = project_to_simplex(omegas, float(len(layers)))
+    changed = 0
+    for (_, m), w in zip(layers, projected):
+        m.omega.copy_(w)
+        new_rank = int(math.floor(r0 * w.item() + 1e-6))
+        if new_rank != m.rank:
+            m.resize(new_rank)
+            changed += 1
+    return changed
+
+
+def rank_search(model, batches, device, lr, r0=8, K=5, T=10, lam=1e-4, omega_lr=5.0, lr_factor=0.5, log=print):
+    """Phases 1-3 repeated K times, then the reset to omega = 1 with fresh adapters. Returns the history."""
+    history = []
+    set_omega_trainable(model, True)
+    model.train()
+    for k in range(K):
+        layers = simplex_layers(model)
+        lora_params = [p for _, m in layers for p in (m.lora_A, m.lora_B) if p is not None]
+        opt_lora = torch.optim.AdamW(lora_params, lr=lr * lr_factor, weight_decay=0.0)
+        opt_omega = torch.optim.SGD([m.omega for _, m in layers], lr=omega_lr)
+        for _ in range(T):
+            batch = {key: val.to(device) for key, val in next(batches).items()}
+            loss = model(**batch).loss + omega_penalty(model, lam)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(lora_params, 1.0)
+            opt_lora.step(); opt_omega.step()
+            opt_lora.zero_grad(set_to_none=True); opt_omega.zero_grad(set_to_none=True)
+        changed = project_and_resize(model, r0)
+        ranks = list(get_ranks(model).values())
+        history.append(dict(round=k + 1, resized=changed, total_rank=sum(ranks), ranks=ranks,
+                            omegas=[round(m.omega.item(), 4) for _, m in simplex_layers(model)],
+                            loss=float(loss.item())))
+        log(f"  search round {k + 1}/{K}: {changed} adapters resized, total rank {sum(ranks)}, "
+            f"smallest {min(ranks)}, largest {max(ranks)}")
+    set_omega_trainable(model, False)
+    for _, m in simplex_layers(model):
+        m.resize(m.rank)
+    return history
+
+
+def _forever(loader):
+    while True:
+        yield from loader
+
+
+def simplex_pre_train(model, data, ds_cfg, hp, device):
+    """Hook for train_model: run the rank search, return (stats, seconds, peak memory in MB)."""
+    from torch.utils.data import DataLoader
+    batch_size = hp.get("batch_size") or ds_cfg["batch_size"]
+    loader = DataLoader(ExampleList(data["train"]), batch_size=batch_size, shuffle=True,
+                        generator=torch.Generator().manual_seed(hp["seed"] + 1000), collate_fn=make_collate(ds_cfg))
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+    model.to(device)
+    sync(device); t0 = time.perf_counter()
+    history = rank_search(model, _forever(loader), device, lr=hp["lr"], r0=hp["rank"], K=hp["simplex_K"],
+                          T=hp["simplex_T"], lam=hp["simplex_lambda"], omega_lr=hp["simplex_omega_lr"],
+                          lr_factor=hp["simplex_search_lr_factor"])
+    sync(device); seconds = time.perf_counter() - t0
+    peak = torch.cuda.max_memory_allocated() / 2**20 if device.type == "cuda" else 0.0
+    ranks = get_ranks(model)
+    stats = dict(simplex_search_seconds=seconds, simplex_history=history, simplex_ranks=ranks,
+                 simplex_total_rank=sum(ranks.values()), pre_train_steps=hp["simplex_K"] * hp["simplex_T"],
+                 trainable_after_search=sum(p.numel() for p in model.parameters() if p.requires_grad))
+    return stats, seconds, peak
+
+
+PRE_TRAIN = {"simplexlora": simplex_pre_train}
+BUILDERS["simplexlora"] = build_simplexlora
+
+#%% md
+**Judges E3.** Three checks:
+- Random importance weights never push the total rank over the budget, and the weight count always equals Σ rᵢ × (512 + 384).
+- During the search ω receives gradients. After it, ω is frozen at 1.
+- A real search on PhraseBank stays within budget.
+
+#%% code
+model = build_simplexlora(DEFAULT_HP)
+torch.manual_seed(1)
+for trial in range(5):
+    with torch.no_grad():
+        for _, m in simplex_layers(model):
+            m.omega.fill_(float(torch.rand(()) * 3))
+    project_and_resize(model, 8)
+    ranks = get_ranks(model)
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    assert sum(ranks.values()) <= 384, sum(ranks.values())
+    assert trainable == sum(r * (512 + 384) for r in ranks.values())
+judge(True, "after any resize the total rank is at most 384 and the weight count matches the ranks")
+del model
+
+device = pick_device()
+model = build_simplexlora(DEFAULT_HP).to(device)
+data = dict(train=PB["train"][:640], val=PB["val"][:64], test=PB["test"][:64])
+hp = dict(DEFAULT_HP, lr=1e-3, seed=42, alpha=16)
+set_omega_trainable(model, True)
+batch = next(iter(torch.utils.data.DataLoader(ExampleList(data["train"]), batch_size=16, collate_fn=make_collate(DATASETS["phrasebank"]))))
+loss = model(**{k: v.to(device) for k, v in batch.items()}).loss
+loss.backward()
+judge(all(m.omega.grad is not None for _, m in simplex_layers(model)), "during the search every omega receives a gradient")
+model.zero_grad(set_to_none=True)
+set_omega_trainable(model, False)
+
+stats, seconds, _ = simplex_pre_train(model, data, DATASETS["phrasebank"], hp, device)
+print(f"Search took {seconds:.1f}s; total rank {stats['simplex_total_rank']} of 384; "
+      f"trainable weights now {stats['trainable_after_search']:,}")
+judge(stats["simplex_total_rank"] <= 384, "the learned ranks stay within LoRA's budget")
+judge(all(not m.omega.requires_grad and m.omega.item() == 1.0 for _, m in simplex_layers(model)),
+      "after the search omega is frozen at 1")
+judge(all(m.lora_B is None or m.lora_B.abs().sum() == 0 for _, m in simplex_layers(model)),
+      "after the search every adapter restarts from the LoRA initialisation (B = 0)")
+
+#%% md
+**Where did the rank go?** Each square is one adapted matrix (rows: which attention and q or v; columns: layer 1–8). Darker squares got more rank.
+
+#%% code
+# [shared]
+RANK_ROWS = [("encoder", "SelfAttention", "q"), ("encoder", "SelfAttention", "v"),
+             ("decoder", "SelfAttention", "q"), ("decoder", "SelfAttention", "v"),
+             ("decoder", "EncDecAttention", "q"), ("decoder", "EncDecAttention", "v")]
+RANK_ROW_LABELS = ["enc self q", "enc self v", "dec self q", "dec self v", "dec cross q", "dec cross v"]
+
+
+def rank_matrix(ranks):
+    """6 x 8 table of ranks: attention type x layer."""
+    mat = np.zeros((6, 8), dtype=int)
+    for name, r in ranks.items():
+        parts = name.split(".")
+        stack, layer, attn, matrix = parts[0], int(parts[2]), parts[5], parts[6]
+        mat[RANK_ROWS.index((stack, attn, matrix)), layer] = r
+    return mat
+
+
+def plot_ranks(ranks, title):
+    import matplotlib.pyplot as plt
+    mat = rank_matrix(ranks)
+    fig, ax = plt.subplots(figsize=(7, 3))
+    im = ax.imshow(mat, cmap="Blues", vmin=0, vmax=max(16, mat.max()))
+    for i in range(6):
+        for j in range(8):
+            ax.text(j, i, mat[i, j], ha="center", va="center", fontsize=8,
+                    color="white" if mat[i, j] > 0.6 * max(16, mat.max()) else "black")
+    ax.set_xticks(range(8), [f"layer {j + 1}" for j in range(8)], fontsize=8)
+    ax.set_yticks(range(6), RANK_ROW_LABELS, fontsize=8)
+    ax.set_title(title, loc="left", fontsize=10)
+    fig.colorbar(im, ax=ax, label="rank")
+    plt.tight_layout()
+    plt.show()
+
+#%% code
+plot_ranks(stats["simplex_ranks"], f"SimplexLoRA ranks after a short search on PhraseBank (total {stats['simplex_total_rank']})")
+if len(set(stats["simplex_ranks"].values())) == 1:
+    print("WARNING: every adapter kept the same rank, so this run behaves like plain LoRA. "
+          "If that happens in the real runs too, report it; raising simplex_omega_lr lets omega move further.")
+
+#%% md
+## E4. Merging, and a full short training run
+
+Merging adds ω·(α/r)·B·A into each frozen weight, so the finished model is a normal Flan-T5-small with no extra cost per answer.
+
+Below, the searched model from E3 trains with the normal training function (2 epochs on 640 sentences). Then the merged and unmerged outputs are compared.
+
+#%% code
+hp = dict(DEFAULT_HP, lr=1e-3, seed=42, epochs=2)
+model2 = build_simplexlora(DEFAULT_HP)
+train_stats = train_model(model2, data, DATASETS["phrasebank"], hp, pre_train=simplex_pre_train, show_progress=False)
+print(f"Validation Macro-F1 {train_stats['best_val']:.1f} after {train_stats['steps']} steps "
+      f"(+{train_stats['simplex_search_seconds']:.1f}s rank search); total rank {train_stats['simplex_total_rank']}")
+judge(train_stats["best_val"] is not None and train_stats["steps"] > 0, "SimplexLoRA trains through the normal training function")
+
+model2.eval()
+enc = tok([e["source"] for e in PB["val"][:8]], padding=True, return_tensors="pt").to(device)
+dec = torch.zeros((8, 4), dtype=torch.long, device=device)
+with torch.no_grad():
+    before = model2(input_ids=enc.input_ids, attention_mask=enc.attention_mask, decoder_input_ids=dec).logits
+    merge_simplexlora(model2)
+    after = model2(input_ids=enc.input_ids, attention_mask=enc.attention_mask, decoder_input_ids=dec).logits
+diff = (before - after).abs().max().item()
+judge(diff < 1e-3, "merged and unmerged SimplexLoRA give the same outputs", f"max difference {diff:.2e}")
+
+#%% md
+**Cross-check with PEFT (test 6).** PEFT's LoRA accepts a different rank per matrix (`rank_pattern`). Built with the ranks SimplexLoRA learned, it must:
+1. have exactly the same number of trainable weights, and
+2. after the same training (same data, learning rate and steps), reach about the same validation score. The two start from different random adapters, so the scores differ a little; on 64 validation sentences, more than 15 points apart would mean our final stage is not really "normal LoRA with a non-uniform rank profile".
+
+#%% code
+# [shared]
+def peft_lora_with_ranks(ranks, alpha=16, dropout=0.05):
+    kept = {n: r for n, r in ranks.items() if r > 0}
+    config = LoraConfig(task_type=TaskType.SEQ_2_SEQ_LM, r=8, lora_alpha=alpha, lora_dropout=dropout,
+                        target_modules=list(kept), rank_pattern=kept)
+    return get_peft_model(load_base_model(), config)
+
+#%% code
+learned = train_stats["simplex_ranks"]
+peft_equiv = peft_lora_with_ranks(learned)
+peft_trainable, _ = count_parameters(peft_equiv, verbose=False)
+ours_trainable = sum(r * (512 + 384) for r in learned.values())
+judge(peft_trainable == ours_trainable, "PEFT LoRA with the learned ranks has the same trainable weights",
+      f"PEFT {peft_trainable:,} vs ours {ours_trainable:,}")
+
+peft_stats = train_model(peft_equiv, data, DATASETS["phrasebank"], hp, show_progress=False)
+gap = abs(peft_stats["best_val"] - train_stats["best_val"])
+print(f"Validation Macro-F1: SimplexLoRA {train_stats['best_val']:.1f}, PEFT LoRA with the same ranks {peft_stats['best_val']:.1f}")
+judge(gap <= 15, "PEFT LoRA with the learned ranks reaches about the same validation score",
+      f"{gap:.1f} points apart")
+del model, model2, peft_equiv
+
+#%% md
+## Done
+
+If every check says `JUDGE PASS`, SimplexLoRA is built correctly. Continue with **`4_experiments.ipynb`**.

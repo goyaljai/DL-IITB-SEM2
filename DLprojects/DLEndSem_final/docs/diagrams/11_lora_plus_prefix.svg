@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="612pt" height="906.48pt" viewBox="0 0 612 906.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T18:42:34.200118</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 906.48 
+L 612 906.48 
+L 612 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 144.72 743.04 
+L 445.68 743.04 
+Q 455.76 743.04 455.76 732.96 
+L 455.76 384.48 
+Q 455.76 374.4 445.68 374.4 
+L 144.72 374.4 
+Q 134.64 374.4 134.64 384.48 
+L 134.64 732.96 
+Q 134.64 743.04 144.72 743.04 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #ffffff; stroke: #171717; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 250.56 689.76 
+Q 250.56 678.96 250.56 669.278034 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 248.96 672.478034 
+L 250.56 669.278034 
+L 252.16 672.478034 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 250.56 574.56 
+Q 250.56 563.76 250.56 554.078034 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 248.96 557.278034 
+L 250.56 554.078034 
+L 252.16 557.278034 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 250.56 509.76 
+Q 250.56 475.2 250.56 441.758034 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 248.96 444.958034 
+L 250.56 441.758034 
+L 252.16 444.958034 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 175.32 338.4 
+L 278.28 338.4 
+Q 282.6 338.4 282.6 334.08 
+L 282.6 272.16 
+Q 282.6 267.84 278.28 267.84 
+L 175.32 267.84 
+Q 171 267.84 171 272.16 
+L 171 334.08 
+Q 171 338.4 175.32 338.4 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 312.12 338.4 
+L 415.08 338.4 
+Q 419.4 338.4 419.4 334.08 
+L 419.4 272.16 
+Q 419.4 267.84 415.08 267.84 
+L 312.12 267.84 
+Q 307.8 267.84 307.8 272.16 
+L 307.8 334.08 
+Q 307.8 338.4 312.12 338.4 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 210.96 180.72 
+L 242.64 180.72 
+Q 249.12 180.72 249.12 174.24 
+L 249.12 142.56 
+Q 249.12 136.08 242.64 136.08 
+L 210.96 136.08 
+Q 204.48 136.08 204.48 142.56 
+L 204.48 174.24 
+Q 204.48 180.72 210.96 180.72 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #ffffff; stroke: #171717; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 347.76 180.72 
+L 379.44 180.72 
+Q 385.92 180.72 385.92 174.24 
+L 385.92 142.56 
+Q 385.92 136.08 379.44 136.08 
+L 347.76 136.08 
+Q 341.28 136.08 341.28 142.56 
+L 341.28 174.24 
+Q 341.28 180.72 347.76 180.72 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #ffffff; stroke: #171717; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 168.48 666.72 
+L 332.64 666.72 
+Q 336.96 666.72 336.96 662.4 
+L 336.96 578.88 
+Q 336.96 574.56 332.64 574.56 
+L 168.48 574.56 
+Q 164.16 574.56 164.16 578.88 
+L 164.16 662.4 
+Q 164.16 666.72 168.48 666.72 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 178.92 637.92 
+L 203.4 637.92 
+Q 207.72 637.92 207.72 633.6 
+L 207.72 612 
+Q 207.72 607.68 203.4 607.68 
+L 178.92 607.68 
+Q 174.6 607.68 174.6 612 
+L 174.6 633.6 
+Q 174.6 637.92 178.92 637.92 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 217.8 637.92 
+L 243.72 637.92 
+Q 247.32 637.92 247.32 634.32 
+L 247.32 611.28 
+Q 247.32 607.68 243.72 607.68 
+L 217.8 607.68 
+Q 214.2 607.68 214.2 611.28 
+L 214.2 634.32 
+Q 214.2 637.92 217.8 637.92 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #ffffff; stroke: #8a8a8a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 258.12 637.92 
+L 282.6 637.92 
+Q 286.92 637.92 286.92 633.6 
+L 286.92 612 
+Q 286.92 607.68 282.6 607.68 
+L 258.12 607.68 
+Q 253.8 607.68 253.8 612 
+L 253.8 633.6 
+Q 253.8 637.92 258.12 637.92 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 297 637.92 
+L 322.92 637.92 
+Q 326.52 637.92 326.52 634.32 
+L 326.52 611.28 
+Q 326.52 607.68 322.92 607.68 
+L 297 607.68 
+Q 293.4 607.68 293.4 611.28 
+L 293.4 634.32 
+Q 293.4 637.92 297 637.92 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #ffffff; stroke: #8a8a8a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 178.92 660.96 
+L 322.2 660.96 
+Q 326.52 660.96 326.52 656.64 
+L 326.52 648 
+Q 326.52 643.68 322.2 643.68 
+L 178.92 643.68 
+Q 174.6 643.68 174.6 648 
+L 174.6 656.64 
+Q 174.6 660.96 178.92 660.96 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 168.48 551.52 
+L 332.64 551.52 
+Q 336.96 551.52 336.96 547.2 
+L 336.96 514.08 
+Q 336.96 509.76 332.64 509.76 
+L 168.48 509.76 
+Q 164.16 509.76 164.16 514.08 
+L 164.16 547.2 
+Q 164.16 551.52 168.48 551.52 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 484.56 645.12 
+L 506.16 645.12 
+Q 510.48 645.12 510.48 640.8 
+L 510.48 635.04 
+Q 510.48 630.72 506.16 630.72 
+L 484.56 630.72 
+Q 480.24 630.72 480.24 635.04 
+L 480.24 640.8 
+Q 480.24 645.12 484.56 645.12 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 484.56 668.16 
+L 506.16 668.16 
+Q 510.48 668.16 510.48 663.84 
+L 510.48 658.08 
+Q 510.48 653.76 506.16 653.76 
+L 484.56 653.76 
+Q 480.24 653.76 480.24 658.08 
+L 480.24 663.84 
+Q 480.24 668.16 484.56 668.16 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 226.8 208.8 
+Q 226.8 237.6 226.8 264.163932 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 229 259.763932 
+L 226.8 264.163932 
+L 224.6 259.763932 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 363.6 208.8 
+Q 363.6 237.6 363.6 264.163932 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 365.8 259.763932 
+L 363.6 264.163932 
+L 361.4 259.763932 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 226.8 374.4 
+Q 226.8 357.12 226.8 342.076068 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 224.6 346.476068 
+L 226.8 342.076068 
+L 229 346.476068 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 363.6 374.4 
+Q 363.6 357.12 363.6 342.076068 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 361.4 346.476068 
+L 363.6 342.076068 
+L 365.8 346.476068 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 480.24 591.84 
+Q 495.36 591.84 508.243932 591.84 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 589.84 
+L 508.243932 591.84 
+L 504.243932 593.84 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 480.24 614.88 
+Q 495.36 614.88 508.243932 614.88 
+" clip-path="url(#p2bdff0cc9b)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 612.88 
+L 508.243932 614.88 
+L 504.243932 616.88 
+z
+" clip-path="url(#p2bdff0cc9b)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(216.669437 301.239111)">LoRA</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(205.901187 309.403545)">A, B on q, v</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(349.977594 300.627549)">prefix +</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(338.470125 309.403545)">reparam. MLP</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="191.16" y="624.207148" transform="rotate(-0 191.16 624.207148)">q</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="230.76" y="625.879922" transform="rotate(-0 230.76 625.879922)">k</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="270.36" y="625.045195" transform="rotate(-0 270.36 625.045195)">v</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="309.96" y="625.045195" transform="rotate(-0 309.96 625.045195)">o</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.3px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="250.56" y="653.949141" transform="rotate(-0 250.56 653.949141)">prefix keys &amp; values prepended</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(36.988477 144.876482)">Optimizer</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.36293 158.093049)">State</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="183.896641" transform="rotate(-0 61.2 183.896641)">(32 bit)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(35.52832 289.596482)">Adapters /</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(19.184414 301.913987)">trainable params</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="328.616641" transform="rotate(-0 61.2 328.616641)">(fp32)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.650039 556.121404)">Base</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(46.035703 568.631682)">Model</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="40.646484" transform="rotate(-0 295.2 40.646484)">LoRA + Prefix</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #8a8a8a" x="295.2" y="68.804062" transform="rotate(-0 295.2 68.804062)">(AdapterHub ConfigUnion)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="295.2" y="764.678047" transform="rotate(-0 295.2 764.678047)">FLAN-T5-small (fp32)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Liberation Sans'; text-anchor: start; fill: #8c8c8c" x="146.16" y="405.010156" transform="rotate(-0 146.16 405.010156)">one encoder / decoder layer (AdapterHub prefix)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="250.56" y="590.258859" transform="rotate(-0 250.56 590.258859)">Self-attention (frozen)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="250.56" y="532.658859" transform="rotate(-0 250.56 532.658859)">Feed-forward (FFN), frozen</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="250.56" y="701.90875" transform="rotate(-0 250.56 701.90875)">layer input  x</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="250.56" y="432.62875" transform="rotate(-0 250.56 432.62875)">layer output  h</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(205.89475 723.529912)">LoRA on q and v (344,064) + AdapterHub prefix in encoder,</text>
+    <text style="font-size: 6.8px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(225.464406 731.508557)">decoder self- and cross-attention (10,274,304)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="794.307656" transform="rotate(-0 295.2 794.307656)">10,618,368 trainable while training (12.1%)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="593.90875" transform="rotate(-0 517.68 593.90875)">Parameter Updates</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="617.739375" transform="rotate(-0 517.68 617.739375)">Gradient Flow</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="640.779375" transform="rotate(-0 517.68 640.779375)">Trainable</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="663.6725" transform="rotate(-0 517.68 663.6725)">Frozen</text>
+   </g>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="832.764287" transform="rotate(-0 25.2 832.764287)">Figure 11:  </text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="80.78625" y="832.764287" transform="rotate(-0 80.78625 832.764287)">LoRA + Prefix on FLAN-T5-small (AdapterHub). LoRA on the query and value projections is combined with prefix</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="847.506287" transform="rotate(-0 25.2 847.506287)">keys and values prepended in attention. Unlike the PEFT prefix, the AdapterHub prefix also reaches the encoder. The</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="862.248287" transform="rotate(-0 25.2 862.248287)">count includes the prefix reparameterization MLP used during training.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2bdff0cc9b">
+   <rect x="0" y="0" width="612" height="906.48"/>
+  </clipPath>
+ </defs>
+</svg>

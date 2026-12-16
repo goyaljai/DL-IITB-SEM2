@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="612pt" height="906.48pt" viewBox="0 0 612 906.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T18:42:33.764672</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 906.48 
+L 612 906.48 
+L 612 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 144.72 743.04 
+L 445.68 743.04 
+Q 455.76 743.04 455.76 732.96 
+L 455.76 384.48 
+Q 455.76 374.4 445.68 374.4 
+L 144.72 374.4 
+Q 134.64 374.4 134.64 384.48 
+L 134.64 732.96 
+Q 134.64 743.04 144.72 743.04 
+z
+" clip-path="url(#p105481793f)" style="fill: #ffffff; stroke: #171717; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 295.2 525.6 
+L 295.2 511.2 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 295.2 511.2 
+L 205.92 511.2 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 128.88 498.24 
+L 445.68 498.24 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 445.68 498.24 
+L 445.68 619.2 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 445.68 619.2 
+L 295.2 619.2 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 295.2 691.2 
+Q 295.2 696.96 295.2 701.601966 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 296.8 698.401966 
+L 295.2 701.601966 
+L 293.6 698.401966 
+z
+" clip-path="url(#p105481793f)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 175.32 338.4 
+L 278.28 338.4 
+Q 282.6 338.4 282.6 334.08 
+L 282.6 272.16 
+Q 282.6 267.84 278.28 267.84 
+L 175.32 267.84 
+Q 171 267.84 171 272.16 
+L 171 334.08 
+Q 171 338.4 175.32 338.4 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 312.12 338.4 
+L 415.08 338.4 
+Q 419.4 338.4 419.4 334.08 
+L 419.4 272.16 
+Q 419.4 267.84 415.08 267.84 
+L 312.12 267.84 
+Q 307.8 267.84 307.8 272.16 
+L 307.8 334.08 
+Q 307.8 338.4 312.12 338.4 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 210.96 180.72 
+L 242.64 180.72 
+Q 249.12 180.72 249.12 174.24 
+L 249.12 142.56 
+Q 249.12 136.08 242.64 136.08 
+L 210.96 136.08 
+Q 204.48 136.08 204.48 142.56 
+L 204.48 174.24 
+Q 204.48 180.72 210.96 180.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #ffffff; stroke: #171717; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 347.76 180.72 
+L 379.44 180.72 
+Q 385.92 180.72 385.92 174.24 
+L 385.92 142.56 
+Q 385.92 136.08 379.44 136.08 
+L 347.76 136.08 
+Q 341.28 136.08 341.28 142.56 
+L 341.28 174.24 
+Q 341.28 180.72 347.76 180.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #ffffff; stroke: #171717; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 129.6 486.72 
+L 156.96 486.72 
+Q 161.28 486.72 161.28 482.4 
+L 161.28 457.92 
+Q 161.28 453.6 156.96 453.6 
+L 129.6 453.6 
+Q 125.28 453.6 125.28 457.92 
+L 125.28 482.4 
+Q 125.28 486.72 129.6 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 171.36 486.72 
+L 198.72 486.72 
+Q 203.04 486.72 203.04 482.4 
+L 203.04 457.92 
+Q 203.04 453.6 198.72 453.6 
+L 171.36 453.6 
+Q 167.04 453.6 167.04 457.92 
+L 167.04 482.4 
+Q 167.04 486.72 171.36 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 213.12 486.72 
+L 240.48 486.72 
+Q 244.8 486.72 244.8 482.4 
+L 244.8 457.92 
+Q 244.8 453.6 240.48 453.6 
+L 213.12 453.6 
+Q 208.8 453.6 208.8 457.92 
+L 208.8 482.4 
+Q 208.8 486.72 213.12 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 254.88 486.72 
+L 282.24 486.72 
+Q 286.56 486.72 286.56 482.4 
+L 286.56 457.92 
+Q 286.56 453.6 282.24 453.6 
+L 254.88 453.6 
+Q 250.56 453.6 250.56 457.92 
+L 250.56 482.4 
+Q 250.56 486.72 254.88 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 308.16 486.72 
+L 335.52 486.72 
+Q 339.84 486.72 339.84 482.4 
+L 339.84 457.92 
+Q 339.84 453.6 335.52 453.6 
+L 308.16 453.6 
+Q 303.84 453.6 303.84 457.92 
+L 303.84 482.4 
+Q 303.84 486.72 308.16 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 349.92 486.72 
+L 377.28 486.72 
+Q 381.6 486.72 381.6 482.4 
+L 381.6 457.92 
+Q 381.6 453.6 377.28 453.6 
+L 349.92 453.6 
+Q 345.6 453.6 345.6 457.92 
+L 345.6 482.4 
+Q 345.6 486.72 349.92 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 391.68 486.72 
+L 419.04 486.72 
+Q 423.36 486.72 423.36 482.4 
+L 423.36 457.92 
+Q 423.36 453.6 419.04 453.6 
+L 391.68 453.6 
+Q 387.36 453.6 387.36 457.92 
+L 387.36 482.4 
+Q 387.36 486.72 391.68 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 433.44 486.72 
+L 460.8 486.72 
+Q 465.12 486.72 465.12 482.4 
+L 465.12 457.92 
+Q 465.12 453.6 460.8 453.6 
+L 433.44 453.6 
+Q 429.12 453.6 429.12 457.92 
+L 429.12 482.4 
+Q 429.12 486.72 433.44 486.72 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 220.32 563.04 
+L 370.08 563.04 
+Q 374.4 563.04 374.4 558.72 
+L 374.4 529.92 
+Q 374.4 525.6 370.08 525.6 
+L 220.32 525.6 
+Q 216 525.6 216 529.92 
+L 216 558.72 
+Q 216 563.04 220.32 563.04 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 220.32 612 
+L 370.08 612 
+Q 374.4 612 374.4 607.68 
+L 374.4 587.52 
+Q 374.4 583.2 370.08 583.2 
+L 220.32 583.2 
+Q 216 583.2 216 587.52 
+L 216 607.68 
+Q 216 612 220.32 612 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 295.2 583.2 
+Q 295.2 573.48 295.2 564.766231 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 293.8 567.566231 
+L 295.2 564.766231 
+L 296.6 567.566231 
+z
+" clip-path="url(#p105481793f)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 205.92 511.2 
+Q 205.92 499.32 205.92 488.446231 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 204.52 491.246231 
+L 205.92 488.446231 
+L 207.32 491.246231 
+z
+" clip-path="url(#p105481793f)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 173.52 691.2 
+L 416.88 691.2 
+Q 421.2 691.2 421.2 686.88 
+L 421.2 639.36 
+Q 421.2 635.04 416.88 635.04 
+L 173.52 635.04 
+Q 169.2 635.04 169.2 639.36 
+L 169.2 686.88 
+Q 169.2 691.2 173.52 691.2 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 295.2 619.2 
+Q 295.2 626.76 295.2 633.201966 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #6e6e6e; stroke-linecap: round"/>
+    <path d="M 296.8 630.001966 
+L 295.2 633.201966 
+L 293.6 630.001966 
+z
+" clip-path="url(#p105481793f)" style="fill: #6e6e6e; stroke: #6e6e6e; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 484.56 645.12 
+L 506.16 645.12 
+Q 510.48 645.12 510.48 640.8 
+L 510.48 635.04 
+Q 510.48 630.72 506.16 630.72 
+L 484.56 630.72 
+Q 480.24 630.72 480.24 635.04 
+L 480.24 640.8 
+Q 480.24 645.12 484.56 645.12 
+z
+" clip-path="url(#p105481793f)" style="fill: #d9e8f6; stroke: #171717; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 484.56 668.16 
+L 506.16 668.16 
+Q 510.48 668.16 510.48 663.84 
+L 510.48 658.08 
+Q 510.48 653.76 506.16 653.76 
+L 484.56 653.76 
+Q 480.24 653.76 480.24 658.08 
+L 480.24 663.84 
+Q 480.24 668.16 484.56 668.16 
+z
+" clip-path="url(#p105481793f)" style="fill: #f2f2f2; stroke: #8a8a8a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 226.8 208.8 
+Q 226.8 237.6 226.8 264.163932 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 229 259.763932 
+L 226.8 264.163932 
+L 224.6 259.763932 
+z
+" clip-path="url(#p105481793f)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 363.6 208.8 
+Q 363.6 237.6 363.6 264.163932 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 365.8 259.763932 
+L 363.6 264.163932 
+L 361.4 259.763932 
+z
+" clip-path="url(#p105481793f)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 226.8 374.4 
+Q 226.8 357.12 226.8 342.076068 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 224.6 346.476068 
+L 226.8 342.076068 
+L 229 346.476068 
+z
+" clip-path="url(#p105481793f)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 363.6 374.4 
+Q 363.6 357.12 363.6 342.076068 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 361.4 346.476068 
+L 363.6 342.076068 
+L 365.8 346.476068 
+z
+" clip-path="url(#p105481793f)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 480.24 591.84 
+Q 495.36 591.84 508.243932 591.84 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 589.84 
+L 508.243932 591.84 
+L 504.243932 593.84 
+z
+" clip-path="url(#p105481793f)" style="fill: #3673a1; stroke: #3673a1; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 480.24 614.88 
+Q 495.36 614.88 508.243932 614.88 
+" clip-path="url(#p105481793f)" style="fill: none; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 504.243932 612.88 
+L 508.243932 614.88 
+L 504.243932 616.88 
+z
+" clip-path="url(#p105481793f)" style="fill: #509e40; stroke: #509e40; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(212.680625 300.134167)">prompt</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(201.058406 310.860552)">encoder MLP</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(341.398266 301.424468)">virtual-token</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(341.809891 309.35786)">embeddings</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="143.28" y="472.081875" transform="rotate(-0 143.28 472.081875)">p1</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="185.04" y="472.123125" transform="rotate(-0 185.04 472.123125)">p2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="226.8" y="470.755625" transform="rotate(-0 226.8 470.755625)">…</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="268.56" y="472.123125" transform="rotate(-0 268.56 472.123125)">p20</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="321.84" y="472.911875" transform="rotate(-0 321.84 472.911875)">w1</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="363.6" y="472.953125" transform="rotate(-0 363.6 472.953125)">w2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="405.36" y="470.5875" transform="rotate(-0 405.36 470.5875)">…</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="447.12" y="472.3125" transform="rotate(-0 447.12 472.3125)">wn</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(260.002406 542.155503)">prompt encoder (MLP)</text>
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(257.778 550.46306)">512 → 256 → 256 → 512</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="599.189719" transform="rotate(-0 295.2 599.189719)">20 virtual-token embeddings (trained)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.6px; font-family: 'Liberation Sans'; fill: #333333" transform="translate(236.806469 661.378643)">FLAN-T5-small encoder + decoder</text>
+    <text style="font-size: 7.6px; font-family: 'Liberation Sans'; fill: #333333" transform="translate(265.842625 669.543076)">all weights frozen</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(36.988477 144.876482)">Optimizer</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.36293 158.093049)">State</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="183.896641" transform="rotate(-0 61.2 183.896641)">(32 bit)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(35.52832 289.596482)">Adapters /</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(19.184414 301.913987)">trainable params</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="61.2" y="328.616641" transform="rotate(-0 61.2 328.616641)">(fp32)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(48.650039 556.121404)">Base</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; fill: #171717" transform="translate(46.035703 568.631682)">Model</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="39.333281" transform="rotate(-0 295.2 39.333281)">P-Tuning</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #8a8a8a" x="295.2" y="68.825937" transform="rotate(-0 295.2 68.825937)">(Prompt Encoder MLP)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #333333" x="295.2" y="764.678047" transform="rotate(-0 295.2 764.678047)">FLAN-T5-small (fp32)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Liberation Sans'; text-anchor: start; fill: #8c8c8c" x="146.16" y="405.010156" transform="rotate(-0 146.16 405.010156)">model input (encoder side)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6.8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="205.92" y="442.398437" transform="rotate(-0 205.92 442.398437)">soft prompt (20 tokens)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 6.8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #444444" x="384.48" y="442.398437" transform="rotate(-0 384.48 442.398437)">input sentence</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="714.55625" transform="rotate(-0 295.2 714.55625)">output</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 6.9px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(205.328578 723.497117)">an MLP prompt encoder turns 20 virtual-token embeddings</text>
+    <text style="font-size: 6.9px; font-family: 'Liberation Sans'; fill: #3a3a3a" transform="translate(230.186367 731.591477)">into the soft prompt prepended to the input</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #171717" x="295.2" y="794.327344" transform="rotate(-0 295.2 794.327344)">338,944 trainable (0.44%)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="593.90875" transform="rotate(-0 517.68 593.90875)">Parameter Updates</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="617.739375" transform="rotate(-0 517.68 617.739375)">Gradient Flow</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="640.779375" transform="rotate(-0 517.68 640.779375)">Trainable</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #333333" x="517.68" y="663.6725" transform="rotate(-0 517.68 663.6725)">Frozen</text>
+   </g>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="832.764287" transform="rotate(-0 25.2 832.764287)">Figure 10:  </text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="81.36" y="832.764287" transform="rotate(-0 81.36 832.764287)">P-Tuning on FLAN-T5-small. A small MLP prompt encoder (512 → 256 → 256 → 512) produces the 20 soft-prompt</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="847.506287" transform="rotate(-0 25.2 847.506287)">vectors that are prepended to the input. The prompt encoder and the virtual-token embeddings are trained (338,944</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 10.5px; font-family: 'Liberation Sans'; text-anchor: start; fill: #171717" x="25.2" y="862.248287" transform="rotate(-0 25.2 862.248287)">weights).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p105481793f">
+   <rect x="0" y="0" width="612" height="906.48"/>
+  </clipPath>
+ </defs>
+</svg>
