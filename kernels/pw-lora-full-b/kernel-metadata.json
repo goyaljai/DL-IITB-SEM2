@@ -1,0 +1,15 @@
+{
+ "id": "jaigoyalbaiiiii/pw-lora-full-b",
+ "title": "pw-lora-full-b",
+ "code_file": "lora_full.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jaigoyalbaiiiii/pocketwall-store-b"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

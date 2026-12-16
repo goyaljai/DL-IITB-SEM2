@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
-                  "pw-toy": 0.0, "pw-lora-*": 6.0}
+                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 4      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
@@ -391,13 +391,29 @@ def process_account(acc, accst, st):
                 if item["account"] != acc or item["done"]:
                     continue
                 when = item.get("when", "now")
-                if when == "now" or when.startswith("after:") and \
-                        when.split("after:", 1)[1] in st["done_kernels"]:
-                    item["done"] = True
-                    job = {"kernel": item["kernel"], "phase": item["phase"],
-                           "action": "dispatch", "retries": 0}
-                    accst["job"] = job
-                    break
+                if not (when == "now" or when.startswith("after:") and \
+                        when.split("after:", 1)[1] in st["done_kernels"]):
+                    continue
+                if item["kernel"].startswith("pw-lora-") and "-c" in item["kernel"]:
+                    # the combined pw-lora-full run supersedes the chunk chain:
+                    # defer while it trains, mark the chain done once it lands
+                    L = ACCOUNTS[acc]["tag"]
+                    full = kernel_status(acc, f"pw-lora-full-{L}")
+                    if full in ("running", "queued"):
+                        log(f"{acc}: combined run {full} — deferring {item['kernel']}")
+                        break
+                    if full == "complete":
+                        for it2 in st["plan"]:
+                            if it2["account"] == acc and it2["kernel"].startswith(f"pw-lora-{L}-c"):
+                                it2["done"] = True
+                        log(f"{acc}: combined run complete — chunk chain superseded")
+                        continue
+                    # full run not present/failed -> chain proceeds as planned
+                item["done"] = True
+                job = {"kernel": item["kernel"], "phase": item["phase"],
+                       "action": "dispatch", "retries": 0}
+                accst["job"] = job
+                break
         if job is None or job["action"] in ("done", "idle"):
             accst["job"] = job
             return
