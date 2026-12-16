@@ -233,14 +233,14 @@ def harvest(acc, job, st):
     env = kaggle_env(acc)
     rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output", f"{acc}/{job['kernel']}",
                        "-p", str(outdir), "-F", OUTPUT_PATTERN],
-                      env=env, timeout=7200)
+                      env=env, timeout=10800)
     if rc != 0:
         log(f"patterned output failed ({(out+err)[:120]}), falling back to full output")
         shutil.rmtree(outdir, ignore_errors=True)
         outdir.mkdir(parents=True, exist_ok=True)
         rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output",
                            f"{acc}/{job['kernel']}", "-p", str(outdir)],
-                          env=env, timeout=7200)
+                          env=env, timeout=10800)
     if rc != 0:
         raise RuntimeError(f"kernels output failed: {(out + err)[:200]}")
     st["artifacts"].setdefault(job["kernel"], {})[acc] = {
