@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:48:56Z",
-  "cycle": 27,
+  "updated_at": "2026-12-16T08:58:58Z",
+  "cycle": 28,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -316,6 +316,16 @@
       "ts": "2026-12-16T08:48:56Z",
       "event": "dispatch",
       "detail": "priyankabaiiiii/pw-quant-a"
+    },
+    {
+      "ts": "2026-12-16T08:58:56Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-quant-c"
+    },
+    {
+      "ts": "2026-12-16T08:58:58Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-quant-b"
     }
   ],
   "accounts": {
@@ -324,12 +334,12 @@
       "job": {
         "kernel": "pw-quant-a",
         "phase": "P3_QUANT_EXPORT",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-16T08:48:56Z"
       },
-      "quota_gpu_remaining": 12.0,
-      "quota_checked_at": "2026-12-16T08:48:47Z",
+      "quota_gpu_remaining": 11.97,
+      "quota_checked_at": "2026-12-16T08:58:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -341,16 +351,16 @@
       "job": {
         "kernel": "pw-quant-b",
         "phase": "P3_QUANT_EXPORT",
-        "action": "dispatch",
-        "retries": 1,
-        "dispatched_at": "2026-12-16T08:38:53Z"
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-16T08:58:58Z"
       },
       "quota_gpu_remaining": 14.21,
-      "quota_checked_at": "2026-12-16T08:48:47Z",
+      "quota_checked_at": "2026-12-16T08:58:48Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 3
+        "count": 4
       }
     },
     "kitanshhhh": {
@@ -358,16 +368,16 @@
       "job": {
         "kernel": "pw-quant-c",
         "phase": "P3_QUANT_EXPORT",
-        "action": "dispatch",
-        "retries": 1,
-        "dispatched_at": "2026-12-16T08:38:54Z"
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-16T08:58:56Z"
       },
       "quota_gpu_remaining": 12.46,
-      "quota_checked_at": "2026-12-16T08:48:48Z",
+      "quota_checked_at": "2026-12-16T08:58:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 3
+        "count": 4
       }
     }
   }
