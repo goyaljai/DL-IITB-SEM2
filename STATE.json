@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T12:06:37Z",
-  "cycle": 46,
+  "updated_at": "2026-12-16T12:16:47Z",
+  "cycle": 47,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -150,7 +150,7 @@
       "kernel": "pw-tflite-w",
       "phase": "P4_TFLITE_WINNER",
       "when": "after-all:pw-quant",
-      "done": false
+      "done": true
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -395,6 +395,11 @@
       "ts": "2026-12-16T10:06:16Z",
       "event": "harvest",
       "detail": "quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB"
+    },
+    {
+      "ts": "2026-12-16T12:16:47Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-tflite-w"
     }
   ],
   "accounts": {
@@ -402,7 +407,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T12:06:36Z",
+      "quota_checked_at": "2026-12-16T12:16:37Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -411,20 +416,26 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": null,
+      "job": {
+        "kernel": "pw-tflite-w",
+        "phase": "P4_TFLITE_WINNER",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-16T12:16:47Z"
+      },
       "quota_gpu_remaining": 14.05,
-      "quota_checked_at": "2026-12-16T12:06:36Z",
+      "quota_checked_at": "2026-12-16T12:16:37Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 6
+        "count": 7
       }
     },
     "kitanshhhh": {
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T12:06:37Z",
+      "quota_checked_at": "2026-12-16T12:16:37Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
