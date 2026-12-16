@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T08:18:53Z** (cycle 24).
+> **2026-12-16T08:28:53Z** (cycle 25).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 24 | 2026-12-16T08:18:53Z |
+| P3_QUANT_EXPORT | 25 | 2026-12-16T08:28:53Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 12.02 h | pw-quant-a (dispatch) | ok |
-| jaigoyalbaiiiii (B) | 14.26 h | pw-quant-b (poll) | ok |
-| kitanshhhh (C) | 12.52 h | pw-quant-c (poll) | ok |
+| priyankabaiiiii (A) | 12.02 h | pw-quant-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 14.23 h | pw-quant-b (dispatch) | ok |
+| kitanshhhh (C) | 12.49 h | pw-quant-c (dispatch) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T08:28 | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T08:18 | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T08:18 | dispatch | jaigoyalbaiiiii/pw-quant-b |
 | 2026-12-16T08:08 | dispatch | priyankabaiiiii/pw-quant-a |
@@ -94,6 +95,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T08:28:53Z | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T08:18:53Z | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T08:18:53Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
 | 2026-12-16T08:08:52Z | dispatch | priyankabaiiiii/pw-quant-a |
@@ -105,7 +107,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-15T17:56:07Z | dispatch | kitanshhhh/pw-dataprep-c |
 | 2026-12-15T17:55:58Z | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
 | 2026-12-15T17:55:51Z | dispatch | priyankabaiiiii/pw-dataprep-a |
-| 2026-12-15T17:51:43Z | dispatch | kitanshhhh/pw-dataprep-c |
 
 ## Artifacts
 

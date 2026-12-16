@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:18:53Z",
-  "cycle": 24,
+  "updated_at": "2026-12-16T08:28:53Z",
+  "cycle": 25,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -296,6 +296,11 @@
       "ts": "2026-12-16T08:18:53Z",
       "event": "dispatch",
       "detail": "kitanshhhh/pw-quant-c"
+    },
+    {
+      "ts": "2026-12-16T08:28:53Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-quant-a"
     }
   ],
   "accounts": {
@@ -304,16 +309,16 @@
       "job": {
         "kernel": "pw-quant-a",
         "phase": "P3_QUANT_EXPORT",
-        "action": "dispatch",
-        "retries": 1,
-        "dispatched_at": "2026-12-16T08:08:52Z"
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-16T08:28:53Z"
       },
       "quota_gpu_remaining": 12.02,
-      "quota_checked_at": "2026-12-16T08:18:45Z",
+      "quota_checked_at": "2026-12-16T08:28:45Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 1
+        "count": 2
       }
     },
     "jaigoyalbaiiiii": {
@@ -321,12 +326,12 @@
       "job": {
         "kernel": "pw-quant-b",
         "phase": "P3_QUANT_EXPORT",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-16T08:18:53Z"
       },
-      "quota_gpu_remaining": 14.26,
-      "quota_checked_at": "2026-12-16T08:18:45Z",
+      "quota_gpu_remaining": 14.23,
+      "quota_checked_at": "2026-12-16T08:28:45Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -338,12 +343,12 @@
       "job": {
         "kernel": "pw-quant-c",
         "phase": "P3_QUANT_EXPORT",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-16T08:18:53Z"
       },
-      "quota_gpu_remaining": 12.52,
-      "quota_checked_at": "2026-12-16T08:18:44Z",
+      "quota_gpu_remaining": 12.49,
+      "quota_checked_at": "2026-12-16T08:28:46Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
