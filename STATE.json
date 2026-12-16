@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T23:40:34Z",
-  "cycle": 115,
+  "updated_at": "2026-12-16T23:50:35Z",
+  "cycle": 116,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -495,7 +495,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T23:40:34Z",
+      "quota_checked_at": "2026-12-16T23:50:35Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -512,7 +512,7 @@
         "last_error": "deferred: daily dispatch cap"
       },
       "quota_gpu_remaining": 13.83,
-      "quota_checked_at": "2026-12-16T23:40:33Z",
+      "quota_checked_at": "2026-12-16T23:50:34Z",
       "last_error": "kernel failed after 2 retries",
       "dispatched_today": {
         "date": "2026-12-16",
@@ -523,7 +523,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T23:40:34Z",
+      "quota_checked_at": "2026-12-16T23:50:34Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
