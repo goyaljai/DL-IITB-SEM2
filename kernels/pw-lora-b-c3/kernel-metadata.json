@@ -1,0 +1,17 @@
+{
+ "id": "jaigoyalbaiiiii/pw-lora-b-c3",
+ "title": "pw-lora-b-c3",
+ "code_file": "lora.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jaigoyalbaiiiii/pocketwall-store-b",
+  "jaigoyalbaiiiii/pocketwall-data-b",
+  "jaigoyalbaiiiii/pocketwall-ckpt-b"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

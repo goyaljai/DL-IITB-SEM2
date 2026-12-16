@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-16T00:54:51Z",
   "cycle": 10,
-  "phase": "P0_LOOP_VALIDATION",
+  "phase": "P2_LORA_TUNE",
   "plan": [
     {
       "account": "priyankabaiiiii",
@@ -30,6 +30,69 @@
       "phase": "P1_DATA_PREP",
       "when": "now",
       "done": true
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-a",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-a-c1",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-a-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-a-c2",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-b",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-b-c1",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-b-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-b-c2",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c1",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-dataprep-c",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c2",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-c-c1",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-c-c3",
+      "phase": "P2_LORA_TUNE",
+      "when": "after:pw-lora-c-c2",
+      "done": false
     }
   ],
   "done_kernels": [

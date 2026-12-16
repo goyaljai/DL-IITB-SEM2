@@ -1,0 +1,17 @@
+{
+ "id": "priyankabaiiiii/pw-lora-a-c2",
+ "title": "pw-lora-a-c2",
+ "code_file": "lora.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "priyankabaiiiii/pocketwall-store-a",
+  "priyankabaiiiii/pocketwall-data-a",
+  "priyankabaiiiii/pocketwall-ckpt-a"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

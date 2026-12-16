@@ -1,0 +1,17 @@
+{
+ "id": "kitanshhhh/pw-lora-c-c2",
+ "title": "pw-lora-c-c2",
+ "code_file": "lora.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "kitanshhhh/pocketwall-store-c",
+  "kitanshhhh/pocketwall-data-c",
+  "kitanshhhh/pocketwall-ckpt-c"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
