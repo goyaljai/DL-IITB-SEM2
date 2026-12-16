@@ -96,7 +96,8 @@
     }
   ],
   "done_kernels": [
-    "pw-toy"
+    "pw-toy",
+    "pw-dataprep-b"
   ],
   "artifacts": {
     "pw-toy": {
@@ -108,7 +109,8 @@
     "pw-dataprep-b": {
       "jaigoyalbaiiiii": {
         "harvested_at": "2026-12-15T20:06:30Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546"
+        "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546",
+        "dataset": "jaigoyalbaiiiii/pocketwall-data-b"
       }
     }
   },
@@ -189,7 +191,7 @@
       "job": {
         "kernel": "pw-dataprep-b",
         "phase": "P1_DATA_PREP",
-        "action": "poll",
+        "action": "done",
         "retries": 0,
         "last_error": "timeout: Command '['/root/pocketwall-venv/bin/kaggle', 'datasets', 'version', '-p', '/root/pocketwall/stores/data-b', '-m', 'update 2026-12-15T20:06:41Z']' timed out after 7200 seconds",
         "dispatched_at": "2026-12-15T17:55:58Z",
