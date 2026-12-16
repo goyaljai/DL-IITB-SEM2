@@ -114,6 +114,27 @@
       "phase": "P3_QUANT_EXPORT",
       "when": "after:pw-lora-full-c",
       "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-lora-full-a",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-lora-full-b",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-lora-full-c",
+      "phase": "P2_LORA_TUNE",
+      "when": "now",
+      "done": true
     }
   ],
   "done_kernels": [
@@ -191,13 +212,11 @@
     "priyankabaiiiii": {
       "tag": "A",
       "job": {
-        "kernel": "pw-dataprep-a",
-        "phase": "P1_DATA_PREP",
+        "kernel": "pw-lora-full-a",
+        "phase": "P2_LORA_TUNE",
         "action": "poll",
         "retries": 0,
-        "dispatched_at": "2026-12-15T17:55:51Z",
-        "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
-        "harvest_retries": 2
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 17.72,
       "quota_checked_at": "2026-12-16T00:53:00Z",
@@ -210,13 +229,11 @@
     "jaigoyalbaiiiii": {
       "tag": "B",
       "job": {
-        "kernel": "pw-dataprep-b",
-        "phase": "P1_DATA_PREP",
-        "action": "done",
+        "kernel": "pw-lora-full-b",
+        "phase": "P2_LORA_TUNE",
+        "action": "poll",
         "retries": 0,
-        "last_error": "timeout: Command '['/root/pocketwall-venv/bin/kaggle', 'datasets', 'version', '-p', '/root/pocketwall/stores/data-b', '-m', 'update 2026-12-15T20:06:41Z']' timed out after 7200 seconds",
-        "dispatched_at": "2026-12-15T17:55:58Z",
-        "harvest_retries": 1
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 19.88,
       "quota_checked_at": "2026-12-15T18:15:45Z",
@@ -229,13 +246,11 @@
     "kitanshhhh": {
       "tag": "C",
       "job": {
-        "kernel": "pw-dataprep-c",
-        "phase": "P1_DATA_PREP",
+        "kernel": "pw-lora-full-c",
+        "phase": "P2_LORA_TUNE",
         "action": "poll",
         "retries": 0,
-        "last_error": "timeout: Command '['/root/pocketwall-venv/bin/kaggle', 'kernels', 'output', 'kitanshhhh/pw-dataprep-c', '-p', '/root/pocketwall/harvest/pw-dataprep-c-1797372404']' timed out after 7200 seconds",
-        "dispatched_at": "2026-12-15T17:56:07Z",
-        "harvest_retries": 1
+        "dispatched_at": "manual-v3"
       },
       "quota_gpu_remaining": 17.98,
       "quota_checked_at": "2026-12-15T22:06:42Z",
