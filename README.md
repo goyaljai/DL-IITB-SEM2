@@ -50,3 +50,7 @@ LoRA + Adapter scored 0.96 points above full fine-tuning on Dolly. With only thr
 [Data](1_data.ipynb) · [Methods](2_methods.ipynb) · [SimplexLoRA](3_simplexlora.ipynb) · [Experiments](4_experiments.ipynb) · [Results with saved outputs](5_results_executed_v4.ipynb)
 
 The saved outputs can be viewed without training. The notebooks use paths from our original environment. Update those paths before rerunning. Trained checkpoints are not included.
+
+## Dataset files
+
+Run `python3 download_data.py` to fetch missing inputs and verify the [dataset files](data/README.md). The first notebook reads local files before contacting the upstream sources.

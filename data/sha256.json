@@ -1,0 +1,9 @@
+{
+  "chebi/test.txt": "91776254b54ef13ad701ede0ecdbd7bcd30c19a66e52aa34a6dac8d0e7306d72",
+  "chebi/train.txt": "f8ad6001a1302fa5e1c7f3dbbe62d6c57deef475d51f417178382f7cda655a32",
+  "chebi/validation.txt": "f410b58e6825986577d01b4f0c14b59ed61c1343a15118ba584de4bbcea1508c",
+  "dialogsum/test.csv": "e76d1299c28cb1b21def1c9b2b2caee9ee385609d06b9f1dd800634db39c45a4",
+  "dialogsum/train.csv": "636432441aecf7661187a0776e0931dab03185b86205c4ed4e13cabf5c2d4232",
+  "dialogsum/validation.csv": "4274d2ce7938876517c0be99884043a56082ece98f528ba8e84593041b8f4890",
+  "dolly/databricks-dolly-15k.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+}
