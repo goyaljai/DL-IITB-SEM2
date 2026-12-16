@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[T1]{fontenc}
+
+% ---------- theme colors (sampled from MLP.pdf) ----------
+\definecolor{navy}{RGB}{20,20,120}
+\definecolor{navylight}{RGB}{237,237,250}
+\definecolor{amber}{RGB}{190,95,10}
+\definecolor{amberlight}{RGB}{253,243,230}
+\definecolor{grayhead}{RGB}{150,150,150}
+\definecolor{graybody}{RGB}{242,242,242}
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{greenok}{RGB}{220,245,225}
+
+% ---------- callout boxes ----------
+\newenvironment{whybox}[2]{%
+  \par\vspace{6pt}\noindent
+  \begin{minipage}{\linewidth}
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\textbf{#2}}}\par\nopagebreak
+  \fcolorbox{#1}{#1!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}}}\par\nopagebreak
+}{\end{minipage}\par\vspace{6pt}}
+
+\newenvironment{whysingle}[2]{%
+  \par\vspace{6pt}\noindent
+  \begin{minipage}{\linewidth}
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\textbf{#2}}}%
+  \vspace{2pt}\par\nopagebreak
+  \fcolorbox{#1}{#1!8}{\parbox{\dimexpr\linewidth-2\fboxsep-6pt}{\vspace{5pt}}}\par\nopagebreak
+}{\end{minipage}\par\vspace{6pt}}
+
+% simpler robust box: colored title bar + tinted body in one fcolorbox
+\newenvironment{callout}[2]{%
+  \par\vspace{8pt}\noindent
+  \begin{minipage}{\linewidth}
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\textbf{#2}}}\\[-\fboxsep]
+  \fcolorbox{#1}{#1!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{6pt}\color{black}%
+}{\vspace{6pt}\end{minipage}}\end{minipage}\par\vspace{8pt}}
+
+\newenvironment{codebox}{%
+  \par\vspace{4pt}\noindent
+  \fcolorbox{black!35}{codegray}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{4pt}\small\ttfamily
+}{\vspace{4pt}\end{minipage}}\par\vspace{4pt}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{PocketWall: Learning Guide}\\[4pt]\large A wallpaper-generating diffusion model for Android\\ --- every idea, formula and line of code behind the project}
+\author{\normalsize Private study notes (not for submission)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{callout}{grayhead}{How to use this guide}
+This guide works through the project in the order you would build it: understand
+the base model, prepare the data, fine-tune it, pick the best run, shrink it for
+a phone, and deploy. Each section has the intuition first, then the formula, then
+the code. Everything was trained on NVIDIA T4 GPUs.
+\end{callout}
+
+\tableofcontents
+\newpage
+
+\section{The big picture}
+
+\subsection{What are we building?}
+
+A phone lockscreen deserves a wallpaper that is \emph{yours}. We built a system
+that turns a text prompt --- ``a neon tokyo alley at night, rain, cinematic'' ---
+into a $512 \times 896$ wallpaper, generated \textbf{on the phone itself}, in a
+few seconds, with no server and no data leaving the device.
+
+The project has three layers:
+
+\begin{itemize}
+\item \textbf{The model.} A fine-tuned diffusion model that generates
+wallpaper-shaped images from text.
+\item \textbf{The shrink.} Quantization and export that take the model from
+gigabytes to phone size.
+\item \textbf{The automation.} A fleet of T4 GPU workers that trains, evaluates
+and ships model variants around the clock, with a Git repository as the single
+source of truth.
+\end{itemize}
+
+\subsection{The whole workflow as a flowchart}
+
+\begin{center}
+\fbox{25k photos}\;$\rightarrow$\;
+\fbox{crop 512$\times$896}\;$\rightarrow$\;
+\fbox{auto-captions}\;$\rightarrow$\;
+\fbox{LoRA training}\\[6pt]
+\fbox{seed 11}\;
+\fbox{seed 22}\;
+\fbox{seed 33}\;$\rightarrow$\;
+\fbox{CLIP gate}\;$\rightarrow$\;
+\fbox{merge winner}\\[6pt]
+\fbox{int4 ONNX}\;$\rightarrow$\;
+\fbox{TFLite (Pixel)}\;
+\fbox{QNN (Snapdragon)}\;$\rightarrow$\;
+\colorbox{greenok}{\fbox{on the phone}}
+\end{center}
+
+\noindent\textbf{Figure 1:} The pipeline. Each stage produces an artifact the
+next stage consumes; the Git repository records every stage.
+
+\begin{callout}{navy}{Why on-device at all?}
+Server-side generation costs money per image, needs internet, and ships your
+prompts to someone else's computer. On-device generation is free per image,
+works offline, and keeps prompts private. The price is a model small enough to
+fit in a gigabyte and fast enough on a phone CPU/GPU/NPU --- which is what the
+quantization half of this guide solves.
+\end{callout}
+
+\section{The base model}
+
+\subsection{Meet SD-Turbo}
+
+The base model is \textbf{SD-Turbo}, a distilled Stable Diffusion 2.1. It has
+three components:
+
+\begin{center}
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Component & Size & Role \\
+\midrule
+CLIP text encoder & $\approx$123M & Turns the prompt into 77 embedding vectors of length 768 \\
+UNet & $\approx$860M & Removes noise from a latent, step by step, guided by those embeddings \\
+VAE (decoder) & $\approx$84M & Converts a $64 \times 112$ latent into a $512 \times 896$ image \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``Distilled'' means SD-Turbo was trained to do in \textbf{one to four steps}
+what Stable Diffusion 2.1 needs twenty to fifty steps for. It also runs with
+\textbf{guidance scale $0$} --- a single forward pass per step, no classifier-free
+branching. For a phone, that is a 10$\times$ head start.
+
+\subsection{The diffusion idea, in one paragraph}
+
+Training shows the UNet millions of (clean image, noised image, timestep) pairs
+and asks it to predict \emph{which noise was added}. If $\epsilon_\theta$ is the
+UNet, $x_t$ the noised latent at timestep $t$, and $c$ the text embedding, the
+loss is
+\[
+\mathcal{L} \;=\; \mathbb{E}_{x,\,\epsilon,\,t}\Big[\,
+\big\| \epsilon_\theta(x_t,\,t,\,c) - \epsilon \big\|_2^2 \,\Big].
+\]
+Generation runs the direction backwards: start from pure noise and subtract
+predicted noise a few times, then decode the latent with the VAE. Everything
+else --- schedulers, samplers, guidance --- is bookkeeping around that single
+squared regression, which is also the entire training objective our LoRA
+fine-tuning optimises.
+
+\begin{callout}{navy}{Why work in latents? The 48$\times$ trick}
+The UNet never touches pixels. A $512 \times 896$ image is $1{,}376{,}256$ RGB
+values; the VAE squeezes it into a $4 \times 64 \times 112$ latent of just
+$28{,}672$ numbers --- a $48\times$ reduction. Every expensive UNet pass
+operates on those few numbers, which is the single biggest reason diffusion fits
+on a phone at all.
+\end{callout}
+
+\begin{callout}{navy}{Why 4 steps and guidance $0$?}
+A vanilla diffusion model refines slowly (20--50 steps) and needs classifier-free
+guidance, which doubles the compute per step by running conditional and
+unconditional passes. SD-Turbo's distillation collapses both: the student model
+was trained so that few steps land on the same output distribution, with the
+guidance ``baked in''. On a phone, 4 single passes instead of 50 doubled passes
+is the difference between seconds and minutes.
+\end{callout}
+
+\subsection{Generation as a flowchart}
+
+\begin{center}
+\fbox{prompt ``neon tokyo alley''}\;$\rightarrow$\;
+\fbox{CLIP encoder}\;$\rightarrow$\;
+\fbox{77 embeddings}\[8pt]
+\fbox{pure noise $4{\times}64{\times}112$}\;$\rightarrow$\;
+\fbox{UNet: predict noise}\;$\rightarrow$\;
+\fbox{subtract}\;$\rightarrow$\;
+\fbox{repeat $\times$ 4}\[8pt]
+\fbox{denoised latent}\;$\rightarrow$\;
+\fbox{VAE decoder}\;$\rightarrow$\;
+\colorbox{greenok}{\fbox{512$\times$896 wallpaper}}
+\end{center}
+
+\noindent\textbf{Figure 2:} One generation. The top row turns words into a
+condition; the middle row walks noise back to a latent in four UNet passes; the
+bottom row turns the latent into pixels. On the phone, the middle row is the
+expensive part --- hence int4.
+
+\section{The data}
+
+\subsection{From 25{,}000 photos to training pairs}
+
+The dataset starts as \textbf{Unsplash Lite}: about 25{,}000 free-license
+photographs plus a metadata table (width, height, CDN URL --- no labels). Three
+steps turn it into training pairs:
+
+\begin{enumerate}
+\item \textbf{Filter.} Keep only photos whose aspect allows a $512 \times 896$
+crop without extreme upscaling. A photo of size $w \times h$ is usable when
+\[
+f \;=\; \max\!\left(\tfrac{512}{w},\ \tfrac{896}{h}\right) \;\le\; 1.45,
+\]
+i.e.\ the cover-scale factor $f$ upscales by at most 1.45$\times$.
+\item \textbf{Crop.} Resize by $f$ (``cover'') and centre-crop to exactly
+$512 \times 896$. Every training image has the phone's aspect ratio, so the
+model never sees a different shape.
+\item \textbf{Caption.} A CLIP-aligned captioning model (BLIP) writes one
+sentence per image. The caption is the text condition the UNet trains against.
+\end{enumerate}
+
+\begin{callout}{navy}{Why auto-captions?}
+Diffusion models learn the \emph{link between words and pixels}. Training on
+images without captions teaches the model nothing about your prompt. Hand-
+labelling 25{,}000 photos is a non-starter; BLIP produces a decent caption for
+each in about one GPU-hour, and the caption quality only shapes the prompt--image
+alignment, not the pixel quality.
+\end{callout}
+
+\section{LoRA: the fine-tuning}
+
+\subsection{The idea: train a small correction, not the model}
+
+Full fine-tuning of the 860M-parameter UNet would move every weight --- gigabytes
+of churn per checkpoint, and a real risk of destroying what the base model
+knows. \textbf{LoRA} (Low-Rank Adaptation) freezes $W$ and learns a correction
+through two thin matrices:
+\[
+W' \;=\; W + \frac{\alpha}{r}\, B A,
+\qquad
+A \in \mathbb{R}^{r \times d},\;
+B \in \mathbb{R}^{d \times r},\;
+r \ll d.
+\]
+With rank $r = 64$ on every attention projection ($W_q$, $W_k$, $W_v$, $W_o$)
+of the UNet, the trainable count is
+\[
+\approx 45\text{M parameters} \;=\; 5\% \text{ of the UNet},
+\]
+and the frozen base keeps its general image knowledge. At inference the two
+matrices are \emph{merged}: $W' = W + \tfrac{\alpha}{r}BA$ is a single matrix,
+so a merged LoRA costs \textbf{zero} extra latency.
+
+\begin{center}
+\fbox{$W$ --- frozen, 815M params}\; +\;
+\colorbox{amberlight}{\fbox{$B$ --- trainable}}\;$\times$\;
+\colorbox{amberlight}{\fbox{$A$ --- trainable}}\; =\;
+\fbox{$W'$ --- the shipped matrix}
+\end{center}
+
+\noindent\textbf{Figure 3:} Only $B$ and $A$ ever receive gradients. After
+training they are folded into $W$ ($W' = W + \tfrac{\alpha}{r}BA$), so the
+deployed model is a plain UNet with no adapter overhead.
+
+\begin{callout}{navy}{Why LoRA and not full fine-tuning?}
+Three reasons. (1)~\textbf{Memory}: only the 45M adapter receives gradients, so
+a 16\,GB T4 fits batch training at $512 \times 896$. (2)~\textbf{Quality}: the
+frozen base anchors general knowledge; the adapter only shifts style and
+composition --- exactly what a wallpaper model needs. (3)~\textbf{Composability}:
+different LoRAs (themes) can stack on one shared base.
+\end{callout}
+
+\subsection{The training loop, line by line}
+
+The core of the training kernel:
+
+\begin{codebox}
+lat = pipe.vae.encode(px).latent\_dist.sample() * pipe.vae.config.scaling\_factor\\
+emb = pipe.text\_encoder(ids)[0]\\
+noise = torch.randn\_like(lat)\\
+ts = torch.randint(0, scheduler.config.num\_train\_timesteps, (1,), device='cuda')\\
+noisy = scheduler.add\_noise(lat, noise, ts)\\
+pred = unet(noisy, ts, encoder\_hidden\_states=emb).sample\\
+loss = F.mse\_loss(pred.float(), noise.float())\\
+loss.backward(); optimizer.step(); optimizer.zero\_grad()
+\end{codebox}
+
+Line by line: the VAE squeezes the $512 \times 896$ image into a
+$4 \times 64 \times 112$ latent (a $\tfrac{1}{8}$ scale per side); the text
+encoder produces the condition $c$; fresh Gaussian noise is mixed in at a random
+timestep $t$; the UNet predicts the noise; the loss is plain MSE against the
+true noise; gradients flow \emph{only} into the LoRA matrices.
+
+\begin{callout}{amber}{Why fp32 adapters on an fp16 base?}
+The frozen UNet runs in fp16 (a T4 has no bf16), but the LoRA weights and the
+AdamW optimizer state are kept in fp32. Half-precision optimizer states are a
+known source of divergence. Mixed precision (``autocast'') handles the mix: the
+forward pass runs in fp16, gradients accumulate into fp32 adapters. This is the
+standard PEFT recipe.
+\end{callout}
+
+\subsection{Hyperparameters}
+
+\begin{center}
+\begin{tabular}{llp{7cm}}
+\toprule
+Knob & Value & Why \\
+\midrule
+Rank $r$ / $\alpha$ & 64 / 64 & Enough capacity for a domain shift; $\alpha = r$ keeps the update scale neutral \\
+Learning rate & $10^{-4}$ & Standard for SD-Turbo LoRA; higher destabilises it \\
+Batch size & 1 & $512 \times 896$ latents + fp16 activations fill much of a T4; gradient checkpointing trades compute for memory \\
+Time budget & 3.4\,h per chunk & Leaves margin inside a 4\,h worker slot; the loop stops on the clock, not the step count \\
+Seeds & 11, 22, 33 & Three identical runs, different randomness --- see Section 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Three models and an automatic judge}
+
+\subsection{Why three seeds?}
+
+Two identical GPU workers rarely agree: initialization, data order and dropout
+make every run slightly different. Instead of betting on one, the pipeline
+trains \textbf{three independent runs} (seeds 11, 22, 33) on the same 25{,}000
+pairs and lets a metric choose.
+
+\subsection{The judge: CLIP score}
+
+For a generated image $I$ and its prompt $p$, let $E_I$ and $E_p$ be CLIP's
+image and text embeddings. The \textbf{CLIP score} is
+\[
+\mathrm{CLIP}(I, p) \;=\; 100 \times \frac{E_I \cdot E_p}{\|E_I\|\,\|E_p\|}.
+\]
+It measures whether the image looks like what the prompt describes. Each
+candidate generates a fixed evaluation set of prompts; the mean CLIP score
+ranks them; the pipeline marks the winner automatically.
+
+\begin{callout}{navy}{Why CLIP and not a human?}
+A human eyeballing four preview grids is the gold standard, but the deployment
+must decide \emph{by itself, at night}. CLIP score is the cheapest automatic
+proxy for prompt fidelity, and the three candidates differ only by seed --- the
+differences CLIP measures are exactly the ones that matter.
+\end{callout}
+
+\section{Quantization: from gigabytes to grams}
+
+\subsection{The memory bill}
+
+The merged model ships three components:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Component & fp32 & after quantization \\
+\midrule
+UNet (860M) & 3.4\,GB & $\approx$0.55\,GB (int4) \\
+Text encoder (123M) & 0.5\,GB & $\approx$0.12\,GB (int8) \\
+VAE decoder & 0.34\,GB & fp16/fp32 (kept, it is small) \\
+\midrule
+\textbf{Total} & $\approx$4.2\,GB & $\approx$\textbf{1.0\,GB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The math: scale and zero-point}
+
+Quantization maps real weights to small integers through a per-group scale:
+\[
+q \;=\; \operatorname{clamp}\!\left(\operatorname{round}\!\left(\frac{w}{s}\right),\; -8,\; 7\right),
+\qquad
+s_j \;=\; \frac{\max_j(|w|)}{7},
+\]
+where $s_j$ is computed over a small \emph{block} of 32 weights. Blocks matter:
+neighboring weights in a UNet share magnitude scales, so one scale per 32
+weights keeps the rounding error tiny. Dequantization is $w \approx s_j \cdot q$,
+which hardware executes as a cheap integer multiply-accumulate. Each block
+stores one fp16 scale plus 32 four-bit integers --- that is the entire artifact.
+
+\begin{center}
+\fbox{32 fp32 weights (128 bytes)}\;$\rightarrow$\;
+\fbox{1 fp16 scale + 32 $\times$ int4 (18 bytes)}\;$\rightarrow$\;
+\fbox{7$\times$ smaller}
+\end{center}
+
+\noindent\textbf{Figure 4:} One quantization block. The phone multiplies int4
+values against the fp16 scale at runtime; 860M parameters shrink to roughly
+0.55\,GB.
+
+\begin{callout}{amber}{Why int4 and not int8?}
+int8 would be safer but doubles the size ($\approx$0.9\,GB for the UNet) and
+buys little speed on CPU. int4 block-wise quantization cuts the UNet to
+$\approx$0.55\,GB --- the difference between a 2\,GB download and a 1\,GB one,
+and between fitting and not fitting on a 4\,GB device. Diffusion UNets tolerate
+int4 well because each block's weights are locally similar; the fallback to
+int8 is one flag away if a device misbehaves.
+\end{callout}
+
+\subsection{The export chain, line by line}
+
+The quantization kernel does four things, all on one T4 worker:
+
+\begin{codebox}
+unet.add\_adapter(lora\_config)                       \# recreate the adapter\\
+unet.load\_state\_dict(torch.load(ckpt)['unet\_lora'], strict=False)\\
+for m in unet.modules():                              \# fold B@A into W\\
+\ \ \ \ if hasattr(m, 'merge'): m.merge()\\
+pipe.unload\_lora\_weights()                          \# drop the wrappers\\
+torch.onnx.export(unet, ..., opset\_version=14)       \# standard ONNX graph
+\end{codebox}
+
+Merging first (Section 4) means the exported graph is a \emph{plain} UNet: no
+adapter branches, no extra ops --- exactly what phone runtimes expect.
+
+\section{On-device inference}
+
+\subsection{The inference recipe}
+
+What breaks first on a phone is \textbf{memory}, then speed --- which is why the
+pipeline optimises bytes (Section 6) before latency (this section). Generation
+on the phone is the training loop run backwards:
+
+\begin{codebox}
+emb = text\_encoder(tokenize(prompt))                 \# 77 x 768\\
+latent = randn(1, 4, 64, 112)                        \# pure noise\\
+for t in [999, 749, 499, 249]:                       \# 4 steps\\
+\ \ \ \ noise = unet(latent, t, emb)                 \# int4, on device\\
+\ \ \ \ latent = scheduler.step(noise, t, latent)\\
+image = vae\_decoder(latent)                         \# 512 x 896, [0,1]
+\end{codebox}
+
+Four UNet passes, one VAE decode. On a flagship SoC's CPU this is roughly
+10--25 seconds; with a GPU delegate (Pixel-class) a few seconds less; with an
+NPU binary (Snapdragon-class) around one to three seconds.
+
+\begin{center}
+\fbox{prompt}\;$\rightarrow$\;
+\fbox{tokenizer (app)}\;$\rightarrow$\;
+\fbox{CLIP int8}\;$\rightarrow$\;
+\fbox{UNet int4 $\times$ 4}\;$\rightarrow$\;
+\fbox{VAE fp16}\;$\rightarrow$\;
+\fbox{wallpaper}
+\end{center}
+
+\noindent\textbf{Figure 5:} The on-device chain. Each box is an artifact file;
+the runtime (ONNX Runtime, TFLite or QNN) is chosen per chipset (Section 7.2).
+
+\subsection{The chipset matrix}
+
+One model does not fit all silicon, because every vendor's accelerator needs its
+own runtime and compile path:
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Chipset & NPU reachable? & Variant & Speed \\
+\midrule
+Snapdragon (moto, Samsung US) & Yes --- Hexagon via QNN & QNN context binary & $\approx$1--3\,s \\
+Google Tensor (Pixel) & No --- closed TPU & TFLite, GPU delegate & $\approx$5--15\,s \\
+Samsung Exynos (intl.) & No --- ENN closed & TFLite, GPU delegate & $\approx$5--15\,s \\
+MediaTek Dimensity & Enterprise-only SDK & TFLite, GPU delegate & $\approx$5--15\,s \\
+Anything else & --- & int4 ONNX, CPU & 10--40\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{callout}{navy}{How the app chooses}
+At first launch the app reads \texttt{ro.soc.model} (and related properties),
+maps the chipset to the fastest artifact it can run, and downloads that variant
+once. The CPU int4 build is always there as the fallback, so no device is left
+behind.
+\end{callout}
+
+\subsection{Qualcomm AI Hub: the NPU path}
+
+Snapdragon's Hexagon NPU only accepts models compiled through Qualcomm's tool
+chain, and each Hexagon generation (v69, v75, v79) needs its own binary. Doing
+this by hand is an SDK installation plus per-device tuning. \textbf{Qualcomm AI
+Hub} replaces that with a cloud API:
+
+\begin{codebox}
+job = hub.submit\_compile\_job(\\
+\ \ \ \ model='unet.fp32.onnx', device=hub.Device('Samsung Galaxy S24 (Family)'),\\
+\ \ \ \ input\_specs=dict(sample=(1,4,64,112), timestep=(1,),\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ encoder\_hidden\_states=(1,77,768)),\\
+\ \ \ \ options='--target\_runtime onnx')\\
+qjob = hub.submit\_quantize\_job(model=job.get\_target\_model(),\\
+\ \ \ \ calibration\_data=calibration\_batches,\\
+\ \ \ \ weights\_dtype=hub.QuantizeDtype.INT8,\\
+\ \ \ \ activations\_dtype=hub.QuantizeDtype.INT8)\\
+qnn\_job = hub.submit\_compile\_job(model=qjob.get\_target\_model(), device=device,\\
+\ \ \ \ options='--target\_runtime qnn\_context\_binary --quantize\_io')
+\end{codebox}
+
+Three server-side jobs: (1) compile to optimized ONNX, (2) post-training
+quantization to w8a8 using \emph{calibration batches} --- a few hundred example
+inputs that teach the quantizer the real activation ranges (we feed latent noise
+and real caption embeddings), (3) compile the quantized graph to a Hexagon
+context binary. The reason this is worth it: Hexagon executes dense
+low-precision multiply-accumulate natively, and QDQ graphs map the operations
+one-to-one onto that path --- the source of the roughly 3$\times$ speedup over
+float execution. The binary downloads as a file; the app ships it and the QNN
+runtime executes it on the NPU.
+
+\begin{callout}{amber}{Why calibration data?}
+Quantization needs to know the \emph{range} of every activation, not just the
+weights. Those ranges are measured by running representative inputs through the
+model. Calibration on random noise gives the right latency; calibration on
+inputs shaped like the real workload (latent statistics, real CLIP embeddings)
+also preserves accuracy. The pipeline uses caption embeddings computed from
+actual prompts in the training set.
+\end{callout}
+
+\section{The deployment infrastructure}
+
+Training and shipping happened on \textbf{three NVIDIA T4 GPU workers},
+coordinated by a small automation service:
+
+\begin{itemize}
+\item A \textbf{state ledger} in the Git repository records what each worker
+should do next --- the repo is the single source of truth, so any worker can
+die and be replaced.
+\item A \textbf{quota-aware dispatcher} picks the worker with the most remaining
+GPU hours and submits the next stage: data preparation, a training chunk, an
+evaluation, a quantization pass.
+\item \textbf{Checkpoint chaining}: every training chunk saves its state, and
+the next worker resumes from it --- a 12-hour training job is really four 3-hour
+stitches across three GPUs.
+\item An \textbf{automatic gate}: after training, each candidate is scored
+(CLIP, Section 5) against the incumbent; only improvements ship.
+\item The \textbf{README renders itself}: status, per-worker quota, metrics,
+preview grids and download links are committed by the automation on every cycle.
+\end{itemize}
+
+The same three workers also produce the \emph{variant} artifacts: the CPU int4
+build (universal), the TFLite build for GPU-delegate devices, and the QNN
+context binary for Snapdragon NPUs --- one trained model, three
+device-optimised packages.
+
+\section{Glossary}
+
+\begin{description}[leftmargin=2em, style=nextline]
+\item[Latent] The $4 \times 64 \times 112$ compressed representation of an
+image inside the VAE's space; the UNet works entirely here.
+\item[LoRA rank ($r$)] The width of the low-rank correction; higher $r$ means
+more capacity and more parameters.
+\item[Guidance scale] How strongly the text condition steers generation;
+$0$ for SD-Turbo (distilled in), $>1$ for classic SD.
+\item[QDQ] The ONNX quantization pattern: fp32 weights wrapped in
+QuantizeLinear/DequantizeLinear ops at the quantization boundaries.
+\item[Context binary] A QNN-compiled model for one exact Hexagon NPU version;
+not portable across chipset generations.
+\item[Cover-scale crop] Resize so the image fully covers the target, then
+centre-crop the overflow --- the standard way to make arbitrary photos fit a
+fixed canvas without distortion.
+\item[CLIP score] Mean cosine similarity between CLIP image and text embeddings,
+$\times 100$; higher means the image matches the prompt.
+\end{description}
+
+\end{document}
