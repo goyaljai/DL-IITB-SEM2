@@ -793,7 +793,10 @@ def render_readme(st):
         A("")
         A(f"**The phone model = the 🏆 winner above** (`{rows[0][4]}`); the tflite-gpu")
         A("variant of the same winner builds in P4 and lands as")
-        A("`pocketwall-artifact-winner-tflite`.")
+        A("`pocketwall-artifact-winner-tflite`; the Snapdragon NPU build compiles")
+        A("via Qualcomm AI Hub and lands as")
+        A("[`pocketwall-artifact-qnn`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-artifact-qnn)")
+        A("(precompiled-QNN-ONNX context binary + int8 ONNX source, Hexagon v75-class).")
     else:
         A("_Quantization in progress — the CLIP-scored table with download links")
         A("appears here automatically once the quant kernels land._")
