@@ -1,0 +1,20 @@
+{
+  "account": "jaigoyalbaiiiii",
+  "kind": "quant",
+  "seed": 22,
+  "unet_artifact": "unet.int8.onnx",
+  "clip_mean": 0.1929,
+  "clip_scores": [
+    0.204,
+    0.208,
+    0.19,
+    0.201,
+    0.165,
+    0.193,
+    0.187,
+    0.194
+  ],
+  "artifact_mb": 1157,
+  "merged_layers": 128,
+  "dur_s": 245
+}

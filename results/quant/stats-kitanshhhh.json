@@ -1,0 +1,20 @@
+{
+  "account": "kitanshhhh",
+  "kind": "quant",
+  "seed": 33,
+  "unet_artifact": "unet.int8.onnx",
+  "clip_mean": 0.2057,
+  "clip_scores": [
+    0.163,
+    0.2,
+    0.19,
+    0.249,
+    0.253,
+    0.211,
+    0.19,
+    0.19
+  ],
+  "artifact_mb": 1157,
+  "merged_layers": 128,
+  "dur_s": 234
+}
