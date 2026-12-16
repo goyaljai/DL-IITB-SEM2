@@ -1,0 +1,5 @@
+dataset,total_rank,removed,largest,encoder_share,search_seconds
+SEntFiN (sentiment),355,1,11,0.3154929577464789,3.433750842930749
+Dolly (extraction),366,0,12,0.4098360655737705,4.575802504085004
+DialogSum (summaries),360,0,16,0.475,4.570415499969386
+ChEBI-20 (molecules),360,0,10,0.3277777777777778,21.395388561999425
