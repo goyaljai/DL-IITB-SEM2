@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T00:47:07Z",
-  "cycle": 9,
+  "updated_at": "2026-12-16T00:54:51Z",
+  "cycle": 10,
   "phase": "P0_LOOP_VALIDATION",
   "plan": [
     {
@@ -110,12 +110,12 @@
         "action": "poll",
         "retries": 0,
         "dispatched_at": "2026-12-15T17:55:51Z",
-        "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797379616\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797379616/captions_shard0.jsonl\nDownloading --",
-        "harvest_retries": 1
+        "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
+        "harvest_retries": 2
       },
       "quota_gpu_remaining": 17.72,
-      "quota_checked_at": "2026-12-16T00:06:54Z",
-      "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797379616\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797379616/captions_shard0.jsonl\nDownloading --",
+      "quota_checked_at": "2026-12-16T00:53:00Z",
+      "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
       "dispatched_today": {
         "date": "2026-12-15",
         "count": 4

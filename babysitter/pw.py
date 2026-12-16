@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 
 HOME = pathlib.Path("/root")
@@ -246,23 +247,24 @@ def harvest(acc, job, st):
         hist(st, "harvest", f"DRYRUN {acc}/{job['kernel']}")
         return
     outdir = HARVEST / f"{job['kernel']}-{int(time.time())}"
-    reused = next(iter(outdir.rglob("stats.json")), None) is not None or         (outdir / "artifact.json").is_file()
+    reused = next(iter(outdir.rglob("stats.json")), None) is not None or \
+        (outdir / "artifact.json").is_file()
     if not reused:
-        outdir.mkdir(parents=True, exist_ok=True)
         env = kaggle_env(acc)
-        rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output", f"{acc}/{job['kernel']}",
-                           "-p", str(outdir), "-F", OUTPUT_PATTERN],
-                          env=env, timeout=10800)
-        if rc != 0:
-            log(f"patterned output failed ({(out+err)[:120]}), falling back to full output")
+        rc, out, err = 1, "", ""
+        for attempt in range(3):
             shutil.rmtree(outdir, ignore_errors=True)
             outdir.mkdir(parents=True, exist_ok=True)
             rc, out, err = sh([str(VENV / "kaggle"), "kernels", "output",
                                f"{acc}/{job['kernel']}", "-p", str(outdir)],
                               env=env, timeout=10800)
+            if rc == 0:
+                break
+            log(f"output download attempt {attempt+1}/3 failed: {(out + err)[:150]}")
+            time.sleep(60)
         if rc != 0:
             shutil.rmtree(outdir, ignore_errors=True)
-            raise RuntimeError(f"kernels output failed: {(out + err)[:200]}")
+            raise RuntimeError(f"kernels output failed after retries: {(out + err)[:200]}")
     st["artifacts"].setdefault(job["kernel"], {})[acc] = {
         "harvested_at": utcnow(), "harvest_dir": str(outdir)}
 
@@ -378,117 +380,120 @@ def prune_harvest():
             log(f"pruned harvest dir {old.name}")
 
 
+def process_account(acc, accst, st):
+    """One account's turn — runs in its own thread; accounts are independent."""
+    accst["quota_gpu_remaining"] = quota_gpu_hours(acc)
+    accst["quota_checked_at"] = utcnow()
+    job = accst.get("job")
+    try:
+        if job is None:
+            for item in st["plan"]:
+                if item["account"] != acc or item["done"]:
+                    continue
+                when = item.get("when", "now")
+                if when == "now" or when.startswith("after:") and \
+                        when.split("after:", 1)[1] in st["done_kernels"]:
+                    item["done"] = True
+                    job = {"kernel": item["kernel"], "phase": item["phase"],
+                           "action": "dispatch", "retries": 0}
+                    accst["job"] = job
+                    break
+        if job is None or job["action"] in ("done", "idle"):
+            accst["job"] = job
+            return
+        if job["action"] == "dispatch":
+            need = 0.0
+            for k, v in GPU_NEED_HOURS.items():
+                if k == job["kernel"] or (k.endswith("*") and job["kernel"].startswith(k[:-1])):
+                    need = v
+            q = accst.get("quota_gpu_remaining")
+            if need > 0 and (q is None or q < need):
+                log(f"{acc}: quota {'unknown' if q is None else str(q)+'h'} "
+                    f"< needed {need}h — defer")
+                job["last_error"] = f"deferred: quota {'unknown' if q is None else q}"
+                accst["job"] = job
+                return
+            today = utcnow()[:10]
+            disp = accst.get("dispatched_today", {})
+            if disp.get("date") != today:
+                disp = {"date": today, "count": 0}
+            if disp["count"] >= MAX_DISPATCH_PER_ACCOUNT_PER_DAY:
+                log(f"{acc}: daily dispatch cap reached ({disp['count']}) — defer")
+                job["last_error"] = "deferred: daily dispatch cap"
+                accst["dispatched_today"] = disp
+                accst["job"] = job
+                return
+            dispatch(acc, job, st)
+            disp["count"] += 1
+            accst["dispatched_today"] = disp
+            accst["last_error"] = None
+        elif job["action"] == "poll":
+            status = kernel_status(acc, job["kernel"])
+            log(f"{acc}/{job['kernel']}: {status}")
+            if status == "complete":
+                harvest(acc, job, st)
+                accst["last_error"] = None
+                new_job = on_complete_next(acc, job, st)
+                if new_job is not None:
+                    job = new_job
+                    log(f"{acc}: plan advances -> {job['kernel']} (dispatch next cycle)")
+            elif status in ("error", "cancelack"):
+                job["retries"] = int(job.get("retries", 0)) + 1
+                if job["retries"] <= MAX_RETRIES:
+                    log(f"{acc}/{job['kernel']} errored, retry {job['retries']}")
+                    job["action"] = "dispatch"
+                else:
+                    job["action"] = "failed"
+                    accst["last_error"] = f"kernel failed after {MAX_RETRIES} retries"
+                    hist(st, "fail", f"{acc}/{job['kernel']}")
+                    unclaim_kernel(acc, job["kernel"], st)
+                    accst["job"] = None
+                    return
+            # queued/running/unknown -> keep polling next cycle
+        elif job["action"] == "failed":
+            accst["job"] = None
+            return
+    except subprocess.TimeoutExpired as e:
+        job["last_error"] = f"timeout: {e}"[:200]
+        log(f"timeout on {acc}: {e}")
+        if job["action"] == "poll":
+            hr = int(job.get("harvest_retries", 0)) + 1
+            job["harvest_retries"] = hr
+            if hr > MAX_RETRIES:
+                job["action"] = "failed"
+                accst["last_error"] = "harvest timed out repeatedly"
+                hist(st, "fail", f"{acc}/{job['kernel']} harvest timeout")
+                unclaim_kernel(acc, job["kernel"], st)
+                accst["job"] = None
+                job = None
+    except Exception as e:
+        job["last_error"] = str(e)[:300]
+        accst["last_error"] = str(e)[:300]
+        log(f"ERROR {acc}: {e}")
+        if job["action"] == "poll":
+            hr = int(job.get("harvest_retries", 0)) + 1
+            job["harvest_retries"] = hr
+            if hr > MAX_RETRIES:
+                job["action"] = "failed"
+                hist(st, "fail", f"{acc}/{job['kernel']} harvest: {str(e)[:120]}")
+                unclaim_kernel(acc, job["kernel"], st)
+                accst["job"] = None
+                job = None
+    accst["job"] = job
+
+
 def cycle():
     st = load_state()
     st["cycle"] = int(st.get("cycle", 0)) + 1
-    log(f"=== cycle {st['cycle']} start")
+    log(f"=== cycle {st['cycle']} start (parallel)")
+    threads = []
     for acc, accst in st["accounts"].items():
-        accst["quota_gpu_remaining"] = quota_gpu_hours(acc)
-        accst["quota_checked_at"] = utcnow()
-        job = accst.get("job")
-        try:
-            if job is None:
-                for item in st["plan"]:
-                    if item["account"] != acc or item["done"]:
-                        continue
-                    when = item.get("when", "now")
-                    if when == "now" or when.startswith("after:") and \
-                            when.split("after:", 1)[1] in st["done_kernels"]:
-                        item["done"] = True
-                        job = {"kernel": item["kernel"], "phase": item["phase"],
-                               "action": "dispatch", "retries": 0}
-                        accst["job"] = job
-                        break
-            if job is None or job["action"] in ("done", "idle"):
-                accst["job"] = job
-                save_state(st)
-                continue
-            if job["action"] == "dispatch":
-                need = 0.0
-                for k, v in GPU_NEED_HOURS.items():
-                    if k == job["kernel"] or (k.endswith("*") and job["kernel"].startswith(k[:-1])):
-                        need = v
-                q = accst.get("quota_gpu_remaining")
-                if need > 0 and (q is None or q < need):
-                    log(f"{acc}: quota {'unknown' if q is None else str(q)+'h'} "
-                        f"< needed {need}h — defer")
-                    job["last_error"] = f"deferred: quota {'unknown' if q is None else q}"
-                    accst["job"] = job
-                    save_state(st)
-                    continue
-                today = utcnow()[:10]
-                disp = accst.get("dispatched_today", {})
-                if disp.get("date") != today:
-                    disp = {"date": today, "count": 0}
-                if disp["count"] >= MAX_DISPATCH_PER_ACCOUNT_PER_DAY:
-                    log(f"{acc}: daily dispatch cap reached ({disp['count']}) — defer")
-                    job["last_error"] = "deferred: daily dispatch cap"
-                    accst["dispatched_today"] = disp
-                    accst["job"] = job
-                    save_state(st)
-                    continue
-                dispatch(acc, job, st)
-                disp["count"] += 1                 # count only successful pushes
-                accst["dispatched_today"] = disp
-                accst["last_error"] = None
-            elif job["action"] == "poll":
-                status = kernel_status(acc, job["kernel"])
-                log(f"{acc}/{job['kernel']}: {status}")
-                if status == "complete":
-                    harvest(acc, job, st)
-                    accst["last_error"] = None
-                    new_job = on_complete_next(acc, job, st)
-                    if new_job is not None:
-                        job = new_job
-                        log(f"{acc}: plan advances -> {job['kernel']} (dispatch next cycle)")
-                elif status in ("error", "cancelack"):
-                    job["retries"] = int(job.get("retries", 0)) + 1
-                    if job["retries"] <= MAX_RETRIES:
-                        log(f"{acc}/{job['kernel']} errored, retry {job['retries']}")
-                        job["action"] = "dispatch"
-                    else:
-                        job["action"] = "failed"
-                        accst["last_error"] = f"kernel failed after {MAX_RETRIES} retries"
-                        hist(st, "fail", f"{acc}/{job['kernel']}")
-                        unclaim_kernel(acc, job["kernel"], st)
-                        accst["job"] = None
-                        save_state(st)
-                        continue
-                # queued/running/unknown -> keep polling next cycle
-            elif job["action"] == "failed":
-                accst["job"] = None
-                save_state(st)
-                continue
-        except subprocess.TimeoutExpired as e:
-            job["last_error"] = f"timeout: {e}"[:200]
-            log(f"timeout on {acc}: {e}")
-            if job["action"] == "poll":
-                hr = int(job.get("harvest_retries", 0)) + 1
-                job["harvest_retries"] = hr
-                if hr > MAX_RETRIES:
-                    job["action"] = "failed"
-                    accst["last_error"] = "harvest timed out repeatedly"
-                    hist(st, "fail", f"{acc}/{job['kernel']} harvest timeout")
-                    unclaim_kernel(acc, job["kernel"], st)
-                    accst["job"] = None
-                    save_state(st)
-                    continue
-        except Exception as e:
-            job["last_error"] = str(e)[:300]
-            accst["last_error"] = str(e)[:300]
-            log(f"ERROR {acc}: {e}")
-            if job["action"] == "poll":
-                hr = int(job.get("harvest_retries", 0)) + 1
-                job["harvest_retries"] = hr
-                if hr > MAX_RETRIES:
-                    job["action"] = "failed"
-                    hist(st, "fail", f"{acc}/{job['kernel']} harvest: {str(e)[:120]}")
-                    unclaim_kernel(acc, job["kernel"], st)
-                    accst["job"] = None
-                    save_state(st)
-                    continue
-        accst["job"] = job
-        save_state(st)
+        t = threading.Thread(target=process_account, args=(acc, accst, st),
+                             name=acc, daemon=True)
+        t.start()
+        threads.append(t)
+    for t in threads:
+        t.join()
     prune_harvest()
     save_state(st)
     render_readme(st)
