@@ -5,5 +5,10 @@
   "dialogsum/test.csv": "e76d1299c28cb1b21def1c9b2b2caee9ee385609d06b9f1dd800634db39c45a4",
   "dialogsum/train.csv": "636432441aecf7661187a0776e0931dab03185b86205c4ed4e13cabf5c2d4232",
   "dialogsum/validation.csv": "4274d2ce7938876517c0be99884043a56082ece98f528ba8e84593041b8f4890",
-  "dolly/databricks-dolly-15k.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+  "dolly/databricks-dolly-15k.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+  "sentfin/test.parquet": "4715897ec5d1d540431ff44a36fa70f318f581bcb53a620e936638f7ee3b8cac",
+  "sentfin/train.parquet": "af285aff9b2f00c3a0c23ca001b9ed291b05be715db560155985d956545e2574",
+  "sentfin/validation.parquet": "be6a2d33a7973291d4730be2599b76acd0571426f761b5fba95c3611e9de56a9",
+  "sst2/validation.parquet": "a1371f3b3a7b0bcefa8388799a9359dc3ce76c349cc0079507a7991364fd2a9b",
+  "tweets/sent_valid.csv": "31ea8274c98b52212daa68f2fb962811bf1913c1efe51b99765c8e2311806de6"
 }
