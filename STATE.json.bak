@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T15:26:55Z",
-  "cycle": 66,
+  "updated_at": "2026-12-16T15:49:50Z",
+  "cycle": 67,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -168,7 +168,8 @@
     "pw-lora-full-a",
     "pw-quant-a",
     "pw-quant-c",
-    "pw-quant-b"
+    "pw-quant-b",
+    "pw-tflite-w"
   ],
   "artifacts": {
     "pw-toy": {
@@ -227,6 +228,13 @@
         "harvested_at": "2026-12-16T10:00:08Z",
         "harvest_dir": "/root/pocketwall/harvest/pw-quant-c-1797414761",
         "dataset": "kitanshhhh/pocketwall-artifact-c"
+      }
+    },
+    "pw-tflite-w": {
+      "jaigoyalbaiiiii": {
+        "harvested_at": "2026-12-16T15:49:20Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-tflite-w-1797435412",
+        "dataset": "pocketwall-artifact-winner-tflite"
       }
     }
   },
@@ -450,6 +458,11 @@
       "ts": "2026-12-16T15:16:58Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-tflite-w"
+    },
+    {
+      "ts": "2026-12-16T15:49:50Z",
+      "event": "harvest",
+      "detail": "tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback"
     }
   ],
   "accounts": {
@@ -457,7 +470,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T15:26:52Z",
+      "quota_checked_at": "2026-12-16T15:36:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -469,13 +482,13 @@
       "job": {
         "kernel": "pw-tflite-w",
         "phase": "P4_TFLITE_WINNER",
-        "action": "poll",
+        "action": "idle",
         "retries": 0,
         "last_error": "deferred: daily dispatch cap",
         "dispatched_at": "2026-12-16T15:16:58Z"
       },
-      "quota_gpu_remaining": 13.75,
-      "quota_checked_at": "2026-12-16T15:26:52Z",
+      "quota_gpu_remaining": 13.86,
+      "quota_checked_at": "2026-12-16T15:36:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -486,7 +499,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T15:26:52Z",
+      "quota_checked_at": "2026-12-16T15:36:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
