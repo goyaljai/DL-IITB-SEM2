@@ -1,0 +1,9 @@
+{
+  "account": "__ACCOUNT__",
+  "kind": "tflite",
+  "winner": "kitanshhhh",
+  "winner_clip": 0.2057,
+  "mode": "onnx-fp16-fallback",
+  "artifact_mb": 4,
+  "dur_s": 174
+}

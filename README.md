@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T15:26:55Z** (cycle 66).
+> **2026-12-16T15:49:50Z** (cycle 67).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 66 | 2026-12-16T15:26:55Z |
+| P3_QUANT_EXPORT | 67 | 2026-12-16T15:49:50Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 13.75 h | pw-tflite-w (poll) | ok |
+| jaigoyalbaiiiii (B) | 13.86 h | pw-tflite-w (idle) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T15:49 | harvest | tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback |
 | 2026-12-16T15:16 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36 | fail | jaigoyalbaiiiii/pw-tflite-w |
@@ -82,7 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-15T17:55 | dispatch | priyankabaiiiii/pw-dataprep-a |
 | 2026-12-15T17:51 | dispatch | kitanshhhh/pw-dataprep-c |
 | 2026-12-15T17:51 | dispatch | jaigoyalbaiiiii/pw-dataprep-b |
-| 2026-12-15T17:51 | dispatch | priyankabaiiiii/pw-dataprep-a |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T15:49:50Z | harvest | tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback |
 | 2026-12-16T15:16:58Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36:48Z | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36:48Z | fail | jaigoyalbaiiiii/pw-tflite-w |
@@ -127,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T13:26:49Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T12:36:46Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T12:16:47Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T10:06:16Z | harvest | quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB |
 
 ## Artifacts
 
@@ -139,6 +139,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 - `pw-quant-a` on priyankabaiiiii: harvested 2026-12-16T09:46:12Z → dataset `priyankabaiiiii/pocketwall-artifact-a`
 - `pw-quant-b` on jaigoyalbaiiiii: harvested 2026-12-16T09:59:52Z → dataset `jaigoyalbaiiiii/pocketwall-artifact-b`
 - `pw-quant-c` on kitanshhhh: harvested 2026-12-16T10:00:08Z → dataset `kitanshhhh/pocketwall-artifact-c`
+- `pw-tflite-w` on jaigoyalbaiiiii: harvested 2026-12-16T15:49:20Z → dataset `pocketwall-artifact-winner-tflite`
 
 ## Latest samples
 
