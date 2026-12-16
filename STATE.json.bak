@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T15:49:50Z",
-  "cycle": 67,
+  "updated_at": "2026-12-16T15:50:00Z",
+  "cycle": 68,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -470,7 +470,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T15:36:51Z",
+      "quota_checked_at": "2026-12-16T15:49:59Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -479,16 +479,9 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-tflite-w",
-        "phase": "P4_TFLITE_WINNER",
-        "action": "idle",
-        "retries": 0,
-        "last_error": "deferred: daily dispatch cap",
-        "dispatched_at": "2026-12-16T15:16:58Z"
-      },
+      "job": null,
       "quota_gpu_remaining": 13.86,
-      "quota_checked_at": "2026-12-16T15:36:51Z",
+      "quota_checked_at": "2026-12-16T15:50:00Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -499,7 +492,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T15:36:51Z",
+      "quota_checked_at": "2026-12-16T15:49:59Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
