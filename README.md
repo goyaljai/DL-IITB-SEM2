@@ -47,7 +47,7 @@ LoRA + Adapter scored 0.96 points above full fine-tuning on Dolly. With only thr
 
 ## Notebooks
 
-[Data](1_data.ipynb) · [Methods](2_methods.ipynb) · [SimplexLoRA](3_simplexlora.ipynb) · [Experiments](4_experiments.ipynb) · [Results with saved outputs](5_results_executed_v4.ipynb)
+[Data](1_data.ipynb) · [Methods](2_methods.ipynb) · [SimplexLoRA](3_simplexlora.ipynb) · [Experiments](4_experiments.ipynb) · [Results with saved outputs](5_results.ipynb)
 
 We saved the tables and charts in the executed results notebook. The analysis uses local runs from `results/runs.jsonl` when present. Otherwise it reads [the original experiment metrics](published_runs.jsonl). The repository does not include trained checkpoints.
 
