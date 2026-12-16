@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T09:28:59Z** (cycle 31).
+> **2026-12-16T09:52:29Z** (cycle 32).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 31 | 2026-12-16T09:28:59Z |
+| P3_QUANT_EXPORT | 32 | 2026-12-16T09:52:29Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 11.92 h | pw-quant-a (poll) | ok |
-| jaigoyalbaiiiii (B) | 14.13 h | pw-quant-b (dispatch) | ok |
-| kitanshhhh (C) | 12.37 h | pw-quant-c (dispatch) | ok |
+| priyankabaiiiii (A) | 11.84 h | pw-quant-a (idle) | ok |
+| jaigoyalbaiiiii (B) | 14.13 h | pw-quant-b (poll) | ok |
+| kitanshhhh (C) | 12.37 h | pw-quant-c (poll) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,9 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T09:52 | harvest | quant priyankabaiiiii clip=0.2051 artifact=1157MB |
+| 2026-12-16T09:38 | dispatch | jaigoyalbaiiiii/pw-quant-b |
+| 2026-12-16T09:38 | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T09:28 | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T09:18 | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T09:18 | dispatch | jaigoyalbaiiiii/pw-quant-b |
@@ -104,6 +107,9 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T09:52:29Z | harvest | quant priyankabaiiiii clip=0.2051 artifact=1157MB |
+| 2026-12-16T09:38:59Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
+| 2026-12-16T09:38:58Z | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T09:28:59Z | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T09:18:58Z | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T09:18:57Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
@@ -113,9 +119,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T08:48:56Z | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T08:38:54Z | dispatch | kitanshhhh/pw-quant-c |
 | 2026-12-16T08:38:53Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
-| 2026-12-16T08:28:53Z | dispatch | priyankabaiiiii/pw-quant-a |
-| 2026-12-16T08:18:53Z | dispatch | kitanshhhh/pw-quant-c |
-| 2026-12-16T08:18:53Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
 
 ## Artifacts
 
@@ -124,6 +127,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 - `pw-lora-full-b` on jaigoyalbaiiiii: harvested 2026-12-16T07:49:34Z → dataset `jaigoyalbaiiiii/pocketwall-ckpt-b`
 - `pw-lora-full-c` on kitanshhhh: harvested 2026-12-16T07:49:36Z → dataset `kitanshhhh/pocketwall-ckpt-c`
 - `pw-lora-full-a` on priyankabaiiiii: harvested 2026-12-16T07:59:38Z → dataset `priyankabaiiiii/pocketwall-ckpt-a`
+- `pw-quant-a` on priyankabaiiiii: harvested 2026-12-16T09:46:12Z → dataset `priyankabaiiiii/pocketwall-artifact-a`
 
 ## Latest samples
 
@@ -143,8 +147,13 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 ## Model downloads & winner
 
-_Quantization in progress — the CLIP-scored table with download links
-appears here automatically once the quant kernels land._
+| Rank | Account (seed) | CLIP mean | Unet artifact | Size | Download |
+|---|---|---|---|---|---|
+| 1 | priyankabaiiiii (seed 11) 🏆 **WINNER** | 0.2051 | `unet.int8.onnx` | ~1157 MB | _quantizing_ |
+
+**The phone model = the 🏆 winner above** (`unet.int8.onnx`); the tflite-gpu
+variant of the same winner builds in P4 and lands as
+`pocketwall-artifact-winner-tflite`.
 
 ## Variant roadmap
 

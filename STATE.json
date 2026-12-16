@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T09:28:59Z",
-  "cycle": 31,
+  "updated_at": "2026-12-16T09:52:29Z",
+  "cycle": 32,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -165,7 +165,8 @@
     "pw-dataprep-b",
     "pw-lora-full-b",
     "pw-lora-full-c",
-    "pw-lora-full-a"
+    "pw-lora-full-a",
+    "pw-quant-a"
   ],
   "artifacts": {
     "pw-toy": {
@@ -203,6 +204,13 @@
         "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-a-1797407923",
         "checkpoint": "/root/pocketwall/models/priyankabaiiiii-pw-lora-full-a.pt",
         "dataset": "priyankabaiiiii/pocketwall-ckpt-a"
+      }
+    },
+    "pw-quant-a": {
+      "priyankabaiiiii": {
+        "harvested_at": "2026-12-16T09:46:12Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-quant-a-1797413932",
+        "dataset": "priyankabaiiiii/pocketwall-artifact-a"
       }
     }
   },
@@ -346,6 +354,21 @@
       "ts": "2026-12-16T09:28:59Z",
       "event": "dispatch",
       "detail": "priyankabaiiiii/pw-quant-a"
+    },
+    {
+      "ts": "2026-12-16T09:38:58Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-quant-c"
+    },
+    {
+      "ts": "2026-12-16T09:38:59Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-quant-b"
+    },
+    {
+      "ts": "2026-12-16T09:52:29Z",
+      "event": "harvest",
+      "detail": "quant priyankabaiiiii clip=0.2051 artifact=1157MB"
     }
   ],
   "accounts": {
@@ -354,12 +377,12 @@
       "job": {
         "kernel": "pw-quant-a",
         "phase": "P3_QUANT_EXPORT",
-        "action": "poll",
+        "action": "idle",
         "retries": 2,
         "dispatched_at": "2026-12-16T09:28:59Z"
       },
-      "quota_gpu_remaining": 11.92,
-      "quota_checked_at": "2026-12-16T09:28:49Z",
+      "quota_gpu_remaining": 11.84,
+      "quota_checked_at": "2026-12-16T09:38:50Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -371,16 +394,16 @@
       "job": {
         "kernel": "pw-quant-b",
         "phase": "P3_QUANT_EXPORT",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 2,
-        "dispatched_at": "2026-12-16T09:18:57Z"
+        "dispatched_at": "2026-12-16T09:38:59Z"
       },
       "quota_gpu_remaining": 14.13,
-      "quota_checked_at": "2026-12-16T09:28:49Z",
+      "quota_checked_at": "2026-12-16T09:38:50Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 5
+        "count": 6
       }
     },
     "kitanshhhh": {
@@ -388,16 +411,16 @@
       "job": {
         "kernel": "pw-quant-c",
         "phase": "P3_QUANT_EXPORT",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 2,
-        "dispatched_at": "2026-12-16T09:18:58Z"
+        "dispatched_at": "2026-12-16T09:38:58Z"
       },
       "quota_gpu_remaining": 12.37,
-      "quota_checked_at": "2026-12-16T09:28:49Z",
+      "quota_checked_at": "2026-12-16T09:38:50Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 5
+        "count": 6
       }
     }
   }

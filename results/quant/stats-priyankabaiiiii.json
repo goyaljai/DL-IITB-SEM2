@@ -1,0 +1,20 @@
+{
+  "account": "priyankabaiiiii",
+  "kind": "quant",
+  "seed": 11,
+  "unet_artifact": "unet.int8.onnx",
+  "clip_mean": 0.2051,
+  "clip_scores": [
+    0.147,
+    0.183,
+    0.212,
+    0.222,
+    0.193,
+    0.261,
+    0.218,
+    0.205
+  ],
+  "artifact_mb": 1157,
+  "merged_layers": 128,
+  "dur_s": 243
+}
