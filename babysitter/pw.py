@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
-                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
+                  "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0, "pw-qnn*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 4      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
@@ -689,6 +689,44 @@ def render_readme(st):
     A("  R --> G{auto metric gate} -->|better| REL[GitHub Release: int4 ONNX]")
     A("  R --> RD[\"this README, every cycle\"]")
     A("```")
+    A("")
+    A("## Timeline — learn by reading")
+    A("")
+    A("_Every event below is auto-logged by the babysitter. Read top-down for the")
+    A("chronological story of this project: what ran, what broke, what fixed it._")
+    A("")
+    A("| Date (UTC) | Event | Detail |")
+    A("|---|---|---|")
+    for h in reversed(st.get("history", [])[-40:]):
+        A(f"| {h['ts'][:16]} | {h['event']} | {esc(h['detail'])} |")
+    A("")
+    A("## Lessons — the bugs that shaped this system")
+    A("")
+    A("Each entry below is a real failure this pipeline hit, with the fix that now")
+    A("lives in the code. Read them as a field guide to autonomous ML on free GPUs.")
+    A("")
+    A("| Date | Failure | Fix (in the code) |")
+    A("|---|---|---|")
+    A("| 2026-12-15 | Kaggle API returns 403 (not 404) when versioning a missing dataset | `store_update` falls back to `datasets create` on 403 |")
+    A("| 2026-12-15 | Unsplash Lite zip nests everything under a versioned dir | kernels glob `**/photos` recursively instead of hardcoding paths |")
+    A("| 2026-12-15 | The 'lite' zip is metadata-only — images live on the CDN | threaded CDN download stage with per-image retries |")
+    A("| 2026-12-15 | API-created datasets are PRIVATE by default | `make_public`: metadata download → `isPrivate:false` → `--update` (probe-verified 200) |")
+    A("| 2026-12-15 | Crop math inverted → distorted wallpapers, silent data loss on hi-res | cover-scale-then-crop; zero-kept raises loudly |")
+    A("| 2026-12-15 | peft >=0.16 refuses torchao 0.10 (Kaggle default) | kernels `pip uninstall torchao` before any peft import |")
+    A("| 2026-12-16 | Quota regex read the *used* column → deadlock after weekly reset | parse the *remaining* column; unknown quota defers |")
+    A("| 2026-12-16 | One transient API blip re-ran 4h GPU jobs | transport errors → `unknown` (keep polling); only exact status strings act |")
+    A("| 2026-12-16 | 700MB dataset upload exceeded 2h subprocess timeout | 4h upload timeout + resumable harvests (reuse fully-downloaded dirs) |")
+    A("| 2026-12-16 | Sequential account processing: one slow upload blocked everything | thread-parallel account threads + per-account state saves |")
+    A("")
+    A("## What each kernel does (read the .ipynb next to this README)")
+    A("")
+    A("| Kernel | What it does | Key technique |")
+    A("|---|---|---|")
+    A("| `pw-dataprep-*` | 25k Unsplash photos → 512×896 crops + BLIP captions | threaded CDN fetch (12 workers), cover-scale crop, batch-24 fp16 captioning |")
+    A("| `pw-lora-full-*` | self-prep + LoRA training in ONE 9h session | r64 LoRA on attention (fp32 adapter, fp16 base, autocast), global time budget, seeds 11/22/33 |")
+    A("| `pw-quant-*` | merge LoRA → ONNX → int4 | peft layer.merge(), torch.onnx.export (opset 14), MatMul4Bits with int8 fallback |")
+    A("| `pw-tflite-w` | winner → TFLite for Pixel/Mali GPUs | reads quant stats from the store, picks best CLIP, onnx2tf fp16 |")
+    A("| `pw-qnn-w` | winner → Snapdragon Hexagon NPU binary | Qualcomm AI Hub compile job, `qnn_context_binary`, per-SoC target |")
     A("")
     A("## Recent cycles")
     A("")

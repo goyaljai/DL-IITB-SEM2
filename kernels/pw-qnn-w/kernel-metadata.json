@@ -1,0 +1,19 @@
+{
+ "id": "jaigoyalbaiiiii/pw-qnn-w",
+ "title": "pw-qnn-w",
+ "code_file": "qnn.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": false,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "jaigoyalbaiiiii/pocketwall-store-b",
+  "jaigoyalbaiiiii/pocketwall-secrets-b",
+  "priyankabaiiiii/pocketwall-ckpt-a",
+  "jaigoyalbaiiiii/pocketwall-ckpt-b",
+  "kitanshhhh/pocketwall-ckpt-c"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
