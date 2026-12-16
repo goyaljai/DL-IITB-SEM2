@@ -49,11 +49,19 @@ def check(path, name):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def data_file(name):
+    path = ROOT / name
+    if not path.exists():
+        download([name])
+    return path
+
+
+def download(names):
     manifest = ROOT / "sha256.json"
     hashes = json.loads(manifest.read_text()) if manifest.exists() else {}
     failures = []
-    for name, url in sorted(FILES.items()):
+    for name in sorted(names):
+        url = FILES[name]
         path = ROOT / name
         try:
             if path.exists():
@@ -74,13 +82,18 @@ def main():
             if hashes.get(name, digest) != digest:
                 raise ValueError("Checksum mismatch")
             hashes[name] = digest
-            print("Verified", name)
         except (OSError, ValueError, csv.Error, KeyError) as error:
             failures.append(name)
             print(name, error, file=sys.stderr)
-    manifest.write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
+    content = json.dumps(hashes, indent=2, sort_keys=True) + "\n"
+    if not manifest.exists() or manifest.read_text() != content:
+        manifest.write_text(content)
     if failures:
-        raise SystemExit(f"{len(failures)} files unavailable")
+        raise RuntimeError(f"Missing dataset files: {failures}")
+
+
+def main():
+    download(FILES)
 
 
 if __name__ == "__main__":

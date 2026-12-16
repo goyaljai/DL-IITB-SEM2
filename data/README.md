@@ -1,6 +1,6 @@
 # Dataset sources
 
-Run `python3 download_data.py` from the repository root to download missing files and check the SHA-256 manifest. We use the original source files for the four training tasks and only the validation splits for the two evaluation probes. The notebook prepares the project splits and prompts separately in `data_cache/`. It reuses any existing processed cache.
+We verify local files against the SHA-256 manifest and download missing files into this directory. We use the original source files for the four training tasks and only the validation splits for the two evaluation probes. The notebook prepares the project splits and prompts separately in `data_cache/`. It reuses any existing processed cache.
 
 | Directory | Source and attribution | Source terms |
 |---|---|---|
