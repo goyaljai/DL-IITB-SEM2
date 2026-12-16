@@ -7,7 +7,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T06:28:39Z** (cycle 13).
+> **2026-12-16T06:38:39Z** (cycle 14).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -17,13 +17,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 13 | 2026-12-16T06:28:39Z |
+| P3_QUANT_EXPORT | 14 | 2026-12-16T06:38:39Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 13.46 h | pw-lora-full-a (poll) | kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382  Output file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl Downloading -- |
-| jaigoyalbaiiiii (B) | 15.59 h | pw-lora-full-b (poll) | ok |
-| kitanshhhh (C) | 13.7 h | pw-lora-full-c (poll) | ok |
+| priyankabaiiiii (A) | 13.29 h | pw-lora-full-a (poll) | kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382  Output file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl Downloading -- |
+| jaigoyalbaiiiii (B) | 15.42 h | pw-lora-full-b (poll) | ok |
+| kitanshhhh (C) | 13.53 h | pw-lora-full-c (poll) | ok |
 
 ## Pipeline
 
