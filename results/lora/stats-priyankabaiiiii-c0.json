@@ -1,0 +1,12 @@
+{
+  "account": "priyankabaiiiii",
+  "kind": "lora-full",
+  "steps": 20000,
+  "mean_loss": 0.16172831528230744,
+  "seed": 11,
+  "lr": 0.0001,
+  "pairs": 24996,
+  "downloaded": 24996,
+  "kept": 24996,
+  "dur_s": 18141
+}
