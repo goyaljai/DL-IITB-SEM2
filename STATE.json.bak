@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T15:50:00Z",
-  "cycle": 68,
+  "updated_at": "2026-12-16T16:00:11Z",
+  "cycle": 69,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -157,7 +157,7 @@
       "kernel": "pw-qnn-w",
       "phase": "P6_QNN_NPU",
       "when": "after-all:pw-quant",
-      "done": false
+      "done": true
     }
   ],
   "done_kernels": [
@@ -463,6 +463,11 @@
       "ts": "2026-12-16T15:49:50Z",
       "event": "harvest",
       "detail": "tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback"
+    },
+    {
+      "ts": "2026-12-16T16:00:11Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qnn-w"
     }
   ],
   "accounts": {
@@ -470,7 +475,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T15:49:59Z",
+      "quota_checked_at": "2026-12-16T16:00:00Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -479,20 +484,26 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": null,
+      "job": {
+        "kernel": "pw-qnn-w",
+        "phase": "P6_QNN_NPU",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-16T16:00:11Z"
+      },
       "quota_gpu_remaining": 13.86,
-      "quota_checked_at": "2026-12-16T15:50:00Z",
+      "quota_checked_at": "2026-12-16T16:00:00Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 13
+        "count": 14
       }
     },
     "kitanshhhh": {
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T15:49:59Z",
+      "quota_checked_at": "2026-12-16T16:00:00Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
