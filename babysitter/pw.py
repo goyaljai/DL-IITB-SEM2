@@ -33,7 +33,7 @@ ACCOUNTS = {
 GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
                   "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
-MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 12      # plausibility cap on kernel pushes
+MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 14      # plausibility cap on kernel pushes
 MAX_HARVEST_DIRS_PER_KERNEL = 2           # disk cap: prune old harvest dirs
 DRYRUN = os.environ.get("PW_DRYRUN") == "1"
 
