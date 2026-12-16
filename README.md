@@ -7,7 +7,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T17:40:06Z** (cycle 79).
+> **2026-12-16T17:50:08Z** (cycle 80).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -17,7 +17,7 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 79 | 2026-12-16T17:40:06Z |
+| P3_QUANT_EXPORT | 80 | 2026-12-16T17:50:08Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
@@ -171,7 +171,10 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 **The phone model = the 🏆 winner above** (`unet.int8.onnx`); the tflite-gpu
 variant of the same winner builds in P4 and lands as
-`pocketwall-artifact-winner-tflite`.
+`pocketwall-artifact-winner-tflite`; the Snapdragon NPU build compiles
+via Qualcomm AI Hub and lands as
+[`pocketwall-artifact-qnn`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-artifact-qnn)
+(precompiled-QNN-ONNX context binary + int8 ONNX source, Hexagon v75-class).
 
 ## Variant roadmap
 
