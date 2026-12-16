@@ -1,0 +1,12 @@
+{
+  "account": "jaigoyalbaiiiii",
+  "kind": "lora-full",
+  "steps": 20000,
+  "mean_loss": 0.15817596392248523,
+  "seed": 22,
+  "lr": 0.0001,
+  "pairs": 24996,
+  "downloaded": 24996,
+  "kept": 24996,
+  "dur_s": 17802
+}

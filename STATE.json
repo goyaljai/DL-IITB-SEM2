@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T07:38:43Z",
-  "cycle": 20,
+  "updated_at": "2026-12-16T07:51:07Z",
+  "cycle": 21,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -115,14 +115,14 @@
       "kernel": "pw-quant-b",
       "phase": "P3_QUANT_EXPORT",
       "when": "after:pw-lora-full-b",
-      "done": false
+      "done": true
     },
     {
       "account": "kitanshhhh",
       "kernel": "pw-quant-c",
       "phase": "P3_QUANT_EXPORT",
       "when": "after:pw-lora-full-c",
-      "done": false
+      "done": true
     },
     {
       "account": "priyankabaiiiii",
@@ -162,7 +162,9 @@
   ],
   "done_kernels": [
     "pw-toy",
-    "pw-dataprep-b"
+    "pw-dataprep-b",
+    "pw-lora-full-b",
+    "pw-lora-full-c"
   ],
   "artifacts": {
     "pw-toy": {
@@ -176,6 +178,22 @@
         "harvested_at": "2026-12-15T20:06:30Z",
         "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546",
         "dataset": "jaigoyalbaiiiii/pocketwall-data-b"
+      }
+    },
+    "pw-lora-full-b": {
+      "jaigoyalbaiiiii": {
+        "harvested_at": "2026-12-16T07:49:34Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-b-1797407323",
+        "checkpoint": "/root/pocketwall/models/jaigoyalbaiiiii-pw-lora-full-b.pt",
+        "dataset": "jaigoyalbaiiiii/pocketwall-ckpt-b"
+      }
+    },
+    "pw-lora-full-c": {
+      "kitanshhhh": {
+        "harvested_at": "2026-12-16T07:49:36Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-c-1797407323",
+        "checkpoint": "/root/pocketwall/models/kitanshhhh-pw-lora-full-c.pt",
+        "dataset": "kitanshhhh/pocketwall-ckpt-c"
       }
     }
   },
@@ -229,6 +247,16 @@
       "ts": "2026-12-15T17:56:07Z",
       "event": "dispatch",
       "detail": "kitanshhhh/pw-dataprep-c"
+    },
+    {
+      "ts": "2026-12-16T07:50:03Z",
+      "event": "harvest",
+      "detail": "lora jaigoyalbaiiiii chunk=None steps=20000"
+    },
+    {
+      "ts": "2026-12-16T07:51:07Z",
+      "event": "harvest",
+      "detail": "lora kitanshhhh chunk=None steps=20000"
     }
   ],
   "accounts": {
@@ -241,8 +269,8 @@
         "retries": 0,
         "dispatched_at": "manual-v3"
       },
-      "quota_gpu_remaining": 12.29,
-      "quota_checked_at": "2026-12-16T07:38:41Z",
+      "quota_gpu_remaining": 12.12,
+      "quota_checked_at": "2026-12-16T07:48:42Z",
       "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
       "dispatched_today": {
         "date": "2026-12-15",
@@ -252,14 +280,13 @@
     "jaigoyalbaiiiii": {
       "tag": "B",
       "job": {
-        "kernel": "pw-lora-full-b",
-        "phase": "P2_LORA_TUNE",
-        "action": "poll",
-        "retries": 0,
-        "dispatched_at": "manual-v3"
+        "kernel": "pw-quant-b",
+        "phase": "P3_QUANT_EXPORT",
+        "action": "dispatch",
+        "retries": 0
       },
-      "quota_gpu_remaining": 14.42,
-      "quota_checked_at": "2026-12-16T07:38:41Z",
+      "quota_gpu_remaining": 14.26,
+      "quota_checked_at": "2026-12-16T07:48:42Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
@@ -269,14 +296,13 @@
     "kitanshhhh": {
       "tag": "C",
       "job": {
-        "kernel": "pw-lora-full-c",
-        "phase": "P2_LORA_TUNE",
-        "action": "poll",
-        "retries": 0,
-        "dispatched_at": "manual-v3"
+        "kernel": "pw-quant-c",
+        "phase": "P3_QUANT_EXPORT",
+        "action": "dispatch",
+        "retries": 0
       },
       "quota_gpu_remaining": 12.53,
-      "quota_checked_at": "2026-12-16T07:38:41Z",
+      "quota_checked_at": "2026-12-16T07:48:42Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",

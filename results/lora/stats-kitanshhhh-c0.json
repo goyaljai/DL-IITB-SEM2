@@ -1,0 +1,12 @@
+{
+  "account": "kitanshhhh",
+  "kind": "lora-full",
+  "steps": 20000,
+  "mean_loss": 0.16214980739665624,
+  "seed": 33,
+  "lr": 0.0001,
+  "pairs": 24996,
+  "downloaded": 24996,
+  "kept": 24996,
+  "dur_s": 17232
+}

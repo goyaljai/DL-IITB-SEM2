@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T07:28:42Z",
-  "cycle": 19,
+  "updated_at": "2026-12-16T07:38:43Z",
+  "cycle": 20,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -241,8 +241,8 @@
         "retries": 0,
         "dispatched_at": "manual-v3"
       },
-      "quota_gpu_remaining": 12.46,
-      "quota_checked_at": "2026-12-16T07:28:40Z",
+      "quota_gpu_remaining": 12.29,
+      "quota_checked_at": "2026-12-16T07:38:41Z",
       "last_error": "kernels output failed: Downloading captions_shard0.jsonl to /root/pocketwall/harvest/pw-dataprep-a-1797382382\n\nOutput file downloaded to /root/pocketwall/harvest/pw-dataprep-a-1797382382/captions_shard0.jsonl\nDownloading --",
       "dispatched_today": {
         "date": "2026-12-15",
@@ -258,8 +258,8 @@
         "retries": 0,
         "dispatched_at": "manual-v3"
       },
-      "quota_gpu_remaining": 14.59,
-      "quota_checked_at": "2026-12-16T07:28:40Z",
+      "quota_gpu_remaining": 14.42,
+      "quota_checked_at": "2026-12-16T07:38:41Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
@@ -275,8 +275,8 @@
         "retries": 0,
         "dispatched_at": "manual-v3"
       },
-      "quota_gpu_remaining": 12.7,
-      "quota_checked_at": "2026-12-16T07:28:40Z",
+      "quota_gpu_remaining": 12.53,
+      "quota_checked_at": "2026-12-16T07:38:41Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-15",
