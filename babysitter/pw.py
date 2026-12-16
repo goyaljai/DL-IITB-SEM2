@@ -281,7 +281,6 @@ def harvest(acc, job, st):
         job["action"] = "done"
         hist(st, "harvest", f"DRYRUN {acc}/{job['kernel']}")
         return
-    outdir = HARVEST / f"{job['kernel']}-{int(time.time())}"
     reused = next(iter(outdir.rglob("stats.json")), None) is not None or \
         (outdir / "artifact.json").is_file()
     if not reused:
@@ -495,7 +494,7 @@ def process_account(acc, accst, st):
                 if when.startswith("after-all:"):
                     prefix = when.split("after-all:", 1)[1]
                     deps = [i2["kernel"] for i2 in st["plan"]
-                            if i2["kernel"].startswith(prefix) and i2["account"] == acc]
+                            if i2["kernel"].startswith(prefix)]
                     if not deps or not all(d in st["done_kernels"] for d in deps):
                         continue
                 elif not (when == "now" or when.startswith("after:") and \
