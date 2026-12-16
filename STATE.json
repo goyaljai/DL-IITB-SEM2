@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T11:56:36Z",
-  "cycle": 45,
+  "updated_at": "2026-12-16T12:06:37Z",
+  "cycle": 46,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -400,15 +400,9 @@
   "accounts": {
     "priyankabaiiiii": {
       "tag": "A",
-      "job": {
-        "kernel": "pw-quant-a",
-        "phase": "P3_QUANT_EXPORT",
-        "action": "idle",
-        "retries": 2,
-        "dispatched_at": "2026-12-16T09:28:59Z"
-      },
+      "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T11:56:36Z",
+      "quota_checked_at": "2026-12-16T12:06:36Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -417,15 +411,9 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-quant-b",
-        "phase": "P3_QUANT_EXPORT",
-        "action": "idle",
-        "retries": 2,
-        "dispatched_at": "2026-12-16T09:38:59Z"
-      },
+      "job": null,
       "quota_gpu_remaining": 14.05,
-      "quota_checked_at": "2026-12-16T11:56:35Z",
+      "quota_checked_at": "2026-12-16T12:06:36Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -434,15 +422,9 @@
     },
     "kitanshhhh": {
       "tag": "C",
-      "job": {
-        "kernel": "pw-quant-c",
-        "phase": "P3_QUANT_EXPORT",
-        "action": "idle",
-        "retries": 2,
-        "dispatched_at": "2026-12-16T09:38:58Z"
-      },
+      "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T11:56:36Z",
+      "quota_checked_at": "2026-12-16T12:06:37Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
