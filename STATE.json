@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T16:30:09Z",
-  "cycle": 72,
+  "updated_at": "2026-12-16T16:40:14Z",
+  "cycle": 73,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -473,6 +473,11 @@
       "ts": "2026-12-16T16:20:14Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qnn-w"
+    },
+    {
+      "ts": "2026-12-16T16:40:14Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qnn-w"
     }
   ],
   "accounts": {
@@ -480,7 +485,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-16T16:30:08Z",
+      "quota_checked_at": "2026-12-16T16:40:05Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -492,23 +497,23 @@
       "job": {
         "kernel": "pw-qnn-w",
         "phase": "P6_QNN_NPU",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 2,
-        "dispatched_at": "2026-12-16T16:20:14Z"
+        "dispatched_at": "2026-12-16T16:40:14Z"
       },
       "quota_gpu_remaining": 13.84,
-      "quota_checked_at": "2026-12-16T16:30:06Z",
+      "quota_checked_at": "2026-12-16T16:40:05Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
-        "count": 15
+        "count": 16
       }
     },
     "kitanshhhh": {
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-16T16:30:05Z",
+      "quota_checked_at": "2026-12-16T16:40:05Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
