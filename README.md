@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-16T12:26:39Z** (cycle 48).
+> **2026-12-16T12:36:46Z** (cycle 49).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 48 | 2026-12-16T12:26:39Z |
+| P3_QUANT_EXPORT | 49 | 2026-12-16T12:36:46Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 14.05 h | pw-tflite-w (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 14.05 h | pw-tflite-w (poll) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T12:36 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T12:16 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T10:06 | harvest | quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB |
 | 2026-12-16T10:04 | harvest | quant kitanshhhh clip=0.2057 artifact=1157MB |
@@ -110,6 +111,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-16T12:36:46Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T12:16:47Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T10:06:16Z | harvest | quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB |
 | 2026-12-16T10:04:55Z | harvest | quant kitanshhhh clip=0.2057 artifact=1157MB |
@@ -121,7 +123,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T09:18:57Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
 | 2026-12-16T09:08:55Z | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T08:58:58Z | dispatch | jaigoyalbaiiiii/pw-quant-b |
-| 2026-12-16T08:58:56Z | dispatch | kitanshhhh/pw-quant-c |
 
 ## Artifacts
 
