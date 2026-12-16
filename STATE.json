@@ -135,6 +135,20 @@
       "phase": "P2_LORA_TUNE",
       "when": "now",
       "done": true
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-tflite-w",
+      "phase": "P4_TFLITE_WINNER",
+      "when": "after-all:pw-quant",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-qnn-w",
+      "phase": "P6_QNN_NPU",
+      "when": "after-all:pw-quant",
+      "done": false
     }
   ],
   "done_kernels": [
