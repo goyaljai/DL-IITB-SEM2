@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-16T00:54:51Z",
   "cycle": 10,
-  "phase": "P2_LORA_TUNE",
+  "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
       "account": "priyankabaiiiii",
@@ -92,6 +92,27 @@
       "kernel": "pw-lora-c-c3",
       "phase": "P2_LORA_TUNE",
       "when": "after:pw-lora-c-c2",
+      "done": false
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-quant-a",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-a",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-quant-b",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-b",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-quant-c",
+      "phase": "P3_QUANT_EXPORT",
+      "when": "after:pw-lora-full-c",
       "done": false
     }
   ],
