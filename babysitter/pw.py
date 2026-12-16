@@ -326,13 +326,14 @@ def harvest(acc, job, st):
             shutil.copy(p, g / f"lora-{acc}-c{stats.get('chunk', 0)}.png")
         state_dir = next(iter(outdir.rglob("lora-state")), None)
         if state_dir and any(state_dir.iterdir()):
-            tag = ACCOUNTS[acc]["tag"]
-            updir = STORES / f"ckpt-{tag}"
-            if updir.exists():
-                shutil.rmtree(updir)
-            shutil.copytree(state_dir, updir)
-            bump_dataset(acc, f"pocketwall-ckpt-{tag}", updir)
-            st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-ckpt-{tag}"
+            # keep checkpoints on the VPS only: the durable copy is the kernel
+            # output on Kaggle; a dataset upload would re-push ~600MB x3 that
+            # nothing consumes (chunk-resume is superseded by the full runs)
+            models = HOME / "pocketwall" / "models"
+            models.mkdir(parents=True, exist_ok=True)
+            shutil.copy(state_dir / "lora_state.pt",
+                        models / f"{acc}-{job['kernel']}.pt")
+            st["artifacts"][job["kernel"]][acc]["checkpoint"] = str(models / f"{acc}-{job['kernel']}.pt")
         hist(st, "harvest", f"lora {acc} chunk={stats.get('chunk')} steps={stats.get('steps')}")
         job["action"] = "done"
         return
