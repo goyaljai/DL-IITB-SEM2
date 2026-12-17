@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-17T05:31:04Z** (cycle 151).
+> **2026-12-17T05:41:13Z** (cycle 152).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 151 | 2026-12-17T05:31:04Z |
+| P3_QUANT_EXPORT | 152 | 2026-12-17T05:41:13Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 9.19 h | pw-qlora-a (dispatch) | ok |
-| jaigoyalbaiiiii (B) | 10.99 h | pw-qlora-b (dispatch) | ok |
-| kitanshhhh (C) | 9.67 h | pw-qlora-c (poll) | ok |
+| priyankabaiiiii (A) | 9.19 h | pw-qlora-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 10.99 h | pw-qlora-b (poll) | ok |
+| kitanshhhh (C) | 9.5 h | pw-qlora-c (poll) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,8 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T05:41 | dispatch | priyankabaiiiii/pw-qlora-a |
+| 2026-12-17T05:41 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T05:01 | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T04:51 | dispatch | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T04:51 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
@@ -81,8 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-16T16:00 | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-16T15:49 | harvest | tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback |
 | 2026-12-16T15:16 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T14:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T14:36 | fail | jaigoyalbaiiiii/pw-tflite-w |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,8 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T05:41:13Z | dispatch | priyankabaiiiii/pw-qlora-a |
+| 2026-12-17T05:41:12Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T05:01:07Z | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T04:51:06Z | dispatch | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T04:51:06Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
@@ -126,8 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-17T04:40:59Z | requeue | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T04:40:59Z | fail | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T04:01:05Z | dispatch | kitanshhhh/pw-qlora-c |
-| 2026-12-17T04:01:05Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T03:51:04Z | dispatch | priyankabaiiiii/pw-qlora-a |
 
 ## Artifacts
 
