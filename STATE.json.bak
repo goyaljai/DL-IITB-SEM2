@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T18:09:26Z",
-  "cycle": 231,
+  "updated_at": "2026-12-17T18:10:21Z",
+  "cycle": 232,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -778,6 +778,21 @@
       "ts": "2026-12-17T17:23:26Z",
       "event": "dispatch",
       "detail": "kitanshhhh/pw-qlora-c"
+    },
+    {
+      "ts": "2026-12-17T18:10:20Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-qlora-c"
+    },
+    {
+      "ts": "2026-12-17T18:10:20Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-qlora-a"
+    },
+    {
+      "ts": "2026-12-17T18:10:21Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qlora-b"
     }
   ],
   "accounts": {
@@ -786,17 +801,17 @@
       "job": {
         "kernel": "pw-qlora-a",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 2,
         "last_error": "deferred: quota 5.69",
-        "dispatched_at": "2026-12-17T17:23:23Z"
+        "dispatched_at": "2026-12-17T18:10:20Z"
       },
       "quota_gpu_remaining": 5.02,
-      "quota_checked_at": "2026-12-17T18:09:24Z",
+      "quota_checked_at": "2026-12-17T18:10:09Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 8
+        "count": 9
       }
     },
     "jaigoyalbaiiiii": {
@@ -804,17 +819,17 @@
       "job": {
         "kernel": "pw-qlora-b",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
         "last_error": "deferred: quota 5.34",
-        "dispatched_at": "2026-12-17T17:23:24Z"
+        "dispatched_at": "2026-12-17T18:10:21Z"
       },
       "quota_gpu_remaining": 4.66,
-      "quota_checked_at": "2026-12-17T18:09:24Z",
+      "quota_checked_at": "2026-12-17T18:10:10Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 19
+        "count": 20
       }
     },
     "kitanshhhh": {
@@ -822,17 +837,17 @@
       "job": {
         "kernel": "pw-qlora-c",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 2,
         "last_error": "deferred: quota 6.12",
-        "dispatched_at": "2026-12-17T17:23:26Z"
+        "dispatched_at": "2026-12-17T18:10:20Z"
       },
       "quota_gpu_remaining": 5.47,
-      "quota_checked_at": "2026-12-17T18:09:24Z",
+      "quota_checked_at": "2026-12-17T18:10:10Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 8
+        "count": 9
       }
     }
   }
