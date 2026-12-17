@@ -9,7 +9,7 @@
  "enable_internet": true,
  "dataset_sources": [
   "kitanshhhh/pocketwall-store-c",
-  "priyankabaiiiii/pocketwall-data-a",
+  "kitanshhhh/pocketwall-data-c",
   "kitanshhhh/pocketwall-ckpt-c"
  ],
  "competition_sources": [],
