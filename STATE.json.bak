@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T02:51:00Z",
-  "cycle": 135,
+  "updated_at": "2026-12-17T03:00:59Z",
+  "cycle": 136,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -603,6 +603,11 @@
       "ts": "2026-12-17T02:51:00Z",
       "event": "dispatch",
       "detail": "priyankabaiiiii/pw-qlora-a"
+    },
+    {
+      "ts": "2026-12-17T03:00:59Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qlora-b"
     }
   ],
   "accounts": {
@@ -615,8 +620,8 @@
         "retries": 1,
         "dispatched_at": "2026-12-17T02:51:00Z"
       },
-      "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-17T02:50:49Z",
+      "quota_gpu_remaining": 11.67,
+      "quota_checked_at": "2026-12-17T03:00:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -628,16 +633,16 @@
       "job": {
         "kernel": "pw-qlora-b",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-17T02:40:58Z"
+        "dispatched_at": "2026-12-17T03:00:59Z"
       },
       "quota_gpu_remaining": 13.76,
-      "quota_checked_at": "2026-12-17T02:50:48Z",
+      "quota_checked_at": "2026-12-17T03:00:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 10
+        "count": 11
       }
     },
     "kitanshhhh": {
@@ -649,8 +654,8 @@
         "retries": 1,
         "dispatched_at": "2026-12-17T02:51:00Z"
       },
-      "quota_gpu_remaining": 12.29,
-      "quota_checked_at": "2026-12-17T02:50:50Z",
+      "quota_gpu_remaining": 12.13,
+      "quota_checked_at": "2026-12-17T03:00:50Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
