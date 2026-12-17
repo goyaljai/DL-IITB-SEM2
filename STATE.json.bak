@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T17:01:54Z",
-  "cycle": 223,
+  "updated_at": "2026-12-17T17:11:56Z",
+  "cycle": 224,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -181,7 +181,7 @@
       "kernel": "pw-qlora-b",
       "phase": "R2_QLORA",
       "when": "now",
-      "done": true,
+      "done": false,
       "seed": 66
     }
   ],
@@ -753,6 +753,16 @@
       "ts": "2026-12-17T15:18:49Z",
       "event": "dispatch",
       "detail": "kitanshhhh/pw-qlora-c"
+    },
+    {
+      "ts": "2026-12-17T17:11:56Z",
+      "event": "fail",
+      "detail": "jaigoyalbaiiiii/pw-qlora-b"
+    },
+    {
+      "ts": "2026-12-17T17:11:56Z",
+      "event": "requeue",
+      "detail": "jaigoyalbaiiiii/pw-qlora-b"
     }
   ],
   "accounts": {
@@ -761,13 +771,13 @@
       "job": {
         "kernel": "pw-qlora-a",
         "phase": "R2_QLORA",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "last_error": "deferred: quota 7.5",
         "dispatched_at": "2026-12-17T15:18:48Z"
       },
-      "quota_gpu_remaining": 5.78,
-      "quota_checked_at": "2026-12-17T17:01:51Z",
+      "quota_gpu_remaining": 5.69,
+      "quota_checked_at": "2026-12-17T17:11:52Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -776,17 +786,10 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-qlora-b",
-        "phase": "R2_QLORA",
-        "action": "poll",
-        "retries": 2,
-        "dispatched_at": "2026-12-17T15:18:46Z",
-        "last_error": "deferred: quota 7.11"
-      },
-      "quota_gpu_remaining": 5.39,
-      "quota_checked_at": "2026-12-17T17:01:52Z",
-      "last_error": null,
+      "job": null,
+      "quota_gpu_remaining": 5.34,
+      "quota_checked_at": "2026-12-17T17:11:54Z",
+      "last_error": "kernel failed after 2 retries",
       "dispatched_today": {
         "date": "2026-12-17",
         "count": 18
@@ -799,11 +802,11 @@
         "phase": "R2_QLORA",
         "action": "dispatch",
         "retries": 1,
-        "last_error": "deferred: quota 7.79",
+        "last_error": "deferred: quota 6.12",
         "dispatched_at": "2026-12-17T15:18:49Z"
       },
       "quota_gpu_remaining": 6.12,
-      "quota_checked_at": "2026-12-17T17:01:51Z",
+      "quota_checked_at": "2026-12-17T17:11:52Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
