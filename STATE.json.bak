@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T02:27:22Z",
- "cycle": 132,
+ "updated_at": "2026-12-17T02:30:58Z",
+ "cycle": 133,
  "phase": "P3_QUANT_EXPORT",
  "plan": [
   {
@@ -157,7 +157,8 @@
    "kernel": "pw-qnn-w",
    "phase": "P6_QNN_NPU",
    "when": "after-all:pw-quant",
-   "done": true
+   "done": true,
+   "note": "superseded by VPS-side AI Hub chain (artifact published)"
   },
   {
    "account": "priyankabaiiiii",
@@ -174,6 +175,14 @@
    "when": "now",
    "done": true,
    "seed": 55
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-qlora-b",
+   "phase": "R2_QLORA",
+   "when": "now",
+   "done": true,
+   "seed": 66
   }
  ],
  "done_kernels": [
@@ -564,6 +573,21 @@
    "ts": "2026-12-17T02:20:57Z",
    "event": "dispatch",
    "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T02:30:56Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-qlora-a"
+  },
+  {
+   "ts": "2026-12-17T02:30:57Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-qlora-c"
+  },
+  {
+   "ts": "2026-12-17T02:30:58Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
   }
  ],
  "accounts": {
@@ -572,32 +596,32 @@
    "job": {
     "kernel": "pw-qlora-a",
     "phase": "R2_QLORA",
-    "action": "dispatch",
-    "retries": 0
+    "action": "poll",
+    "retries": 0,
+    "dispatched_at": "2026-12-17T02:30:56Z"
    },
    "quota_gpu_remaining": 11.84,
-   "quota_checked_at": "2026-12-17T02:27:22Z",
+   "quota_checked_at": "2026-12-17T02:30:47Z",
    "last_error": null,
    "dispatched_today": {
-    "date": "2026-12-16",
-    "count": 5
+    "date": "2026-12-17",
+    "count": 1
    }
   },
   "jaigoyalbaiiiii": {
    "tag": "B",
    "job": {
-    "kernel": "pw-qnn-w",
-    "phase": "P6_QNN_NPU",
+    "kernel": "pw-qlora-b",
+    "phase": "R2_QLORA",
     "action": "dispatch",
-    "retries": 2,
-    "dispatched_at": "2026-12-17T02:20:57Z"
+    "retries": 0
    },
    "quota_gpu_remaining": 13.77,
-   "quota_checked_at": "2026-12-17T02:27:21Z",
+   "quota_checked_at": "2026-12-17T02:30:47Z",
    "last_error": null,
    "dispatched_today": {
     "date": "2026-12-17",
-    "count": 8
+    "count": 9
    }
   },
   "kitanshhhh": {
@@ -605,15 +629,16 @@
    "job": {
     "kernel": "pw-qlora-c",
     "phase": "R2_QLORA",
-    "action": "dispatch",
-    "retries": 0
+    "action": "poll",
+    "retries": 0,
+    "dispatched_at": "2026-12-17T02:30:57Z"
    },
    "quota_gpu_remaining": 12.3,
-   "quota_checked_at": "2026-12-17T02:27:21Z",
+   "quota_checked_at": "2026-12-17T02:30:47Z",
    "last_error": null,
    "dispatched_today": {
-    "date": "2026-12-16",
-    "count": 6
+    "date": "2026-12-17",
+    "count": 1
    }
   }
  }
