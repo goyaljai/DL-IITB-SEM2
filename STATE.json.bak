@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T20:32:07Z",
-  "cycle": 247,
+  "updated_at": "2026-12-17T20:50:36Z",
+  "cycle": 248,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -194,7 +194,8 @@
     "pw-quant-a",
     "pw-quant-c",
     "pw-quant-b",
-    "pw-tflite-w"
+    "pw-tflite-w",
+    "pw-qlora-a"
   ],
   "artifacts": {
     "pw-toy": {
@@ -260,6 +261,14 @@
         "harvested_at": "2026-12-16T15:49:20Z",
         "harvest_dir": "/root/pocketwall/harvest/pw-tflite-w-1797435412",
         "dataset": "pocketwall-artifact-winner-tflite"
+      }
+    },
+    "pw-qlora-a": {
+      "priyankabaiiiii": {
+        "harvested_at": "2026-12-17T20:46:37Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-qlora-a-1797540126",
+        "dataset": "priyankabaiiiii/pocketwall-r2-ckpt-a",
+        "artifact": "priyankabaiiiii/pocketwall-r2-artifact-a"
       }
     }
   },
@@ -793,6 +802,11 @@
       "ts": "2026-12-17T18:10:21Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qlora-b"
+    },
+    {
+      "ts": "2026-12-17T20:50:36Z",
+      "event": "harvest",
+      "detail": "qlora priyankabaiiiii steps=5000 clip=0.2279"
     }
   ],
   "accounts": {
@@ -801,13 +815,13 @@
       "job": {
         "kernel": "pw-qlora-a",
         "phase": "R2_QLORA",
-        "action": "poll",
+        "action": "idle",
         "retries": 2,
         "last_error": "deferred: quota 5.69",
         "dispatched_at": "2026-12-17T18:10:20Z"
       },
-      "quota_gpu_remaining": 2.66,
-      "quota_checked_at": "2026-12-17T20:32:04Z",
+      "quota_gpu_remaining": 2.52,
+      "quota_checked_at": "2026-12-17T20:42:04Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -824,8 +838,8 @@
         "last_error": "deferred: quota 5.34",
         "dispatched_at": "2026-12-17T18:10:21Z"
       },
-      "quota_gpu_remaining": 2.3,
-      "quota_checked_at": "2026-12-17T20:32:05Z",
+      "quota_gpu_remaining": 2.13,
+      "quota_checked_at": "2026-12-17T20:42:04Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -842,8 +856,8 @@
         "last_error": "deferred: quota 6.12",
         "dispatched_at": "2026-12-17T18:10:20Z"
       },
-      "quota_gpu_remaining": 3.1,
-      "quota_checked_at": "2026-12-17T20:32:04Z",
+      "quota_gpu_remaining": 2.94,
+      "quota_checked_at": "2026-12-17T20:42:04Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
