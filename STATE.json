@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T02:40:58Z",
-  "cycle": 134,
+  "updated_at": "2026-12-17T02:51:00Z",
+  "cycle": 135,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -593,6 +593,16 @@
       "ts": "2026-12-17T02:40:58Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qlora-b"
+    },
+    {
+      "ts": "2026-12-17T02:51:00Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-qlora-c"
+    },
+    {
+      "ts": "2026-12-17T02:51:00Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-qlora-a"
     }
   ],
   "accounts": {
@@ -601,16 +611,16 @@
       "job": {
         "kernel": "pw-qlora-a",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-17T02:30:56Z"
+        "dispatched_at": "2026-12-17T02:51:00Z"
       },
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-17T02:40:48Z",
+      "quota_checked_at": "2026-12-17T02:50:49Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 1
+        "count": 2
       }
     },
     "jaigoyalbaiiiii": {
@@ -618,12 +628,12 @@
       "job": {
         "kernel": "pw-qlora-b",
         "phase": "R2_QLORA",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-17T02:40:58Z"
       },
       "quota_gpu_remaining": 13.76,
-      "quota_checked_at": "2026-12-17T02:40:48Z",
+      "quota_checked_at": "2026-12-17T02:50:48Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -635,16 +645,16 @@
       "job": {
         "kernel": "pw-qlora-c",
         "phase": "R2_QLORA",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-17T02:30:57Z"
+        "dispatched_at": "2026-12-17T02:51:00Z"
       },
       "quota_gpu_remaining": 12.29,
-      "quota_checked_at": "2026-12-17T02:40:48Z",
+      "quota_checked_at": "2026-12-17T02:50:50Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 1
+        "count": 2
       }
     }
   }
