@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T02:20:57Z",
-  "cycle": 131,
+  "updated_at": "2026-12-17T02:30:58Z",
+  "cycle": 133,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -158,6 +158,22 @@
       "phase": "P6_QNN_NPU",
       "when": "after-all:pw-quant",
       "done": true
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-qlora-a",
+      "phase": "R2_QLORA",
+      "when": "now",
+      "done": true,
+      "seed": 44
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-qlora-c",
+      "phase": "R2_QLORA",
+      "when": "now",
+      "done": true,
+      "seed": 55
     }
   ],
   "done_kernels": [
@@ -548,18 +564,39 @@
       "ts": "2026-12-17T02:20:57Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qnn-w"
+    },
+    {
+      "ts": "2026-12-17T02:30:56Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-qlora-a"
+    },
+    {
+      "ts": "2026-12-17T02:30:57Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-qlora-c"
+    },
+    {
+      "ts": "2026-12-17T02:30:58Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qnn-w"
     }
   ],
   "accounts": {
     "priyankabaiiiii": {
       "tag": "A",
-      "job": null,
+      "job": {
+        "kernel": "pw-qlora-a",
+        "phase": "R2_QLORA",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-17T02:30:56Z"
+      },
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-17T02:20:46Z",
+      "quota_checked_at": "2026-12-17T02:30:47Z",
       "last_error": null,
       "dispatched_today": {
-        "date": "2026-12-16",
-        "count": 5
+        "date": "2026-12-17",
+        "count": 1
       }
     },
     "jaigoyalbaiiiii": {
@@ -568,26 +605,32 @@
         "kernel": "pw-qnn-w",
         "phase": "P6_QNN_NPU",
         "action": "poll",
-        "retries": 1,
-        "dispatched_at": "2026-12-17T02:20:57Z"
+        "retries": 2,
+        "dispatched_at": "2026-12-17T02:30:58Z"
       },
-      "quota_gpu_remaining": 13.78,
-      "quota_checked_at": "2026-12-17T02:20:47Z",
+      "quota_gpu_remaining": 13.77,
+      "quota_checked_at": "2026-12-17T02:30:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
-        "count": 8
+        "count": 9
       }
     },
     "kitanshhhh": {
       "tag": "C",
-      "job": null,
+      "job": {
+        "kernel": "pw-qlora-c",
+        "phase": "R2_QLORA",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-17T02:30:57Z"
+      },
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-17T02:20:46Z",
+      "quota_checked_at": "2026-12-17T02:30:47Z",
       "last_error": null,
       "dispatched_today": {
-        "date": "2026-12-16",
-        "count": 6
+        "date": "2026-12-17",
+        "count": 1
       }
     }
   }

@@ -1,589 +1,620 @@
 {
-  "updated_at": "2026-12-17T02:10:47Z",
-  "cycle": 130,
-  "phase": "P3_QUANT_EXPORT",
-  "plan": [
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-toy",
-      "phase": "P0_LOOP_VALIDATION",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-dataprep-a",
-      "phase": "P1_DATA_PREP",
-      "when": "after:pw-toy",
-      "done": true
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-dataprep-b",
-      "phase": "P1_DATA_PREP",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-dataprep-c",
-      "phase": "P1_DATA_PREP",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-lora-a-c1",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-dataprep-a",
-      "done": true,
-      "superseded_by": "pw-lora-full-a"
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-lora-a-c2",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-a-c1",
-      "done": true,
-      "superseded_by": "pw-lora-full-a"
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-lora-a-c3",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-a-c2",
-      "done": true,
-      "superseded_by": "pw-lora-full-a"
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-lora-b-c1",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-dataprep-b",
-      "done": true,
-      "superseded_by": "pw-lora-full-b"
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-lora-b-c2",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-b-c1",
-      "done": true,
-      "superseded_by": "pw-lora-full-b"
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-lora-b-c3",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-b-c2",
-      "done": true,
-      "superseded_by": "pw-lora-full-b"
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-lora-c-c1",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-dataprep-c",
-      "done": true,
-      "superseded_by": "pw-lora-full-c"
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-lora-c-c2",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-c-c1",
-      "done": true,
-      "superseded_by": "pw-lora-full-c"
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-lora-c-c3",
-      "phase": "P2_LORA_TUNE",
-      "when": "after:pw-lora-c-c2",
-      "done": true,
-      "superseded_by": "pw-lora-full-c"
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-quant-a",
-      "phase": "P3_QUANT_EXPORT",
-      "when": "after:pw-lora-full-a",
-      "done": true
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-quant-b",
-      "phase": "P3_QUANT_EXPORT",
-      "when": "after:pw-lora-full-b",
-      "done": true
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-quant-c",
-      "phase": "P3_QUANT_EXPORT",
-      "when": "after:pw-lora-full-c",
-      "done": true
-    },
-    {
-      "account": "priyankabaiiiii",
-      "kernel": "pw-lora-full-a",
-      "phase": "P2_LORA_TUNE",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-lora-full-b",
-      "phase": "P2_LORA_TUNE",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "kitanshhhh",
-      "kernel": "pw-lora-full-c",
-      "phase": "P2_LORA_TUNE",
-      "when": "now",
-      "done": true
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-tflite-w",
-      "phase": "P4_TFLITE_WINNER",
-      "when": "after-all:pw-quant",
-      "done": true
-    },
-    {
-      "account": "jaigoyalbaiiiii",
-      "kernel": "pw-qnn-w",
-      "phase": "P6_QNN_NPU",
-      "when": "after-all:pw-quant",
-      "done": true
-    }
-  ],
-  "done_kernels": [
-    "pw-toy",
-    "pw-dataprep-b",
-    "pw-lora-full-b",
-    "pw-lora-full-c",
-    "pw-lora-full-a",
-    "pw-quant-a",
-    "pw-quant-c",
-    "pw-quant-b",
-    "pw-tflite-w"
-  ],
-  "artifacts": {
-    "pw-toy": {
-      "priyankabaiiiii": {
-        "harvested_at": "2026-12-15T17:41:24Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-toy-1797356482"
-      }
-    },
-    "pw-dataprep-b": {
-      "jaigoyalbaiiiii": {
-        "harvested_at": "2026-12-15T20:06:30Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546",
-        "dataset": "jaigoyalbaiiiii/pocketwall-data-b"
-      }
-    },
-    "pw-lora-full-b": {
-      "jaigoyalbaiiiii": {
-        "harvested_at": "2026-12-16T07:49:34Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-b-1797407323",
-        "checkpoint": "/root/pocketwall/models/jaigoyalbaiiiii-pw-lora-full-b.pt",
-        "dataset": "jaigoyalbaiiiii/pocketwall-ckpt-b"
-      }
-    },
-    "pw-lora-full-c": {
-      "kitanshhhh": {
-        "harvested_at": "2026-12-16T07:49:36Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-c-1797407323",
-        "checkpoint": "/root/pocketwall/models/kitanshhhh-pw-lora-full-c.pt",
-        "dataset": "kitanshhhh/pocketwall-ckpt-c"
-      }
-    },
-    "pw-lora-full-a": {
-      "priyankabaiiiii": {
-        "harvested_at": "2026-12-16T07:59:38Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-a-1797407923",
-        "checkpoint": "/root/pocketwall/models/priyankabaiiiii-pw-lora-full-a.pt",
-        "dataset": "priyankabaiiiii/pocketwall-ckpt-a"
-      }
-    },
-    "pw-quant-a": {
-      "priyankabaiiiii": {
-        "harvested_at": "2026-12-16T09:46:12Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-quant-a-1797413932",
-        "dataset": "priyankabaiiiii/pocketwall-artifact-a"
-      }
-    },
-    "pw-quant-b": {
-      "jaigoyalbaiiiii": {
-        "harvested_at": "2026-12-16T09:59:52Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-quant-b-1797414759",
-        "dataset": "jaigoyalbaiiiii/pocketwall-artifact-b"
-      }
-    },
-    "pw-quant-c": {
-      "kitanshhhh": {
-        "harvested_at": "2026-12-16T10:00:08Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-quant-c-1797414761",
-        "dataset": "kitanshhhh/pocketwall-artifact-c"
-      }
-    },
-    "pw-tflite-w": {
-      "jaigoyalbaiiiii": {
-        "harvested_at": "2026-12-16T15:49:20Z",
-        "harvest_dir": "/root/pocketwall/harvest/pw-tflite-w-1797435412",
-        "dataset": "pocketwall-artifact-winner-tflite"
-      }
-    }
+ "updated_at": "2026-12-17T02:27:22Z",
+ "cycle": 132,
+ "phase": "P3_QUANT_EXPORT",
+ "plan": [
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-toy",
+   "phase": "P0_LOOP_VALIDATION",
+   "when": "now",
+   "done": true
   },
-  "history": [
-    {
-      "ts": "2026-12-15T17:31:34Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-toy"
-    },
-    {
-      "ts": "2026-12-15T17:31:50Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-dataprep-b"
-    },
-    {
-      "ts": "2026-12-15T17:32:06Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-dataprep-c"
-    },
-    {
-      "ts": "2026-12-15T17:41:24Z",
-      "event": "harvest",
-      "detail": "toy priyankabaiiiii ok=True"
-    },
-    {
-      "ts": "2026-12-15T17:51:26Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-dataprep-a"
-    },
-    {
-      "ts": "2026-12-15T17:51:36Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-dataprep-b"
-    },
-    {
-      "ts": "2026-12-15T17:51:43Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-dataprep-c"
-    },
-    {
-      "ts": "2026-12-15T17:55:51Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-dataprep-a"
-    },
-    {
-      "ts": "2026-12-15T17:55:58Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-dataprep-b"
-    },
-    {
-      "ts": "2026-12-15T17:56:07Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-dataprep-c"
-    },
-    {
-      "ts": "2026-12-16T07:50:03Z",
-      "event": "harvest",
-      "detail": "lora jaigoyalbaiiiii chunk=None steps=20000"
-    },
-    {
-      "ts": "2026-12-16T07:51:07Z",
-      "event": "harvest",
-      "detail": "lora kitanshhhh chunk=None steps=20000"
-    },
-    {
-      "ts": "2026-12-16T07:58:50Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T07:58:52Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T08:01:05Z",
-      "event": "harvest",
-      "detail": "lora priyankabaiiiii chunk=None steps=20000"
-    },
-    {
-      "ts": "2026-12-16T08:08:52Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-quant-a"
-    },
-    {
-      "ts": "2026-12-16T08:18:53Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T08:18:53Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T08:28:53Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-quant-a"
-    },
-    {
-      "ts": "2026-12-16T08:38:53Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T08:38:54Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T08:48:56Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-quant-a"
-    },
-    {
-      "ts": "2026-12-16T08:58:56Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T08:58:58Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T09:08:55Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-quant-a"
-    },
-    {
-      "ts": "2026-12-16T09:18:57Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T09:18:58Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T09:28:59Z",
-      "event": "dispatch",
-      "detail": "priyankabaiiiii/pw-quant-a"
-    },
-    {
-      "ts": "2026-12-16T09:38:58Z",
-      "event": "dispatch",
-      "detail": "kitanshhhh/pw-quant-c"
-    },
-    {
-      "ts": "2026-12-16T09:38:59Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-quant-b"
-    },
-    {
-      "ts": "2026-12-16T09:52:29Z",
-      "event": "harvest",
-      "detail": "quant priyankabaiiiii clip=0.2051 artifact=1157MB"
-    },
-    {
-      "ts": "2026-12-16T10:04:55Z",
-      "event": "harvest",
-      "detail": "quant kitanshhhh clip=0.2057 artifact=1157MB"
-    },
-    {
-      "ts": "2026-12-16T10:06:16Z",
-      "event": "harvest",
-      "detail": "quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB"
-    },
-    {
-      "ts": "2026-12-16T12:16:47Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T12:36:46Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T13:26:49Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T13:36:42Z",
-      "event": "fail",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T13:36:42Z",
-      "event": "requeue",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T13:46:54Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T14:06:52Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T14:26:56Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T14:36:48Z",
-      "event": "fail",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T14:36:48Z",
-      "event": "requeue",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T15:16:58Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-tflite-w"
-    },
-    {
-      "ts": "2026-12-16T15:49:50Z",
-      "event": "harvest",
-      "detail": "tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback"
-    },
-    {
-      "ts": "2026-12-16T16:00:11Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-16T16:20:14Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-16T16:40:14Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-16T16:50:07Z",
-      "event": "fail",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-16T16:50:07Z",
-      "event": "requeue",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T00:00:46Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T00:20:46Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T00:40:48Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T00:50:40Z",
-      "event": "fail",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T00:50:40Z",
-      "event": "requeue",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T01:00:50Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T01:20:50Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T01:40:51Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T01:50:44Z",
-      "event": "fail",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T01:50:44Z",
-      "event": "requeue",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    },
-    {
-      "ts": "2026-12-17T02:00:56Z",
-      "event": "dispatch",
-      "detail": "jaigoyalbaiiiii/pw-qnn-w"
-    }
-  ],
-  "accounts": {
-    "priyankabaiiiii": {
-      "tag": "A",
-      "job": null,
-      "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-17T02:10:46Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-16",
-        "count": 5
-      }
-    },
-    "jaigoyalbaiiiii": {
-      "tag": "B",
-      "job": {
-        "kernel": "pw-qnn-w",
-        "phase": "P6_QNN_NPU",
-        "action": "dispatch",
-        "retries": 1,
-        "dispatched_at": "2026-12-17T02:00:56Z"
-      },
-      "quota_gpu_remaining": 13.78,
-      "quota_checked_at": "2026-12-17T02:10:46Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-17",
-        "count": 7
-      }
-    },
-    "kitanshhhh": {
-      "tag": "C",
-      "job": null,
-      "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-17T02:10:46Z",
-      "last_error": null,
-      "dispatched_today": {
-        "date": "2026-12-16",
-        "count": 6
-      }
-    }
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-dataprep-a",
+   "phase": "P1_DATA_PREP",
+   "when": "after:pw-toy",
+   "done": true
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-dataprep-b",
+   "phase": "P1_DATA_PREP",
+   "when": "now",
+   "done": true
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-dataprep-c",
+   "phase": "P1_DATA_PREP",
+   "when": "now",
+   "done": true
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-lora-a-c1",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-dataprep-a",
+   "done": true,
+   "superseded_by": "pw-lora-full-a"
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-lora-a-c2",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-a-c1",
+   "done": true,
+   "superseded_by": "pw-lora-full-a"
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-lora-a-c3",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-a-c2",
+   "done": true,
+   "superseded_by": "pw-lora-full-a"
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-lora-b-c1",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-dataprep-b",
+   "done": true,
+   "superseded_by": "pw-lora-full-b"
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-lora-b-c2",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-b-c1",
+   "done": true,
+   "superseded_by": "pw-lora-full-b"
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-lora-b-c3",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-b-c2",
+   "done": true,
+   "superseded_by": "pw-lora-full-b"
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-lora-c-c1",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-dataprep-c",
+   "done": true,
+   "superseded_by": "pw-lora-full-c"
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-lora-c-c2",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-c-c1",
+   "done": true,
+   "superseded_by": "pw-lora-full-c"
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-lora-c-c3",
+   "phase": "P2_LORA_TUNE",
+   "when": "after:pw-lora-c-c2",
+   "done": true,
+   "superseded_by": "pw-lora-full-c"
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-quant-a",
+   "phase": "P3_QUANT_EXPORT",
+   "when": "after:pw-lora-full-a",
+   "done": true
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-quant-b",
+   "phase": "P3_QUANT_EXPORT",
+   "when": "after:pw-lora-full-b",
+   "done": true
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-quant-c",
+   "phase": "P3_QUANT_EXPORT",
+   "when": "after:pw-lora-full-c",
+   "done": true
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-lora-full-a",
+   "phase": "P2_LORA_TUNE",
+   "when": "now",
+   "done": true
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-lora-full-b",
+   "phase": "P2_LORA_TUNE",
+   "when": "now",
+   "done": true
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-lora-full-c",
+   "phase": "P2_LORA_TUNE",
+   "when": "now",
+   "done": true
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-tflite-w",
+   "phase": "P4_TFLITE_WINNER",
+   "when": "after-all:pw-quant",
+   "done": true
+  },
+  {
+   "account": "jaigoyalbaiiiii",
+   "kernel": "pw-qnn-w",
+   "phase": "P6_QNN_NPU",
+   "when": "after-all:pw-quant",
+   "done": true
+  },
+  {
+   "account": "priyankabaiiiii",
+   "kernel": "pw-qlora-a",
+   "phase": "R2_QLORA",
+   "when": "now",
+   "done": true,
+   "seed": 44
+  },
+  {
+   "account": "kitanshhhh",
+   "kernel": "pw-qlora-c",
+   "phase": "R2_QLORA",
+   "when": "now",
+   "done": true,
+   "seed": 55
   }
+ ],
+ "done_kernels": [
+  "pw-toy",
+  "pw-dataprep-b",
+  "pw-lora-full-b",
+  "pw-lora-full-c",
+  "pw-lora-full-a",
+  "pw-quant-a",
+  "pw-quant-c",
+  "pw-quant-b",
+  "pw-tflite-w"
+ ],
+ "artifacts": {
+  "pw-toy": {
+   "priyankabaiiiii": {
+    "harvested_at": "2026-12-15T17:41:24Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-toy-1797356482"
+   }
+  },
+  "pw-dataprep-b": {
+   "jaigoyalbaiiiii": {
+    "harvested_at": "2026-12-15T20:06:30Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-dataprep-b-1797358546",
+    "dataset": "jaigoyalbaiiiii/pocketwall-data-b"
+   }
+  },
+  "pw-lora-full-b": {
+   "jaigoyalbaiiiii": {
+    "harvested_at": "2026-12-16T07:49:34Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-b-1797407323",
+    "checkpoint": "/root/pocketwall/models/jaigoyalbaiiiii-pw-lora-full-b.pt",
+    "dataset": "jaigoyalbaiiiii/pocketwall-ckpt-b"
+   }
+  },
+  "pw-lora-full-c": {
+   "kitanshhhh": {
+    "harvested_at": "2026-12-16T07:49:36Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-c-1797407323",
+    "checkpoint": "/root/pocketwall/models/kitanshhhh-pw-lora-full-c.pt",
+    "dataset": "kitanshhhh/pocketwall-ckpt-c"
+   }
+  },
+  "pw-lora-full-a": {
+   "priyankabaiiiii": {
+    "harvested_at": "2026-12-16T07:59:38Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-lora-full-a-1797407923",
+    "checkpoint": "/root/pocketwall/models/priyankabaiiiii-pw-lora-full-a.pt",
+    "dataset": "priyankabaiiiii/pocketwall-ckpt-a"
+   }
+  },
+  "pw-quant-a": {
+   "priyankabaiiiii": {
+    "harvested_at": "2026-12-16T09:46:12Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-quant-a-1797413932",
+    "dataset": "priyankabaiiiii/pocketwall-artifact-a"
+   }
+  },
+  "pw-quant-b": {
+   "jaigoyalbaiiiii": {
+    "harvested_at": "2026-12-16T09:59:52Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-quant-b-1797414759",
+    "dataset": "jaigoyalbaiiiii/pocketwall-artifact-b"
+   }
+  },
+  "pw-quant-c": {
+   "kitanshhhh": {
+    "harvested_at": "2026-12-16T10:00:08Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-quant-c-1797414761",
+    "dataset": "kitanshhhh/pocketwall-artifact-c"
+   }
+  },
+  "pw-tflite-w": {
+   "jaigoyalbaiiiii": {
+    "harvested_at": "2026-12-16T15:49:20Z",
+    "harvest_dir": "/root/pocketwall/harvest/pw-tflite-w-1797435412",
+    "dataset": "pocketwall-artifact-winner-tflite"
+   }
+  }
+ },
+ "history": [
+  {
+   "ts": "2026-12-15T17:31:34Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-toy"
+  },
+  {
+   "ts": "2026-12-15T17:31:50Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-dataprep-b"
+  },
+  {
+   "ts": "2026-12-15T17:32:06Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-dataprep-c"
+  },
+  {
+   "ts": "2026-12-15T17:41:24Z",
+   "event": "harvest",
+   "detail": "toy priyankabaiiiii ok=True"
+  },
+  {
+   "ts": "2026-12-15T17:51:26Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-dataprep-a"
+  },
+  {
+   "ts": "2026-12-15T17:51:36Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-dataprep-b"
+  },
+  {
+   "ts": "2026-12-15T17:51:43Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-dataprep-c"
+  },
+  {
+   "ts": "2026-12-15T17:55:51Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-dataprep-a"
+  },
+  {
+   "ts": "2026-12-15T17:55:58Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-dataprep-b"
+  },
+  {
+   "ts": "2026-12-15T17:56:07Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-dataprep-c"
+  },
+  {
+   "ts": "2026-12-16T07:50:03Z",
+   "event": "harvest",
+   "detail": "lora jaigoyalbaiiiii chunk=None steps=20000"
+  },
+  {
+   "ts": "2026-12-16T07:51:07Z",
+   "event": "harvest",
+   "detail": "lora kitanshhhh chunk=None steps=20000"
+  },
+  {
+   "ts": "2026-12-16T07:58:50Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T07:58:52Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T08:01:05Z",
+   "event": "harvest",
+   "detail": "lora priyankabaiiiii chunk=None steps=20000"
+  },
+  {
+   "ts": "2026-12-16T08:08:52Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-quant-a"
+  },
+  {
+   "ts": "2026-12-16T08:18:53Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T08:18:53Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T08:28:53Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-quant-a"
+  },
+  {
+   "ts": "2026-12-16T08:38:53Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T08:38:54Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T08:48:56Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-quant-a"
+  },
+  {
+   "ts": "2026-12-16T08:58:56Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T08:58:58Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T09:08:55Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-quant-a"
+  },
+  {
+   "ts": "2026-12-16T09:18:57Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T09:18:58Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T09:28:59Z",
+   "event": "dispatch",
+   "detail": "priyankabaiiiii/pw-quant-a"
+  },
+  {
+   "ts": "2026-12-16T09:38:58Z",
+   "event": "dispatch",
+   "detail": "kitanshhhh/pw-quant-c"
+  },
+  {
+   "ts": "2026-12-16T09:38:59Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-quant-b"
+  },
+  {
+   "ts": "2026-12-16T09:52:29Z",
+   "event": "harvest",
+   "detail": "quant priyankabaiiiii clip=0.2051 artifact=1157MB"
+  },
+  {
+   "ts": "2026-12-16T10:04:55Z",
+   "event": "harvest",
+   "detail": "quant kitanshhhh clip=0.2057 artifact=1157MB"
+  },
+  {
+   "ts": "2026-12-16T10:06:16Z",
+   "event": "harvest",
+   "detail": "quant jaigoyalbaiiiii clip=0.1929 artifact=1157MB"
+  },
+  {
+   "ts": "2026-12-16T12:16:47Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T12:36:46Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T13:26:49Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T13:36:42Z",
+   "event": "fail",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T13:36:42Z",
+   "event": "requeue",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T13:46:54Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T14:06:52Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T14:26:56Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T14:36:48Z",
+   "event": "fail",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T14:36:48Z",
+   "event": "requeue",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T15:16:58Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-tflite-w"
+  },
+  {
+   "ts": "2026-12-16T15:49:50Z",
+   "event": "harvest",
+   "detail": "tflite jaigoyalbaiiiii winner=kitanshhhh mode=onnx-fp16-fallback"
+  },
+  {
+   "ts": "2026-12-16T16:00:11Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-16T16:20:14Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-16T16:40:14Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-16T16:50:07Z",
+   "event": "fail",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-16T16:50:07Z",
+   "event": "requeue",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T00:00:46Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T00:20:46Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T00:40:48Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T00:50:40Z",
+   "event": "fail",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T00:50:40Z",
+   "event": "requeue",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T01:00:50Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T01:20:50Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T01:40:51Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T01:50:44Z",
+   "event": "fail",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T01:50:44Z",
+   "event": "requeue",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T02:00:56Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  },
+  {
+   "ts": "2026-12-17T02:20:57Z",
+   "event": "dispatch",
+   "detail": "jaigoyalbaiiiii/pw-qnn-w"
+  }
+ ],
+ "accounts": {
+  "priyankabaiiiii": {
+   "tag": "A",
+   "job": {
+    "kernel": "pw-qlora-a",
+    "phase": "R2_QLORA",
+    "action": "dispatch",
+    "retries": 0
+   },
+   "quota_gpu_remaining": 11.84,
+   "quota_checked_at": "2026-12-17T02:27:22Z",
+   "last_error": null,
+   "dispatched_today": {
+    "date": "2026-12-16",
+    "count": 5
+   }
+  },
+  "jaigoyalbaiiiii": {
+   "tag": "B",
+   "job": {
+    "kernel": "pw-qnn-w",
+    "phase": "P6_QNN_NPU",
+    "action": "dispatch",
+    "retries": 2,
+    "dispatched_at": "2026-12-17T02:20:57Z"
+   },
+   "quota_gpu_remaining": 13.77,
+   "quota_checked_at": "2026-12-17T02:27:21Z",
+   "last_error": null,
+   "dispatched_today": {
+    "date": "2026-12-17",
+    "count": 8
+   }
+  },
+  "kitanshhhh": {
+   "tag": "C",
+   "job": {
+    "kernel": "pw-qlora-c",
+    "phase": "R2_QLORA",
+    "action": "dispatch",
+    "retries": 0
+   },
+   "quota_gpu_remaining": 12.3,
+   "quota_checked_at": "2026-12-17T02:27:21Z",
+   "last_error": null,
+   "dispatched_today": {
+    "date": "2026-12-16",
+    "count": 6
+   }
+  }
+ }
 }
