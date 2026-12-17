@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {
-    "pw-qlora-*": 9.0,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
+    "pw-qlora-*": 8.0,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
                   "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 16      # plausibility cap on kernel pushes
