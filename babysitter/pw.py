@@ -30,7 +30,8 @@ ACCOUNTS = {
     "kitanshhhh": {"tag": "c", "token": HOME / ".kaggle" / "access_token_c"},
 }
 
-GPU_NEED_HOURS = {"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
+GPU_NEED_HOURS = {
+    "pw-qlora-*": 9.0,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
                   "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_DISPATCH_PER_ACCOUNT_PER_DAY = 16      # plausibility cap on kernel pushes
@@ -341,6 +342,45 @@ def harvest(acc, job, st):
             bump_dataset(acc, f"pocketwall-data-{tag}", updir)
             st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-data-{tag}"
         hist(st, "harvest", f"dataprep {acc} kept={stats.get('kept')}")
+        job["action"] = "done"
+        return
+
+    if job["kernel"].startswith("pw-qlora"):
+        stats_p = next(iter(outdir.rglob("stats.json")), None)
+        if not stats_p:
+            raise RuntimeError("no stats.json in qlora output")
+        stats = json.loads(stats_p.read_text(encoding="utf-8"))
+        res = REPO / "results" / "qlora"
+        res.mkdir(parents=True, exist_ok=True)
+        (res / f"stats-{acc}.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+        for p in outdir.rglob("preview_grid*.png"):
+            g = REPO / "results" / "samples"
+            g.mkdir(parents=True, exist_ok=True)
+            shutil.copy(p, g / f"r2-{acc}.png")
+        state_dir = next(iter(outdir.rglob("lora-state")), None)
+        tag = ACCOUNTS[acc]["tag"]
+        if state_dir and (state_dir / "lora_slim.pt").is_file():
+            slim = state_dir / "lora_slim.pt"
+            updir = STORES / f"r2ckpt-{tag}"
+            if updir.exists():
+                shutil.rmtree(updir)
+            updir.mkdir(parents=True, exist_ok=True)
+            shutil.copy(slim, updir / "lora_state.pt")
+            bump_dataset(acc, f"pocketwall-r2-ckpt-{tag}", updir)
+            st["artifacts"][job["kernel"]][acc]["dataset"] = f"{acc}/pocketwall-r2-ckpt-{tag}"
+        onnx_dir = next(iter(outdir.rglob("onnx")), None)
+        if onnx_dir and any(onnx_dir.iterdir()):
+            updir = STORES / f"r2artifact-{tag}"
+            if updir.exists():
+                shutil.rmtree(updir)
+            shutil.copytree(onnx_dir, updir)
+            for junk in updir.glob("*.fp32.onnx"):
+                junk.unlink()
+            for junk in updir.glob("*.fp32.onnx.data"):
+                junk.unlink()
+            bump_dataset(acc, f"pocketwall-r2-artifact-{tag}", updir)
+            st["artifacts"][job["kernel"]][acc]["artifact"] = f"{acc}/pocketwall-r2-artifact-{tag}"
+        hist(st, "harvest", f"qlora {acc} steps={stats.get('steps')} clip={stats.get('clip_mean')}")
         job["action"] = "done"
         return
 
@@ -797,6 +837,39 @@ def render_readme(st):
         A("via Qualcomm AI Hub and lands as")
         A("[`pocketwall-artifact-qnn`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-artifact-qnn)")
         A("(precompiled-QNN-ONNX context binary + int8 ONNX source, Hexagon v75-class).")
+        _tagmap = {"priyankabaiiiii": "a", "jaigoyalbaiiiii": "b", "kitanshhhh": "c"}
+        _r2s = []
+        _qdir = REPO / "results" / "qlora"
+        if _qdir.is_dir():
+            for _f in sorted(_qdir.glob("stats-*.json")):
+                try:
+                    _r2s.append(json.loads(_f.read_text(encoding="utf-8")))
+                except Exception:
+                    pass
+        if _r2s:
+            _best2 = max(_r2s, key=lambda s: s.get("clip_mean", 0))
+            _r1best = rows[0][0] if rows else 0
+            _wins = _best2.get("clip_mean", 0) > _r1best
+            A("")
+            A("**Round 2 — QLoRA refinement (prompt-schema post-training on the R1 winner):**")
+            A("")
+            A("| Account (seed) | CLIP mean | vs R1 winner | Steps | Artifact |")
+            A("|---|---|---|---|---|")
+            for _s in _r2s:
+                _cm = _s.get("clip_mean", 0)
+                _acc = _s.get("account", "?")
+                _tag = _tagmap.get(_acc, "x")
+                _verdict = "beats R1" if _cm > _r1best else "below R1"
+                A(f"| {_acc} (seed {_s.get('seed')}) | {_cm:.4f} | {_verdict} | {_s.get('steps')} | "
+                  f"[pocketwall-r2-artifact-{_tag}](https://www.kaggle.com/datasets/{_acc}/pocketwall-r2-artifact-{_tag}/) |")
+            A("")
+            if _wins:
+                A(f"🏆 **New phone model: R2** ({_best2.get('account')}, CLIP "
+                  f"{_best2.get('clip_mean'):.4f}) — supersedes the R1 winner. "
+                  "All earlier rounds stay published; nothing is ever removed.")
+            else:
+                A(f"_Round 2 has not beaten the R1 winner yet ({_r1best:.4f}); "
+                  "the R1 model remains the shipped phone model._")
     else:
         A("_Quantization in progress — the CLIP-scored table with download links")
         A("appears here automatically once the quant kernels land._")
@@ -844,6 +917,29 @@ def render_readme(st):
     A("_This fragmentation is an industry openness problem, not a technical one:_")
     A("_every vendor's NPU needs its own compiler, SDK and op coverage. The `cpu-int4`")
     A("_baseline exists precisely so no device is left behind._")
+    A("")
+    A("## Use it on Android (integration sketch)")
+    A("")
+    A("```kotlin")
+    A("// build.gradle.kts: implementation(\"com.microsoft.onnxruntime:onnxruntime-android:1.18.0\")")
+    A("val env = OrtEnvironment.getEnvironment()")
+    A("val session = env.createSession(\"unet.int8.onnx\") // from the winner artifact (1x4x112x64 latent)")
+    A("val textEmb = clipTextEncoder(tokenize(prompt))    // 1x77x1024 (CLIP int8, bundled)")
+    A("var latent = randLatent()                          // 1x4x112x64, pure noise")
+    A("for (t in floatArrayOf(999f, 749f, 499f, 249f)) {  // SD-Turbo: 4 steps, guidance 0")
+    A("    val noise = session.run(mapOf(")
+    A("        \"sample\" to OnnxTensor.createTensor(env, latent),")
+    A("        \"timestep\" to OnnxTensor.createTensor(env, floatArrayOf(t)),")
+    A("        \"encoder_hidden_states\" to OnnxTensor.createTensor(env, textEmb)))")
+    A("    latent = schedulerStep(latent, noise)")
+    A("}")
+    A("val wallpaper = vaeDecode(latent)                  // 1x3x512x896 -> Bitmap")
+    A("```")
+    A("")
+    A("_Sketch, not the shipped app: it shows the whole integration --- pick the")
+    A("artifact for the chipset (QNN binary on Snapdragon, TFLite/ONNX elsewhere),")
+    A("run 4 UNet steps + one VAE decode entirely on-device. No server, no prompt")
+    A("leaves the phone._")
     A("")
     A("## Data & licenses")
     A("")

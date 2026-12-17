@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-17T02:20:57Z** (cycle 131).
+> **2026-12-17T02:27:22Z** (cycle 132).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 131 | 2026-12-17T02:20:57Z |
+| P3_QUANT_EXPORT | 132 | 2026-12-17T02:27:22Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 13.78 h | pw-qnn-w (poll) | ok |
+| jaigoyalbaiiiii (B) | 13.77 h | pw-qnn-w (dispatch) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -215,6 +215,29 @@ CPU execution; int4 block-wise ops supported on ARM64 in ORT ≥ 1.19).
 _This fragmentation is an industry openness problem, not a technical one:_
 _every vendor's NPU needs its own compiler, SDK and op coverage. The `cpu-int4`
 _baseline exists precisely so no device is left behind._
+
+## Use it on Android (integration sketch)
+
+```kotlin
+// build.gradle.kts: implementation("com.microsoft.onnxruntime:onnxruntime-android:1.18.0")
+val env = OrtEnvironment.getEnvironment()
+val session = env.createSession("unet.int8.onnx") // from the winner artifact (1x4x112x64 latent)
+val textEmb = clipTextEncoder(tokenize(prompt))    // 1x77x1024 (CLIP int8, bundled)
+var latent = randLatent()                          // 1x4x112x64, pure noise
+for (t in floatArrayOf(999f, 749f, 499f, 249f)) {  // SD-Turbo: 4 steps, guidance 0
+    val noise = session.run(mapOf(
+        "sample" to OnnxTensor.createTensor(env, latent),
+        "timestep" to OnnxTensor.createTensor(env, floatArrayOf(t)),
+        "encoder_hidden_states" to OnnxTensor.createTensor(env, textEmb)))
+    latent = schedulerStep(latent, noise)
+}
+val wallpaper = vaeDecode(latent)                  // 1x3x512x896 -> Bitmap
+```
+
+_Sketch, not the shipped app: it shows the whole integration --- pick the
+artifact for the chipset (QNN binary on Snapdragon, TFLite/ONNX elsewhere),
+run 4 UNet steps + one VAE decode entirely on-device. No server, no prompt
+leaves the phone._
 
 ## Data & licenses
 
