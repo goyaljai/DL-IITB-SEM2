@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-17T00:30:40Z** (cycle 120).
+> **2026-12-17T00:40:48Z** (cycle 121).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,12 +13,12 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 120 | 2026-12-17T00:30:40Z |
+| P3_QUANT_EXPORT | 121 | 2026-12-17T00:40:48Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 11.84 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 13.82 h | pw-qnn-w (dispatch) | ok |
+| jaigoyalbaiiiii (B) | 13.82 h | pw-qnn-w (poll) | ok |
 | kitanshhhh (C) | 12.3 h | - (idle) | ok |
 
 ## Pipeline
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T00:40 | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-17T00:20 | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-17T00:00 | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-16T16:50 | requeue | jaigoyalbaiiiii/pw-qnn-w |
@@ -82,7 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-16T08:08 | dispatch | priyankabaiiiii/pw-quant-a |
 | 2026-12-16T08:01 | harvest | lora priyankabaiiiii chunk=None steps=20000 |
 | 2026-12-16T07:58 | dispatch | kitanshhhh/pw-quant-c |
-| 2026-12-16T07:58 | dispatch | jaigoyalbaiiiii/pw-quant-b |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T00:40:48Z | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-17T00:20:46Z | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-17T00:00:46Z | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 | 2026-12-16T16:50:07Z | requeue | jaigoyalbaiiiii/pw-qnn-w |
@@ -127,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-16T15:16:58Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36:48Z | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36:48Z | fail | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T14:26:56Z | dispatch | jaigoyalbaiiiii/pw-tflite-w |
 
 ## Artifacts
 
