@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T01:40:51Z",
-  "cycle": 127,
+  "updated_at": "2026-12-17T01:50:44Z",
+  "cycle": 128,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -157,7 +157,7 @@
       "kernel": "pw-qnn-w",
       "phase": "P6_QNN_NPU",
       "when": "after-all:pw-quant",
-      "done": true
+      "done": false
     }
   ],
   "done_kernels": [
@@ -528,6 +528,16 @@
       "ts": "2026-12-17T01:40:51Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qnn-w"
+    },
+    {
+      "ts": "2026-12-17T01:50:44Z",
+      "event": "fail",
+      "detail": "jaigoyalbaiiiii/pw-qnn-w"
+    },
+    {
+      "ts": "2026-12-17T01:50:44Z",
+      "event": "requeue",
+      "detail": "jaigoyalbaiiiii/pw-qnn-w"
     }
   ],
   "accounts": {
@@ -535,7 +545,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 11.84,
-      "quota_checked_at": "2026-12-17T01:40:42Z",
+      "quota_checked_at": "2026-12-17T01:50:43Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
@@ -544,16 +554,10 @@
     },
     "jaigoyalbaiiiii": {
       "tag": "B",
-      "job": {
-        "kernel": "pw-qnn-w",
-        "phase": "P6_QNN_NPU",
-        "action": "poll",
-        "retries": 2,
-        "dispatched_at": "2026-12-17T01:40:51Z"
-      },
+      "job": null,
       "quota_gpu_remaining": 13.79,
-      "quota_checked_at": "2026-12-17T01:40:42Z",
-      "last_error": null,
+      "quota_checked_at": "2026-12-17T01:50:43Z",
+      "last_error": "kernel failed after 2 retries",
       "dispatched_today": {
         "date": "2026-12-17",
         "count": 6
@@ -563,7 +567,7 @@
       "tag": "C",
       "job": null,
       "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-17T01:40:42Z",
+      "quota_checked_at": "2026-12-17T01:50:44Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-16",
