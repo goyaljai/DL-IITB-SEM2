@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T04:01:05Z",
-  "cycle": 142,
+  "updated_at": "2026-12-17T04:10:58Z",
+  "cycle": 143,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -635,8 +635,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-17T03:51:04Z"
       },
-      "quota_gpu_remaining": 10.35,
-      "quota_checked_at": "2026-12-17T04:00:56Z",
+      "quota_gpu_remaining": 10.19,
+      "quota_checked_at": "2026-12-17T04:10:56Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -652,8 +652,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-17T04:01:05Z"
       },
-      "quota_gpu_remaining": 12.3,
-      "quota_checked_at": "2026-12-17T04:00:55Z",
+      "quota_gpu_remaining": 12.14,
+      "quota_checked_at": "2026-12-17T04:10:56Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -669,8 +669,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-17T04:01:05Z"
       },
-      "quota_gpu_remaining": 10.86,
-      "quota_checked_at": "2026-12-17T04:00:55Z",
+      "quota_gpu_remaining": 10.7,
+      "quota_checked_at": "2026-12-17T04:10:57Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
