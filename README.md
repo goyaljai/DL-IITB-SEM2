@@ -2,13 +2,12 @@
 
 > ## ⚠️ ALERT — the babysitter reports a problem
 >
-> - `priyankabaiiiii`: kernel failed after 2 retries
-> - `jaigoyalbaiiiii`: kernel failed after 2 retries
+> - `kitanshhhh`: kernel failed after 2 retries
 
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-17T04:40:59Z** (cycle 146).
+> **2026-12-17T04:51:06Z** (cycle 147).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -18,13 +17,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 146 | 2026-12-17T04:40:59Z |
+| P3_QUANT_EXPORT | 147 | 2026-12-17T04:51:06Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 9.85 h | - (idle) | kernel failed after 2 retries |
-| jaigoyalbaiiiii (B) | 11.66 h | - (idle) | kernel failed after 2 retries |
-| kitanshhhh (C) | 10.2 h | pw-qlora-c (poll) | ok |
+| priyankabaiiiii (A) | 9.85 h | pw-qlora-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 11.66 h | pw-qlora-b (poll) | ok |
+| kitanshhhh (C) | 10.17 h | - (idle) | kernel failed after 2 retries |
 
 ## Pipeline
 
@@ -48,6 +47,10 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T04:51 | dispatch | priyankabaiiiii/pw-qlora-a |
+| 2026-12-17T04:51 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
+| 2026-12-17T04:50 | requeue | kitanshhhh/pw-qlora-c |
+| 2026-12-17T04:50 | fail | kitanshhhh/pw-qlora-c |
 | 2026-12-17T04:40 | requeue | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T04:40 | fail | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T04:40 | requeue | priyankabaiiiii/pw-qlora-a |
@@ -84,10 +87,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-16T14:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:36 | fail | jaigoyalbaiiiii/pw-tflite-w |
 | 2026-12-16T14:26 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T14:06 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T13:46 | dispatch | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T13:36 | requeue | jaigoyalbaiiiii/pw-tflite-w |
-| 2026-12-16T13:36 | fail | jaigoyalbaiiiii/pw-tflite-w |
 
 ## Lessons — the bugs that shaped this system
 
@@ -121,6 +120,10 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T04:51:06Z | dispatch | priyankabaiiiii/pw-qlora-a |
+| 2026-12-17T04:51:06Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
+| 2026-12-17T04:50:59Z | requeue | kitanshhhh/pw-qlora-c |
+| 2026-12-17T04:50:59Z | fail | kitanshhhh/pw-qlora-c |
 | 2026-12-17T04:40:59Z | requeue | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T04:40:59Z | fail | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T04:40:59Z | requeue | priyankabaiiiii/pw-qlora-a |
@@ -129,10 +132,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-17T04:01:05Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T03:51:04Z | dispatch | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T03:00:59Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T02:51:00Z | dispatch | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T02:51:00Z | dispatch | kitanshhhh/pw-qlora-c |
-| 2026-12-17T02:40:58Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T02:30:58Z | dispatch | jaigoyalbaiiiii/pw-qnn-w |
 
 ## Artifacts
 
