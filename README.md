@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-17T21:02:15Z** (cycle 249).
+> **2026-12-17T21:09:52Z** (cycle 250).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 249 | 2026-12-17T21:02:15Z |
+| P3_QUANT_EXPORT | 250 | 2026-12-17T21:09:52Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 2.52 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 1.96 h | pw-qlora-b (poll) | ok |
-| kitanshhhh (C) | 2.92 h | pw-qlora-c (idle) | ok |
+| jaigoyalbaiiiii (B) | 1.93 h | pw-qlora-b (idle) | ok |
+| kitanshhhh (C) | 2.92 h | - (idle) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T21:09 | harvest | qlora jaigoyalbaiiiii steps=5000 clip=0.22 |
 | 2026-12-17T21:02 | harvest | qlora kitanshhhh steps=5000 clip=0.2189 |
 | 2026-12-17T20:50 | harvest | qlora priyankabaiiiii steps=5000 clip=0.2279 |
 | 2026-12-17T18:10 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
@@ -82,7 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-17T04:01 | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T04:01 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T03:51 | dispatch | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T03:00 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-17T21:09:52Z | harvest | qlora jaigoyalbaiiiii steps=5000 clip=0.22 |
 | 2026-12-17T21:02:15Z | harvest | qlora kitanshhhh steps=5000 clip=0.2189 |
 | 2026-12-17T20:50:36Z | harvest | qlora priyankabaiiiii steps=5000 clip=0.2279 |
 | 2026-12-17T18:10:21Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
@@ -127,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-17T17:11:56Z | requeue | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T17:11:56Z | fail | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T15:18:49Z | dispatch | kitanshhhh/pw-qlora-c |
-| 2026-12-17T15:18:48Z | dispatch | priyankabaiiiii/pw-qlora-a |
 
 ## Artifacts
 
@@ -142,6 +142,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 - `pw-tflite-w` on jaigoyalbaiiiii: harvested 2026-12-16T15:49:20Z → dataset `pocketwall-artifact-winner-tflite`
 - `pw-qlora-a` on priyankabaiiiii: harvested 2026-12-17T20:46:37Z → dataset `priyankabaiiiii/pocketwall-r2-ckpt-a`
 - `pw-qlora-c` on kitanshhhh: harvested 2026-12-17T20:56:38Z → dataset `kitanshhhh/pocketwall-r2-ckpt-c`
+- `pw-qlora-b` on jaigoyalbaiiiii: harvested 2026-12-17T21:07:00Z → dataset `jaigoyalbaiiiii/pocketwall-r2-ckpt-b`
 
 ## Latest samples
 
@@ -178,6 +179,7 @@ via Qualcomm AI Hub and lands as
 
 | Account (seed) | CLIP mean | vs R1 winner | Steps | Artifact |
 |---|---|---|---|---|
+| jaigoyalbaiiiii (seed 66) | 0.2200 | beats R1 | 5000 | [pocketwall-r2-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r2-artifact-b/) |
 | kitanshhhh (seed 55) | 0.2189 | beats R1 | 5000 | [pocketwall-r2-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r2-artifact-c/) |
 | priyankabaiiiii (seed 44) | 0.2279 | beats R1 | 5000 | [pocketwall-r2-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r2-artifact-a/) |
 
