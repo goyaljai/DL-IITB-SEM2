@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T06:31:16Z",
-  "cycle": 157,
+  "updated_at": "2026-12-17T06:41:08Z",
+  "cycle": 158,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -702,7 +702,7 @@
         "last_error": "deferred: quota 8.55"
       },
       "quota_gpu_remaining": 8.55,
-      "quota_checked_at": "2026-12-17T06:31:05Z",
+      "quota_checked_at": "2026-12-17T06:41:07Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -718,8 +718,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-17T06:31:16Z"
       },
-      "quota_gpu_remaining": 10.35,
-      "quota_checked_at": "2026-12-17T06:31:05Z",
+      "quota_gpu_remaining": 10.19,
+      "quota_checked_at": "2026-12-17T06:41:07Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
@@ -731,12 +731,12 @@
       "job": {
         "kernel": "pw-qlora-c",
         "phase": "R2_QLORA",
-        "action": "poll",
-        "retries": 1,
+        "action": "dispatch",
+        "retries": 2,
         "dispatched_at": "2026-12-17T06:01:13Z"
       },
-      "quota_gpu_remaining": 9.0,
-      "quota_checked_at": "2026-12-17T06:31:05Z",
+      "quota_gpu_remaining": 8.85,
+      "quota_checked_at": "2026-12-17T06:41:07Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-17",
