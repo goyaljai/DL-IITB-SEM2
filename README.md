@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-18T03:22:55Z** (cycle 289).
+> **2026-12-18T03:23:34Z** (cycle 290).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 289 | 2026-12-18T03:22:55Z |
+| P3_QUANT_EXPORT | 290 | 2026-12-18T03:23:34Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 2.52 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 1.93 h | - (idle) | ok |
-| kitanshhhh (C) | 2.92 h | - (idle) | ok |
+| priyankabaiiiii (A) | 2.52 h | pw-qlora3-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 1.93 h | pw-qlora3-b (poll) | ok |
+| kitanshhhh (C) | 2.92 h | pw-qlora3-c (poll) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,9 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-18T03:23 | dispatch | jaigoyalbaiiiii/pw-qlora3-b |
+| 2026-12-18T03:23 | dispatch | priyankabaiiiii/pw-qlora3-a |
+| 2026-12-18T03:23 | dispatch | kitanshhhh/pw-qlora3-c |
 | 2026-12-17T21:09 | harvest | qlora jaigoyalbaiiiii steps=5000 clip=0.22 |
 | 2026-12-17T21:02 | harvest | qlora kitanshhhh steps=5000 clip=0.2189 |
 | 2026-12-17T20:50 | harvest | qlora priyankabaiiiii steps=5000 clip=0.2279 |
@@ -80,9 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-17T04:40 | fail | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T04:40 | requeue | priyankabaiiiii/pw-qlora-a |
 | 2026-12-17T04:40 | fail | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T04:01 | dispatch | kitanshhhh/pw-qlora-c |
-| 2026-12-17T04:01 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T03:51 | dispatch | priyankabaiiiii/pw-qlora-a |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,9 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-18T03:23:34Z | dispatch | jaigoyalbaiiiii/pw-qlora3-b |
+| 2026-12-18T03:23:33Z | dispatch | priyankabaiiiii/pw-qlora3-a |
+| 2026-12-18T03:23:32Z | dispatch | kitanshhhh/pw-qlora3-c |
 | 2026-12-17T21:09:52Z | harvest | qlora jaigoyalbaiiiii steps=5000 clip=0.22 |
 | 2026-12-17T21:02:15Z | harvest | qlora kitanshhhh steps=5000 clip=0.2189 |
 | 2026-12-17T20:50:36Z | harvest | qlora priyankabaiiiii steps=5000 clip=0.2279 |
@@ -125,9 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-17T17:23:26Z | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T17:23:24Z | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T17:23:23Z | dispatch | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T17:11:56Z | requeue | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T17:11:56Z | fail | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T15:18:49Z | dispatch | kitanshhhh/pw-qlora-c |
 
 ## Artifacts
 
