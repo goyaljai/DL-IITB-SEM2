@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-18T03:23:34Z** (cycle 290).
+> **2026-12-18T03:32:57Z** (cycle 291).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 290 | 2026-12-18T03:23:34Z |
+| P3_QUANT_EXPORT | 291 | 2026-12-18T03:32:57Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 2.52 h | pw-qlora3-a (poll) | ok |
-| jaigoyalbaiiiii (B) | 1.93 h | pw-qlora3-b (poll) | ok |
-| kitanshhhh (C) | 2.92 h | pw-qlora3-c (poll) | ok |
+| priyankabaiiiii (A) | 2.37 h | pw-qlora3-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 1.78 h | pw-qlora3-b (poll) | ok |
+| kitanshhhh (C) | 2.76 h | pw-qlora3-c (poll) | ok |
 
 ## Pipeline
 
