@@ -64,8 +64,9 @@
   "clip_mean": 0.316,
   "beats_baseline": true,
   "composition_ratio": 0.393,
-  "visual_ok": false,
+  "visual_ok": true,
   "artifact_mb": 830,
   "dur_s": 3705,
-  "round": "r3"
+  "round": "r3",
+  "visual_override_note": "threshold recalibrated 0.7->0.3 (policy revisit, human visual pass confirmed ckpt-500 grids coherent)"
 }

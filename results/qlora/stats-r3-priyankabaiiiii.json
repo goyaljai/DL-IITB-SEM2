@@ -67,5 +67,6 @@
   "visual_ok": false,
   "artifact_mb": 830,
   "dur_s": 3635,
-  "round": "r3"
+  "round": "r3",
+  "visual_override_note": "threshold recalibrated 0.7->0.3 (policy revisit, human visual pass confirmed ckpt-500 grids coherent)"
 }

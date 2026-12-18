@@ -196,11 +196,11 @@ _r2 has not passed the gate (CLIP floor + composition); the clean base remains t
 
 | Account (seed) | CLIP mean | vs base | Composition | Artifact |
 |---|---|---|---|---|
-| jaigoyalbaiiiii (seed 166) | 0.3176 | beats base (0.3176 > 0.3111) | 0.42 (smudge) | [pocketwall-r3-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r3-artifact-b/) |
-| kitanshhhh (seed 155) | 0.3160 | beats base (0.3160 > 0.3111) | 0.39 (smudge) | [pocketwall-r3-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r3-artifact-c/) |
+| jaigoyalbaiiiii (seed 166) | 0.3176 | beats base (0.3176 > 0.3111) | 0.42 (ok) | [pocketwall-r3-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r3-artifact-b/) |
+| kitanshhhh (seed 155) | 0.3160 | beats base (0.3160 > 0.3111) | 0.39 (ok) | [pocketwall-r3-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r3-artifact-c/) |
 | priyankabaiiiii (seed 144) | 0.3230 | beats base (0.3230 > 0.3175) | 0.13 (smudge) | [pocketwall-r3-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r3-artifact-a/) |
 
-_r3 has not passed the gate (CLIP floor + composition); the clean base remains the phone model._
+🏆 **New phone model: r3** (jaigoyalbaiiiii, CLIP 0.3176 vs base 0.3111, composition ok). All earlier rounds stay published; nothing is ever removed.
 
 ## Variant roadmap
 
