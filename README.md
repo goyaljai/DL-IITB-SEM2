@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-18T02:42:52Z** (cycle 284).
+> **2026-12-18T02:44:22Z** (cycle 285).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,7 +13,7 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 284 | 2026-12-18T02:42:52Z |
+| P3_QUANT_EXPORT | 285 | 2026-12-18T02:44:22Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
@@ -168,22 +168,26 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2 | priyankabaiiiii (seed 11) | 0.2051 | `unet.int8.onnx` | ~1157 MB | _quantizing_ |
 | 3 | jaigoyalbaiiiii (seed 22) | 0.1929 | `unet.int8.onnx` | ~1157 MB | _quantizing_ |
 
-**The phone model = the 🏆 winner above** (`unet.int8.onnx`); the tflite-gpu
+_R1's 🏆 above won the relative CLIP gate but failed the later visual pass (composition collapse); it stays published for provenance. The effective phone model is the clean base until a round passes both gates._ The tflite-gpu
 variant of the same winner builds in P4 and lands as
 `pocketwall-artifact-winner-tflite`; the Snapdragon NPU build compiles
 via Qualcomm AI Hub and lands as
 [`pocketwall-artifact-qnn`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-artifact-qnn)
 (precompiled-QNN-ONNX context binary + int8 ONNX source, Hexagon v75-class).
 
-**Round 2 — QLoRA refinement (prompt-schema post-training on the R1 winner):**
+## Quality rounds (post-training)
 
-| Account (seed) | CLIP mean | vs R1 winner | Steps | Artifact |
+_Gate: a round must beat the clean base on CLIP (baseline floor) AND pass the composition check (edge-density vs the base grid; smudge collapse fails). All rounds stay published; the pointer only moves on a double pass._
+
+**Round 2 — QLoRA r128, full-range timesteps (recipe retired):**
+
+| Account (seed) | CLIP mean | vs base | Composition | Artifact |
 |---|---|---|---|---|
-| jaigoyalbaiiiii (seed 66) | 0.2200 | beats R1 | 5000 | [pocketwall-r2-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r2-artifact-b/) |
-| kitanshhhh (seed 55) | 0.2189 | beats R1 | 5000 | [pocketwall-r2-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r2-artifact-c/) |
-| priyankabaiiiii (seed 44) | 0.2279 | beats R1 | 5000 | [pocketwall-r2-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r2-artifact-a/) |
+| jaigoyalbaiiiii (seed 66) | 0.2200 | below base (0.2200 < 0.3146) | 0.09 (smudge) | [pocketwall-r2-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r2-artifact-b/) |
+| kitanshhhh (seed 55) | 0.2189 | below base (0.2189 < 0.3205) | 0.12 (smudge) | [pocketwall-r2-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r2-artifact-c/) |
+| priyankabaiiiii (seed 44) | 0.2279 | below base (0.2279 < 0.3086) | 0.13 (smudge) | [pocketwall-r2-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r2-artifact-a/) |
 
-🏆 **New phone model: R2** (priyankabaiiiii, CLIP 0.2279) — supersedes the R1 winner. All earlier rounds stay published; nothing is ever removed.
+_r2 has not passed the gate (CLIP floor + composition); the clean base remains the phone model._
 
 ## Variant roadmap
 
