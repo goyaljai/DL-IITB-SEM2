@@ -1,0 +1,17 @@
+{
+  "id": "jaigoyalbaiiiii/pw-qlora3-b",
+  "title": "pw-qlora3-b",
+  "code_file": "qlora.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jaigoyalbaiiiii/pocketwall-store-b",
+    "priyankabaiiiii/pocketwall-data-a",
+    "kitanshhhh/pocketwall-ckpt-c"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

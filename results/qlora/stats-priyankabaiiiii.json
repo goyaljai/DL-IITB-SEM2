@@ -61,5 +61,8 @@
   "clip_mean": 0.2279,
   "beats_baseline": false,
   "artifact_mb": 830,
-  "dur_s": 8963
+  "dur_s": 8963,
+  "round": "r2",
+  "composition_ratio": 0.1258,
+  "visual_ok": false
 }
