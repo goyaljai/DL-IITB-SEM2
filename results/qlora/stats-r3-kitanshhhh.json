@@ -1,0 +1,71 @@
+{
+  "account": "kitanshhhh",
+  "kind": "qlora-r2",
+  "seed": 155,
+  "steps": 1500,
+  "baseline_clip": 0.3111,
+  "checkpoints": {
+    "500": {
+      "clip_mean": 0.316,
+      "scores": [
+        0.2895,
+        0.3191,
+        0.332,
+        0.3361,
+        0.3064,
+        0.3274,
+        0.3261,
+        0.2899,
+        0.2871,
+        0.3034,
+        0.3601,
+        0.3152
+      ],
+      "composition_ratio": 0.393
+    },
+    "1000": {
+      "clip_mean": 0.3085,
+      "scores": [
+        0.3169,
+        0.3107,
+        0.3131,
+        0.3405,
+        0.2952,
+        0.3451,
+        0.2253,
+        0.2909,
+        0.3024,
+        0.2973,
+        0.3192,
+        0.3459
+      ],
+      "composition_ratio": 0.1214
+    },
+    "1500": {
+      "clip_mean": 0.3087,
+      "scores": [
+        0.315,
+        0.3103,
+        0.3376,
+        0.3329,
+        0.2983,
+        0.3424,
+        0.2197,
+        0.2932,
+        0.3088,
+        0.2921,
+        0.3205,
+        0.3338
+      ],
+      "composition_ratio": 0.1222
+    }
+  },
+  "best_checkpoint": 500,
+  "clip_mean": 0.316,
+  "beats_baseline": true,
+  "composition_ratio": 0.393,
+  "visual_ok": false,
+  "artifact_mb": 830,
+  "dur_s": 3705,
+  "round": "r3"
+}

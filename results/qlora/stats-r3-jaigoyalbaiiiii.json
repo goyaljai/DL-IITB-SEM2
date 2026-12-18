@@ -1,0 +1,71 @@
+{
+  "account": "jaigoyalbaiiiii",
+  "kind": "qlora-r2",
+  "seed": 166,
+  "steps": 1500,
+  "baseline_clip": 0.3111,
+  "checkpoints": {
+    "500": {
+      "clip_mean": 0.3176,
+      "scores": [
+        0.2854,
+        0.3342,
+        0.3272,
+        0.3194,
+        0.325,
+        0.329,
+        0.3357,
+        0.3008,
+        0.2953,
+        0.2835,
+        0.3459,
+        0.3295
+      ],
+      "composition_ratio": 0.4248
+    },
+    "1000": {
+      "clip_mean": 0.3091,
+      "scores": [
+        0.3091,
+        0.3324,
+        0.2848,
+        0.3325,
+        0.2696,
+        0.3259,
+        0.3176,
+        0.3012,
+        0.3274,
+        0.2892,
+        0.3091,
+        0.31
+      ],
+      "composition_ratio": 0.1371
+    },
+    "1500": {
+      "clip_mean": 0.3007,
+      "scores": [
+        0.3142,
+        0.3338,
+        0.2309,
+        0.3406,
+        0.2741,
+        0.3156,
+        0.295,
+        0.2985,
+        0.3196,
+        0.2879,
+        0.2938,
+        0.3048
+      ],
+      "composition_ratio": 0.1351
+    }
+  },
+  "best_checkpoint": 500,
+  "clip_mean": 0.3176,
+  "beats_baseline": true,
+  "composition_ratio": 0.4248,
+  "visual_ok": false,
+  "artifact_mb": 830,
+  "dur_s": 3533,
+  "round": "r3"
+}
