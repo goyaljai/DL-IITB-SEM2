@@ -189,7 +189,6 @@
       "kernel": "pw-qlora3-a",
       "phase": "R3_DISTILL",
       "when": "now",
-      "not_before": "2026-12-19T00:30:00Z",
       "done": false
     },
     {
@@ -197,7 +196,6 @@
       "kernel": "pw-qlora3-b",
       "phase": "R3_DISTILL",
       "when": "now",
-      "not_before": "2026-12-19T00:30:00Z",
       "done": false
     },
     {
@@ -205,7 +203,6 @@
       "kernel": "pw-qlora3-c",
       "phase": "R3_DISTILL",
       "when": "now",
-      "not_before": "2026-12-19T00:30:00Z",
       "done": false
     }
   ],

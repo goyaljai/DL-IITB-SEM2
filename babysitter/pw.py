@@ -31,7 +31,7 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {
-    "pw-qlora-*": 4.0, "pw-qlora3-*": 3.0,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
+    "pw-qlora-*": 4.0, "pw-qlora3-*": 1.8,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
                   "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_TOTAL_ATTEMPTS = 4  # hard ceiling per plan item across pool re-claims (unattended burn guard)
