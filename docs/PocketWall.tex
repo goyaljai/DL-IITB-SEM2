@@ -201,6 +201,45 @@ condition; the middle row walks noise back to a latent in four UNet passes; the
 bottom row turns the latent into pixels. On the phone, the middle row is the
 expensive part --- hence int4.
 
+\subsection{Inside the UNet: where the 860 million live}
+
+The middle box of Figure 2 deserves opening up, because everything else in
+this report --- the fine-tuning, the quantization, the NPU compile --- is
+really an operation on this one component. The UNet is named for its shape:
+an encoder arm that progressively halves the latent's spatial resolution
+while growing its channel count ($64{\times}112 \rightarrow 32{\times}56
+\rightarrow 16{\times}28 \rightarrow 8{\times}14$), a bottleneck at the
+bottom, and a mirrored decoder arm that walks the resolution back up. Skip
+connections sling each encoder stage's output straight across to its decoder
+twin, which is how fine detail survives the trip down and back. Each stage
+is built from two kinds of blocks, and their division of labour explains
+almost every engineering decision later in this report.
+
+\textbf{Residual conv blocks} own spatial structure --- edges, texture,
+local geometry. Convolutions are modest in parameters and cache-friendly,
+and they carry most of the \emph{compute} at high resolutions, where the
+feature maps are large.
+
+\textbf{Attention blocks} own the global picture: every patch of the latent
+compares itself against every other patch (self-attention), and ---
+crucially --- against the text embedding (cross-attention), which is how the
+prompt steers the image. Attention is made of matrix multiplies: each head
+projects its input into queries, keys and values ($W_q$, $W_k$, $W_v$),
+scores queries against keys ($QK^\top$), mixes values, and projects back
+through $W_o$; a feed-forward MLP adds two more large matmuls per block.
+These dense weight matrices --- not the convolutions --- hold most of the
+860 million parameters, because a matmul's weight is a full matrix no matter
+how often it runs.
+
+``Matmul'' is worth pausing on, because it is the atom of everything that
+follows. A matrix multiply takes an activation matrix and a weight matrix
+and produces the next layer's activations; a $1{\times}1$ convolution is the
+same operation in different clothing, and the text encoder is little else
+but a stack of them. When Section 6 quantizes ``the UNet to int4'', what it
+really does is replace these dense weight matrices with 4-bit codes plus
+small per-block correction factors --- the multiplications themselves keep
+running, in floating point (Section 6.3).
+
 \subsection{Distillation, properly}
 
 Where does a ``distilled'' model come from? Start with a \emph{teacher}:
@@ -517,6 +556,52 @@ shipped the int8 build (total $\approx$1.2\,GB with text encoder and VAE); the
 int4 path slots in as the toolchain lands.
 \end{callout}
 
+\subsection{The runtime: ONNX, ONNX Runtime, and a matmul in int4}
+
+Exporting a graph is only half a deployment; something on the phone must
+\emph{execute} it. That something is \textbf{ONNX Runtime} (ORT) --- the
+engine our CPU path runs on. ORT loads the exported graph, schedules its
+nodes onto CPU threads, and for every MatMul node carries the weights in
+whatever form the quantizer left them. The quantizer in our chain is ORT's
+own \texttt{MatMul4BitsQuantizer}, and its name is precise: it quantizes
+\emph{matmul weights only} --- the dense $W_q$, $W_k$, $W_v$, $W_o$ and MLP
+matrices of Section 2.3 --- in blocks of 32 weights, each block keeping one
+fp16 scale (the math of Section 6.2). The 4-bit codes are nibble-packed,
+two to a byte.
+
+At runtime, a quantized matmul works like this: the activation arrives in
+fp32; for each 32-weight block ORT unpacks the nibbles, multiplies them by
+the block's scale ($w \approx s_j \cdot q$, the dequantization half of
+Section 6.2), and performs the multiply-accumulate in fp32. Storage is
+4-bit; math is float. This is called \textbf{weight-only} quantization, and
+it is why int4 costs so little accuracy: the network's function changes only
+by each block's rounding error, bounded by half a step of its own scale ---
+and a block scale is fitted to 32 similar weights, so that step is small.
+The text encoder takes the sibling path --- dynamic int8, where activation
+scales are also quantized, chosen per tensor at runtime rather than stored.
+The VAE deliberately stays in floating point: at 84M parameters it is too
+small to be worth squeezing, and it is the last op before pixels --- a
+rounding error there is not an abstract logit, it is banding a user can see.
+
+The whole journey, in the order a wallpaper experiences it:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Stage & Weights & Activations & Why \\
+\midrule
+Text encoder & int8 (dynamic) & int8/fp32 & small, cheap, loss-tolerant \\
+UNet $\times$ 4 steps & int4, block-32 (weight-only) & fp32 & the 3.4\,GB must shrink; matmul weights dominate \\
+Scheduler bookkeeping & --- & fp32 & pure arithmetic, no weights \\
+VAE decoder & fp32/fp16 & fp32 & 84M; errors here are visible pixels \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Figure 5:} The precision chronology of one phone
+generation. Each stage's numeric treatment follows from the same two
+questions: how many parameters, and how close to the visible pixels.
+
 \subsection{The export chain, line by line}
 
 The quantization kernel does four things on a T4 worker; the NPU compile of
@@ -582,7 +667,7 @@ NPU binary (Snapdragon-class) around one to three seconds.
 \fbox{wallpaper}
 \end{center}
 
-\noindent\textbf{Figure 5:} The on-device chain. Each box is an artifact file;
+\noindent\textbf{Figure 6:} The on-device chain. Each box is an artifact file;
 the runtime (ONNX Runtime, TFLite or QNN) is chosen per chipset (Section 7.2).
 
 \subsection{The chipset matrix}
@@ -738,7 +823,7 @@ CLIP can rank; it cannot see.
 \fbox{base stays champion}
 \end{center}
 
-\noindent\textbf{Figure 6:} A quality round after the post-mortem. The gate is
+\noindent\textbf{Figure 7:} A quality round after the post-mortem. The gate is
 now two-stage --- a checkpoint must beat the \emph{base} on CLIP and survive a
 visual pass --- and it decides the pointer, not the publication: round-2
 artifacts ship either way (marked experimental if they lose), and the rounds
