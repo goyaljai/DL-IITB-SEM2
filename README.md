@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-19T02:04:50Z** (cycle 426).
+> **2026-12-19T02:14:57Z** (cycle 427).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 426 | 2026-12-19T02:04:50Z |
+| P3_QUANT_EXPORT | 427 | 2026-12-19T02:14:57Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
-| priyankabaiiiii (A) | 28.72 h | pw-qlora4-a (dispatch) | ok |
-| jaigoyalbaiiiii (B) | 28.79 h | pw-qlora4-b (poll) | ok |
-| kitanshhhh (C) | 28.81 h | pw-qlora4-c (poll) | ok |
+| priyankabaiiiii (A) | 28.72 h | pw-qlora4-a (poll) | ok |
+| jaigoyalbaiiiii (B) | 28.63 h | pw-qlora4-b (poll) | ok |
+| kitanshhhh (C) | 28.64 h | pw-qlora4-c (poll) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,7 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-19T02:14 | dispatch | priyankabaiiiii/pw-qlora4-a |
 | 2026-12-19T01:34 | dispatch | jaigoyalbaiiiii/pw-qlora4-b |
 | 2026-12-19T01:34 | dispatch | kitanshhhh/pw-qlora4-c |
 | 2026-12-19T01:24 | dispatch | priyankabaiiiii/pw-qlora4-a |
@@ -82,7 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-17T06:31 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T06:01 | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T05:41 | dispatch | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T05:41 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,7 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-19T02:14:57Z | dispatch | priyankabaiiiii/pw-qlora4-a |
 | 2026-12-19T01:34:55Z | dispatch | jaigoyalbaiiiii/pw-qlora4-b |
 | 2026-12-19T01:34:54Z | dispatch | kitanshhhh/pw-qlora4-c |
 | 2026-12-19T01:24:52Z | dispatch | priyankabaiiiii/pw-qlora4-a |
@@ -127,7 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-18T04:39:31Z | harvest | qlora priyankabaiiiii steps=1500 clip=0.323 |
 | 2026-12-18T03:23:34Z | dispatch | jaigoyalbaiiiii/pw-qlora3-b |
 | 2026-12-18T03:23:33Z | dispatch | priyankabaiiiii/pw-qlora3-a |
-| 2026-12-18T03:23:32Z | dispatch | kitanshhhh/pw-qlora3-c |
 
 ## Artifacts
 
