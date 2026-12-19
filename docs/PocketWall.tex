@@ -109,7 +109,7 @@ source of truth.
 \fbox{seed 33}\;$\rightarrow$\;
 \fbox{CLIP gate}\;$\rightarrow$\;
 \fbox{merge winner}\\[6pt]
-\fbox{int4 ONNX}\;$\rightarrow$\;
+\fbox{int8 ONNX}\;$\rightarrow$\;
 \fbox{TFLite (Pixel)}\;
 \fbox{QNN (Snapdragon)}\;$\rightarrow$\;
 \colorbox{greenok}{\fbox{on the phone}}
@@ -559,7 +559,7 @@ C (33) & \textbf{0.2057} & int8, 0.86\,GB & \textbf{winner} --- feeds all varian
 Each candidate was also smoke-tested (an ONNX Runtime forward pass must return
 a finite $1{\times}4{\times}112{\times}64$ latent) and previewed on eight fixed
 prompts before the gate accepted it. The winner's merged weights then feed the
-three device variants: the CPU build (int8/int4 ONNX), the TFLite build for
+three device variants: the CPU build (int8 ONNX), the TFLite build for
 GPU-delegate chipsets, and the QNN context binary for Hexagon NPUs ---
 published as model artifacts for the app to download.
 
@@ -605,11 +605,11 @@ The merged model ships three components:
 \toprule
 Component & fp32 & after quantization \\
 \midrule
-UNet (860M) & 3.4\,GB & $\approx$0.55\,GB (int4) \\
+UNet (860M) & 3.4\,GB & $\approx$0.87\,GB (int8) \\
 Text encoder (354M) & 1.4\,GB & $\approx$0.34\,GB (int8) \\
 VAE decoder & 0.34\,GB & fp16/fp32 (kept, it is small) \\
 \midrule
-\textbf{Total} & $\approx$5.2\,GB & $\approx$\textbf{1.3\,GB} \\
+\textbf{Total} & $\approx$5.2\,GB & $\approx$\textbf{1.4\,GB} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -638,15 +638,25 @@ stores one fp16 scale plus 32 four-bit integers --- that is the entire artifact.
 values against the fp16 scale at runtime; 860M parameters shrink to roughly
 0.55\,GB.
 
-\begin{callout}{amber}{Why int4 and not int8?}
-int8 would be safer but doubles the size ($\approx$0.9\,GB for the UNet) and
-buys little speed on CPU. int4 block-wise quantization cuts the UNet to
-$\approx$0.55\,GB --- the difference between a 1.6\,GB bundle and a 1.25\,GB one,
-and between fitting and not fitting on a 4\,GB device. Diffusion UNets tolerate
-int4 well because each block's weights are locally similar; the fallback to
-int8 is one flag away if a device misbehaves. The first production round
-shipped the int8 build (UNet $\approx$1.1\,GB; $\approx$1.8\,GB with text encoder and VAE); the
-int4 path slots in as the toolchain lands.
+\begin{callout}{amber}{Why the CPU build ships int8, not int4 --- a measurement that surprised us}
+The plan said int4; the scale said int8, and the reason is worth building from
+zero. A network's knowledge is millions of ordinary numbers (weights), stored
+by default as 32-bit floats --- 4 bytes each. Quantization re-stores those
+numbers in fewer bits: int8 spends one byte per number, int4 packs two
+numbers into one byte. Fewer bits means a smaller file --- \emph{but only for
+the numbers you actually convert}. The UNet holds two families of weights:
+convolutions (the ``slide a window over the image'' workhorse of Section 2.4,
+which owns most of the 860 million) and matmuls (the attention matrices of
+Figure 4). ONNX Runtime's 4-bit tool only knows how to convert matmul
+weights; convolutions pass through untouched in fp32. We weighed the
+results: 2.4\,GB of untouched convolutions plus 0.15\,GB of packed 4-bit
+matmuls --- a 2.5\,GB ``int4'' file, three times \emph{larger} than int8,
+whose quantizer converts every weight to one byte ($860M \times 1$ byte
+$\approx$ 0.87\,GB). The rule: a quantizer's name gives the bit-width, not
+the \emph{coverage} --- file size = coverage $\times$ bit-width. The CPU
+artifact ships int8; an int4 that keeps its size promise needs a toolchain
+that reaches the convolutions too (the NPU's w8a8 build is a different,
+convolution-aware compiler).
 \end{callout}
 
 \subsection{The runtime: ONNX, ONNX Runtime, and a matmul in int4}
@@ -655,12 +665,14 @@ Exporting a graph is only half a deployment; something on the phone must
 \emph{execute} it. That something is \textbf{ONNX Runtime} (ORT) --- the
 engine our CPU path runs on. ORT loads the exported graph, schedules its
 nodes onto CPU threads, and for every MatMul node carries the weights in
-whatever form the quantizer left them. The quantizer in our chain is ORT's
-own \texttt{MatMul4BitsQuantizer}, and its name is precise: it quantizes
-\emph{matmul weights only} --- the dense $W_q$, $W_k$, $W_v$, $W_o$ and MLP
-matrices of Section 2.3 --- in blocks of 32 weights, each block keeping one
-fp16 scale (the math of Section 6.2). The 4-bit codes are nibble-packed,
-two to a byte.
+whatever form the quantizer left them. ORT ships two quantizers we measured
+head-to-head: an int4 one (\texttt{MatMul4BitsQuantizer}) whose name is
+precise --- it converts \emph{matmul weights only}, the dense $W_q$, $W_k$,
+$W_v$, $W_o$ and MLP matrices of Section 2.3, in blocks of 32 weights with
+one fp16 scale each (the math of Section 6.2), nibble-packed two to a byte
+--- and an int8 one (\texttt{quantize\_dynamic}) that converts \emph{every}
+weight. Figure 7 shows the int4 mechanism; the callout below weighs the two
+against each other, because the coverage difference decides the winner.
 
 At runtime, a quantized matmul works like this: the activation arrives in
 fp32; for each 32-weight block ORT unpacks the nibbles, multiplies them by
@@ -711,7 +723,7 @@ The whole journey, in the order a wallpaper experiences it:
 Stage & Weights & Activations & Why \\
 \midrule
 Text encoder & int8 (dynamic) & int8/fp32 & small, cheap, loss-tolerant \\
-UNet $\times$ 4 steps & int4, block-32 (weight-only) & fp32 & the 3.4\,GB must shrink; matmul weights dominate \\
+UNet $\times$ 4 steps & int8 dynamic (every weight) & int8/fp32 & the 3.4\,GB must shrink; coverage beats bit-width \\
 Scheduler bookkeeping & --- & fp32 & pure arithmetic, no weights \\
 VAE decoder & fp32/fp16 & fp32 & 84M; errors here are visible pixels \\
 \bottomrule
@@ -804,7 +816,7 @@ Snapdragon (moto, Samsung US) & Yes --- Hexagon via QNN & QNN context binary & $
 Google Tensor (Pixel) & No --- closed TPU & TFLite, GPU delegate & $\approx$5--15\,s \\
 Samsung Exynos (intl.) & No --- ENN closed & TFLite, GPU delegate & $\approx$5--15\,s \\
 MediaTek Dimensity & Enterprise-only SDK & TFLite, GPU delegate & $\approx$5--15\,s \\
-Anything else & --- & int4 ONNX, CPU & 10--40\,s \\
+Anything else & --- & int8 ONNX, CPU & 10--40\,s \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -812,7 +824,7 @@ Anything else & --- & int4 ONNX, CPU & 10--40\,s \\
 \begin{callout}{navy}{How the app chooses}
 At first launch the app reads \texttt{ro.soc.model} (and related properties),
 maps the chipset to the fastest artifact it can run, and downloads that variant
-once. The CPU int4 build is always there as the fallback, so no device is left
+once. The CPU int8 build is always there as the fallback, so no device is left
 behind.
 \end{callout}
 
@@ -879,7 +891,7 @@ Section 9. Only a double pass moves the phone-model pointer.
 preview grids and download links are committed by the automation on every cycle.
 \end{itemize}
 
-The same three workers also produce the \emph{variant} artifacts: the CPU int4
+The same three workers also produce the \emph{variant} artifacts: the CPU int8
 build (universal), the TFLite build for GPU-delegate devices, and the QNN
 context binary for Snapdragon NPUs --- one trained model, three
 device-optimised packages.
@@ -1359,12 +1371,14 @@ built at (Section 9.4).
 train only at the phone's four timesteps $\{999,749,499,249\}$, and use a
 micro-LoRA (rank 16, lr $10^{-5}$, $\le$1500 steps with a ladder) --- disturb
 the distilled shortcut as little as possible (Section 9.5).
-\item \textbf{Why quantize, and how?} The fp32 UNet is 3.4\,GB; per-32-weight
-int4 blocks with an fp16 scale shrink it to $\approx$0.55\,GB ($7\times$),
-with error controlled block-wise (Section 6).
+\item \textbf{Why quantize, and how?} The fp32 UNet is 3.4\,GB; dynamic int8
+stores every weight in one byte and shrinks it to $\approx$0.87\,GB ($4\times$).
+The measured int4 attempt came out \emph{larger} ($2.5$\,GB): ONNX Runtime's
+matmul-only 4-bit quantizer leaves the convolution weights in fp32, and they
+dominate (Section 6.4).
 \item \textbf{Why does each chipset need its own artifact?} NPUs only run
 vendor-compiled graphs: Hexagon needs a QNN context binary, Tensor/Exynos are
-closed (TFLite on the GPU delegate), everything else falls back to CPU int4
+closed (TFLite on the GPU delegate), everything else falls back to CPU int8
 ONNX (Section 7.2).
 \item \textbf{Why publish every round, even failures?} Versioned artifacts
 are the lab notebook: a failure stays reproducible, the next round learns
