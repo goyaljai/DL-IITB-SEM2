@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T01:24:52Z",
-  "cycle": 422,
+  "updated_at": "2026-12-19T01:34:55Z",
+  "cycle": 423,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -963,6 +963,16 @@
       "ts": "2026-12-19T01:24:52Z",
       "event": "dispatch",
       "detail": "priyankabaiiiii/pw-qlora4-a"
+    },
+    {
+      "ts": "2026-12-19T01:34:54Z",
+      "event": "dispatch",
+      "detail": "kitanshhhh/pw-qlora4-c"
+    },
+    {
+      "ts": "2026-12-19T01:34:55Z",
+      "event": "dispatch",
+      "detail": "jaigoyalbaiiiii/pw-qlora4-b"
     }
   ],
   "accounts": {
@@ -975,8 +985,8 @@
         "retries": 1,
         "dispatched_at": "2026-12-19T01:24:52Z"
       },
-      "quota_gpu_remaining": 29.37,
-      "quota_checked_at": "2026-12-19T01:24:41Z",
+      "quota_gpu_remaining": 29.21,
+      "quota_checked_at": "2026-12-19T01:34:43Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -988,16 +998,16 @@
       "job": {
         "kernel": "pw-qlora4-b",
         "phase": "R4_REFINE",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-19T00:34:50Z"
+        "dispatched_at": "2026-12-19T01:34:55Z"
       },
       "quota_gpu_remaining": 29.29,
-      "quota_checked_at": "2026-12-19T01:24:42Z",
+      "quota_checked_at": "2026-12-19T01:34:44Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
-        "count": 1
+        "count": 2
       }
     },
     "kitanshhhh": {
@@ -1005,16 +1015,16 @@
       "job": {
         "kernel": "pw-qlora4-c",
         "phase": "R4_REFINE",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-19T00:34:48Z"
+        "dispatched_at": "2026-12-19T01:34:54Z"
       },
       "quota_gpu_remaining": 29.31,
-      "quota_checked_at": "2026-12-19T01:24:42Z",
+      "quota_checked_at": "2026-12-19T01:34:43Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
-        "count": 1
+        "count": 2
       }
     }
   }
