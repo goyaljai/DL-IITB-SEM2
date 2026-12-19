@@ -485,6 +485,26 @@ scored 2{,}000 steps best and 5{,}000 worse --- past some point the model is
 no longer learning the style, only forgetting the base. That is why rounds
 save a \textbf{checkpoint ladder} and ship the best point, not the last one.
 
+\begin{callout}{amber}{Why we do not train with QLoRA}
+QLoRA quantizes the \emph{frozen base} to 4-bit NF4 and trains the LoRA on
+top, with a paged optimizer --- built to fit a model that cannot otherwise
+be trained on the available GPU. Our base is small: the 860M UNet is
+1.7\,GB in fp16 on a 16\,GB T4, memory has never been the binding
+constraint, and the adapter is 3.3M parameters at rank 16 --- capacity was
+never the constraint either (round 2 ran at $8\times$ the rank and did
+worse). What QLoRA would cost us is subtler: the adapter would learn
+against an NF4-noisy base, compensating for 4-bit error that the deployed
+artifact does not contain --- we ship int8, which the round-5 probe proved
+statistically indistinguishable from full precision --- so the training
+domain and the deployment domain would drift apart, the exact mismatch
+Section 9.8's law forbids. The 4-bit base is also a training-only trick: at
+export the adapter merges into full-precision weights and the quantization
+benefit evaporates. QLoRA becomes the right tool when the base is too big
+to train at all (SDXL-class, or a language model at tens of billions); the
+comparison round in Section 9.9 nevertheless runs it as one arm, so this
+report carries a measurement of the claim, not just the argument.
+\end{callout}
+
 \section{Three models and an automatic judge}
 
 \subsection{Why three seeds?}
