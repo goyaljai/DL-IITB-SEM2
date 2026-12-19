@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-19T04:54:59Z** (cycle 443).
+> **2026-12-19T04:56:02Z** (cycle 444).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,7 +13,7 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 443 | 2026-12-19T04:54:59Z |
+| P3_QUANT_EXPORT | 444 | 2026-12-19T04:56:02Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
@@ -183,7 +183,7 @@ via Qualcomm AI Hub and lands as
 
 ## Quality rounds (post-training)
 
-_Gate: a round must beat the clean base on CLIP (baseline floor) AND pass the composition check (edge-density vs the base grid; smudge collapse fails). All rounds stay published; the pointer only moves on a double pass._
+_Gate: a round must beat the clean base on CLIP (baseline floor) AND pass the composition check (edge-density vs the base grid; smudge collapse fails). All rounds stay published; the pointer only moves on a double pass. From r4 on the floor is the prior champion re-measured in-kernel, and the paired margin must clear 0.005: the same champion scored 0.3107-0.3255 across eval seeds, so a win inside noise does not move the crown._
 
 **Round 2 — QLoRA r128, full-range timesteps (recipe retired):**
 
@@ -210,11 +210,11 @@ _r2 has not passed the gate (CLIP floor + composition); the clean base remains t
 
 | Account (seed) | CLIP mean | vs base | Composition | Artifact |
 |---|---|---|---|---|
-| jaigoyalbaiiiii (seed 266) | 0.3261 | beats base (0.3261 > 0.3255) | 0.89 (ok) | [pocketwall-r4-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r4-artifact-b/) |
-| kitanshhhh (seed 255) | 0.3188 | beats base (0.3188 > 0.3158) | 0.53 (ok) | [pocketwall-r4-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r4-artifact-c/) |
-| priyankabaiiiii (seed 244) | 0.3121 | beats base (0.3121 > 0.3107) | 0.70 (ok) | [pocketwall-r4-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r4-artifact-a/) |
+| jaigoyalbaiiiii (seed 266) | 0.3261 | above champion floor (0.3261 > 0.3255) | 0.89 (ok) | [pocketwall-r4-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r4-artifact-b/) |
+| kitanshhhh (seed 255) | 0.3188 | above champion floor (0.3188 > 0.3158) | 0.53 (ok) | [pocketwall-r4-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r4-artifact-c/) |
+| priyankabaiiiii (seed 244) | 0.3121 | above champion floor (0.3121 > 0.3107) | 0.70 (ok) | [pocketwall-r4-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r4-artifact-a/) |
 
-🏆 **New phone model: r4** (jaigoyalbaiiiii, CLIP 0.3261 vs base 0.3255, composition ok). All earlier rounds stay published; nothing is ever removed.
+_r4 trained cleanly but its margins sit inside the eval-seed noise floor (the unchanged champion scored 0.3107-0.3255 across the three kernels); the r3 champion retains the crown._
 
 ## Variant roadmap
 

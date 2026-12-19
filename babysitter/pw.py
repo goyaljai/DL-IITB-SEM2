@@ -904,7 +904,10 @@ def render_readme(st):
             A("")
             A("_Gate: a round must beat the clean base on CLIP (baseline floor) AND pass the "
               "composition check (edge-density vs the base grid; smudge collapse fails). "
-              "All rounds stay published; the pointer only moves on a double pass._")
+              "All rounds stay published; the pointer only moves on a double pass. From r4 on "
+              "the floor is the prior champion re-measured in-kernel, and the paired margin must "
+              "clear 0.005: the same champion scored 0.3107-0.3255 across eval seeds, so a win "
+              "inside noise does not move the crown._")
             for _rnd, _label in (("r2", "Round 2 — QLoRA r128, full-range timesteps (recipe retired)"),
                                  ("r3", "Round 3 — distill-aware micro-LoRA (native few-step grid)"),
                                  ("r4", "Round 4 — champion-stacked refinement (micro-LoRA on r3 winner)")):
@@ -921,14 +924,20 @@ def render_readme(st):
                     _acc = _s.get("account", "?")
                     _tag = _tagmap.get(_acc, "x")
                     _bc = _s.get("baseline_clip", 0)
-                    _v = (f"beats base ({_cm:.4f} > {_bc:.4f})" if _bc and _cm > _bc
-                          else f"below base ({_cm:.4f} < {_bc:.4f})")
+                    if _rnd == "r4":
+                        _v = (f"above champion floor ({_cm:.4f} > {_bc:.4f})" if _bc and _cm > _bc
+                              else f"below champion floor ({_cm:.4f} < {_bc:.4f})")
+                    else:
+                        _v = (f"beats base ({_cm:.4f} > {_bc:.4f})" if _bc and _cm > _bc
+                              else f"below base ({_cm:.4f} < {_bc:.4f})")
                     _cr = _s.get("composition_ratio")
                     _comp = (f"{_cr:.2f} ({'ok' if _s.get('visual_ok') else 'smudge'})"
                              if isinstance(_cr, (int, float)) else "review pending")
                     A(f"| {_acc} (seed {_s.get('seed')}) | {_cm:.4f} | {_v} | {_comp} | "
                       f"[pocketwall-{_rnd}-artifact-{_tag}](https://www.kaggle.com/datasets/{_acc}/pocketwall-{_rnd}-artifact-{_tag}/) |")
-                _win = [s for s in _rs if s.get("beats_baseline") and s.get("visual_ok")]
+                _noise_floor = {"r2": 0.0, "r3": 0.0, "r4": 0.005}
+                _win = [s for s in _rs if s.get("beats_baseline") and s.get("visual_ok")
+                        and (s.get("clip_mean", 0) - s.get("baseline_clip", 0)) > _noise_floor.get(_rnd, 0.0)]
                 if _win:
                     _b = max(_win, key=lambda s: s.get("clip_mean", 0))
                     A("")
@@ -940,7 +949,12 @@ def render_readme(st):
                           "(precompiled QNN context binary + int8 ONNX source, AI Hub S24-family).")
                 else:
                     A("")
-                    A(f"_{_rnd} has not passed the gate (CLIP floor + composition); the clean base remains the phone model._")
+                    if _rnd == "r4":
+                        A(f"_{_rnd} trained cleanly but its margins sit inside the eval-seed noise "
+                          f"floor (the unchanged champion scored 0.3107-0.3255 across the three "
+                          f"kernels); the r3 champion retains the crown._")
+                    else:
+                        A(f"_{_rnd} has not passed the gate (CLIP floor + composition); the clean base remains the phone model._")
     else:
         A("_Quantization in progress — the CLIP-scored table with download links")
         A("appears here automatically once the quant kernels land._")
