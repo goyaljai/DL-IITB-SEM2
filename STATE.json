@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T02:54:53Z",
-  "cycle": 431,
+  "updated_at": "2026-12-19T03:05:04Z",
+  "cycle": 432,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -214,8 +214,8 @@
       "phase": "R4_REFINE",
       "when": "now",
       "not_before": "2026-12-19T00:30:00Z",
-      "done": false,
-      "attempts": 3
+      "done": true,
+      "attempts": 4
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -998,18 +998,29 @@
       "ts": "2026-12-19T02:54:53Z",
       "event": "requeue",
       "detail": "priyankabaiiiii/pw-qlora4-a"
+    },
+    {
+      "ts": "2026-12-19T03:05:04Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-qlora4-a"
     }
   ],
   "accounts": {
     "priyankabaiiiii": {
       "tag": "A",
-      "job": null,
+      "job": {
+        "kernel": "pw-qlora4-a",
+        "phase": "R4_REFINE",
+        "action": "poll",
+        "retries": 0,
+        "dispatched_at": "2026-12-19T03:05:04Z"
+      },
       "quota_gpu_remaining": 28.07,
-      "quota_checked_at": "2026-12-19T02:54:50Z",
-      "last_error": "kernel failed after 2 retries",
+      "quota_checked_at": "2026-12-19T03:04:52Z",
+      "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
-        "count": 3
+        "count": 4
       }
     },
     "jaigoyalbaiiiii": {
@@ -1021,8 +1032,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-19T02:34:58Z"
       },
-      "quota_gpu_remaining": 28.22,
-      "quota_checked_at": "2026-12-19T02:54:50Z",
+      "quota_gpu_remaining": 28.05,
+      "quota_checked_at": "2026-12-19T03:04:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1038,8 +1049,8 @@
         "retries": 2,
         "dispatched_at": "2026-12-19T02:34:58Z"
       },
-      "quota_gpu_remaining": 28.28,
-      "quota_checked_at": "2026-12-19T02:54:50Z",
+      "quota_gpu_remaining": 28.11,
+      "quota_checked_at": "2026-12-19T03:04:51Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
