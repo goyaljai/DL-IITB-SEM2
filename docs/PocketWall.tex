@@ -1185,6 +1185,23 @@ quantization-aware adapter could recover). If the gap is small, precision is
 not the bottleneck and round 5 would saturate like round 4 --- a result
 worth having before spending the compute, not after.
 
+The probe itself needed two attempts, and the first failure was another
+lesson from the same family. Attempt one paired a twelve-prompt fp16 batch
+against twelve single-prompt int8 renders and reported the quantized model
+\emph{ahead} by $0.018$, with per-prompt deltas out to $\pm0.065$ --- not
+quantization, but two different rolls of the sampler: a batch of twelve and
+twelve draws of one consume the random stream differently, and over four
+chaotic denoising steps a different starting point is a different image. A
+paired protocol must hold the sampler fixed, not merely the seed. Attempt
+two --- batch-1 on both sides, per-prompt seeds --- found the shipped int8
+within $\pm0.015$ of its fp16 self on eleven of twelve prompts (one prompt
+still moved $0.041$: the same seed and latent can land on a visibly
+different image once the weights are perturbed at all), composition ratio
+$0.99$, mean gap $-0.008$: the quantized artifact, if anything, measured
+ahead. The ceiling for a quantization-aware adapter is therefore zero within
+noise, and round 5 was not spent --- the probe cost half an hour; the round
+would have cost hours and returned round 4 again.
+
 \textbf{Domain matching is the one law so far.} Round 3's recipe worked
 because it trained where the distilled model lives --- native $512^2$, the
 few-step timestep grid --- after tall training broke the four-step shortcut.
@@ -1194,10 +1211,16 @@ the quantizer's error into its correction instead of being quantized on top
 of it --- the same instinct as QLoRA and QA-LoRA in the literature, aimed
 here at a deployment artifact rather than a training budget. Its gate is
 already honest: floor = the champion as int8, judge = the paired fixed-seed
-harness, pointer moves only if the margin clears the noise floor. Negative
-results compound: round 4's null, the noise floor, and the quantization gap
-together draw a map of where the remaining error can and cannot live --- and
-a report that knows where \emph{not} to look next is the useful kind.
+harness, pointer moves only if the margin clears the noise floor. The
+probe's verdict cancelled the round before it launched: with the shipped
+int8 already statistically indistinguishable from full precision, there is
+no quantization error for an adapter to absorb --- the law that would have
+justified round 5 is the same one that votes it down. The design stays in
+the repo for the day an artifact shows a real gap. Negative results
+compound: round 4's null, the noise floor, and the measured quantization
+ceiling together draw a map of where the remaining error can and cannot
+live --- and a report that knows where \emph{not} to look next is the useful
+kind.
 
 \begin{callout}{orange}{Pitfall: generated code is code}
 Round 4's first deployment crashed before training: an automation script
