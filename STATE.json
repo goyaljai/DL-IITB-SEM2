@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T01:54:47Z",
-  "cycle": 425,
+  "updated_at": "2026-12-19T02:04:50Z",
+  "cycle": 426,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -215,7 +215,7 @@
       "when": "now",
       "not_before": "2026-12-19T00:30:00Z",
       "done": true,
-      "attempts": 2
+      "attempts": 3
     },
     {
       "account": "jaigoyalbaiiiii",
@@ -981,12 +981,12 @@
       "job": {
         "kernel": "pw-qlora4-a",
         "phase": "R4_REFINE",
-        "action": "poll",
-        "retries": 1,
+        "action": "dispatch",
+        "retries": 2,
         "dispatched_at": "2026-12-19T01:24:52Z"
       },
-      "quota_gpu_remaining": 28.87,
-      "quota_checked_at": "2026-12-19T01:54:46Z",
+      "quota_gpu_remaining": 28.72,
+      "quota_checked_at": "2026-12-19T02:04:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1002,8 +1002,8 @@
         "retries": 1,
         "dispatched_at": "2026-12-19T01:34:55Z"
       },
-      "quota_gpu_remaining": 28.96,
-      "quota_checked_at": "2026-12-19T01:54:45Z",
+      "quota_gpu_remaining": 28.79,
+      "quota_checked_at": "2026-12-19T02:04:48Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1019,8 +1019,8 @@
         "retries": 1,
         "dispatched_at": "2026-12-19T01:34:54Z"
       },
-      "quota_gpu_remaining": 28.98,
-      "quota_checked_at": "2026-12-19T01:54:46Z",
+      "quota_gpu_remaining": 28.81,
+      "quota_checked_at": "2026-12-19T02:04:47Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
