@@ -935,6 +935,9 @@ def render_readme(st):
                     A(f"🏆 **New phone model: {_rnd}** ({_b.get('account')}, CLIP "
                       f"{_b.get('clip_mean'):.4f} vs base {_b.get('baseline_clip'):.4f}, composition ok). "
                       "All earlier rounds stay published; nothing is ever removed.")
+                    if _rnd == "r3":
+                        A(" Snapdragon NPU build: [`pocketwall-r3-qnn-b`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r3-qnn-b) "
+                          "(precompiled QNN context binary + int8 ONNX source, AI Hub S24-family).")
                 else:
                     A("")
                     A(f"_{_rnd} has not passed the gate (CLIP floor + composition); the clean base remains the phone model._")

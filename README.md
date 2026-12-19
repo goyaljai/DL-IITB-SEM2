@@ -201,6 +201,7 @@ _r2 has not passed the gate (CLIP floor + composition); the clean base remains t
 | priyankabaiiiii (seed 144) | 0.3230 | beats base (0.3230 > 0.3175) | 0.13 (smudge) | [pocketwall-r3-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r3-artifact-a/) |
 
 🏆 **New phone model: r3** (jaigoyalbaiiiii, CLIP 0.3176 vs base 0.3111, composition ok). All earlier rounds stay published; nothing is ever removed.
+ Snapdragon NPU build: [`pocketwall-r3-qnn-b`](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r3-qnn-b) (precompiled QNN context binary + int8 ONNX source, AI Hub S24-family).
 
 ## Variant roadmap
 
