@@ -35,17 +35,19 @@
 }{\end{minipage}\par\vspace{6pt}}
 
 % simpler robust box: colored title bar + tinted body in one fcolorbox
-\newenvironment{callout}[2]{%
+\NewDocumentEnvironment{callout}{mm +b}{%
   \par\vspace{8pt}\noindent
   \begin{minipage}{\linewidth}
   \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\textbf{#2}}}\\[-\fboxsep]
-  \fcolorbox{#1}{#1!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{6pt}\color{black}%
-}{\vspace{6pt}\end{minipage}}\end{minipage}\par\vspace{8pt}}
+  \fcolorbox{#1}{#1!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{6pt}\color{black}#3\vspace{6pt}\end{minipage}}%
+  \end{minipage}\par\vspace{8pt}%
+}{}
 
-\newenvironment{codebox}{%
+\NewDocumentEnvironment{codebox}{+b}{%
   \par\vspace{4pt}\noindent
-  \fcolorbox{black!35}{codegray}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{4pt}\small\ttfamily
-}{\vspace{4pt}\end{minipage}}\par\vspace{4pt}}
+  \fcolorbox{black!35}{codegray}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-4pt}\vspace{4pt}\small\ttfamily #1\vspace{4pt}\end{minipage}}%
+  \par\vspace{4pt}%
+}{}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -184,11 +186,11 @@ is the difference between seconds and minutes.
 \begin{center}
 \fbox{prompt ``neon tokyo alley''}\;$\rightarrow$\;
 \fbox{CLIP encoder}\;$\rightarrow$\;
-\fbox{77 embeddings}\[8pt]
+\fbox{77 embeddings}\\[8pt]
 \fbox{pure noise $4{\times}64{\times}112$}\;$\rightarrow$\;
 \fbox{UNet: predict noise}\;$\rightarrow$\;
 \fbox{subtract}\;$\rightarrow$\;
-\fbox{repeat $\times$ 4}\[8pt]
+\fbox{repeat $\times$ 4}\\[8pt]
 \fbox{denoised latent}\;$\rightarrow$\;
 \fbox{VAE decoder}\;$\rightarrow$\;
 \colorbox{greenok}{\fbox{512$\times$896 wallpaper}}
@@ -198,6 +200,29 @@ is the difference between seconds and minutes.
 condition; the middle row walks noise back to a latent in four UNet passes; the
 bottom row turns the latent into pixels. On the phone, the middle row is the
 expensive part --- hence int4.
+
+\subsection{Distillation, properly}
+
+Where does a ``distilled'' model come from? Start with a \emph{teacher}:
+Stable Diffusion 2.1 makes beautiful images but needs 20--50 steps to do it.
+\textbf{Distillation} trains a \emph{student} to reach the same result in far
+fewer steps --- the student never sees the teacher's training data, only its
+\emph{behaviour}. SD-Turbo's flavour is \textbf{adversarial distillation}
+(ADD): a discriminator network scores whether the student's 1--4-step outputs
+look like the teacher's outputs, and a second loss keeps the student close to
+the teacher's answers. Teacher walks; student jumps.
+
+Why bother? The phone. Fifty steps times two guidance passes is minutes of
+compute; four single passes is seconds. That is the entire reason a distilled
+model was chosen as the base.
+
+The catch, which the whole of Section 9 lives with: the student's jumping
+ability is a \emph{learned trick held in its weights} --- the ``distilled
+machinery'': the UNet's parameters \emph{plus} the exact conditions the trick
+was calibrated for (the timestep grid, the $512 \times 512$ resolution).
+Retrain the student casually and the trick un-learns; the walker returns and
+the jumper is gone. Fine-tuning a distilled model is therefore not like
+fine-tuning a normal one --- it needs its own, much gentler recipe.
 
 \section{The data}
 
@@ -317,6 +342,37 @@ Seeds & 11, 22, 33 & Three identical runs, different randomness --- see Section 
 \end{tabular}
 \end{center}
 
+\subsection{The three knobs, with intuition}
+
+Every training run is steered by three numbers. They look like bookkeeping;
+they are actually the three ways a run can succeed or fail, and the round
+history (Section 9) is really the story of setting them wrong twice and then
+less wrong.
+
+\textbf{Rank $r$} --- \emph{how much the adapter is allowed to change.}
+The correction $W' = W + \tfrac{\alpha}{r}BA$ passes through a bottleneck $r$
+numbers wide; $r{=}64$ is about 45M parameters (5\% of the UNet). A wider
+bottleneck can learn a bigger style shift \emph{and} break more of the base.
+Think of it as the size of the pen you hand the trainee: round 1 wrote with a
+marker ($r{=}64$), round 2 with a paint roller ($r{=}128$), round 3 with a
+pencil ($r{=}16$).
+
+\textbf{Learning rate} --- \emph{how big each correction step is.} Each
+update moves the weights by $\text{lr}\times(\text{gradient direction})$:
+$W \leftarrow W - \text{lr}\,\nabla L$. It is the steering gain: too small and
+nothing is learned; too large and every swerve overshoots --- $10^{-4}$
+bulldozed composition in round 1, $5{\times}10^{-5}$ still overshot in round
+2, $10^{-5}$ is round 3's deliberate nudge. A short \textbf{warmup} ramps lr
+from zero over the first $\approx$50 steps so the first noisy gradients do
+not shove a fresh adapter.
+
+\textbf{Steps} --- \emph{how long you train.} One step = one update from one
+image--caption pair (batch size 1), so 5{,}000 steps $\approx$ 60\% of the
+8.3k pairs seen once. More steps are \emph{not} more better: round 2's ladder
+scored 2{,}000 steps best and 5{,}000 worse --- past some point the model is
+no longer learning the style, only forgetting the base. That is why rounds
+save a \textbf{checkpoint ladder} and ship the best point, not the last one.
+
 \section{Three models and an automatic judge}
 
 \subsection{Why three seeds?}
@@ -374,6 +430,37 @@ prompts before the gate accepted it. The winner's merged weights then feed the
 three device variants: the CPU build (int8/int4 ONNX), the TFLite build for
 GPU-delegate chipsets, and the QNN context binary for Hexagon NPUs ---
 published as model artifacts for the app to download.
+
+\medskip
+\noindent\textbf{Post-script --- the review that mattered.} A later, slower
+visual pass over the winner's own preview grid told a harsher truth than the
+table: the images had collapsed into abstract texture. The relative ranking
+was blind to it because \emph{all three} candidates had drifted the same way
+--- twenty thousand steps at $10^{-4}$ had washed out composition, and CLIP,
+comparing image to prompt, still found the prompts' objects in the smear.
+Two lessons, both now load-bearing in Section 9: a gate needs an
+\emph{absolute floor} (the untouched base model), not just a ranking among
+candidates; and the visual pass is a \emph{gate}, not a courtesy.
+
+\subsection{Training, testing, and the control arm}
+
+The two words behind everything so far. \textbf{Training} is the weight
+adjustment: show the model a batch, measure the loss, step the optimizer,
+repeat --- the loop of Section 4.2. \textbf{Testing} (evaluation) is the
+opposite ritual: freeze every weight, then measure on inputs the model never
+trained on --- here, twelve fixed wallpaper prompts scored by CLIP and by
+eyes. Only the second ritual tells the truth, because a model can always get
+better at the data it just studied.
+
+One more piece of scientific hygiene the first round lacked: the
+\textbf{control arm}. Every experiment needs a ``do nothing'' group to be
+meaningful --- a new medicine is compared against a placebo, not against
+other unproven medicines. Our control is the \textbf{baseline}: the untouched
+base model, scored on the identical twelve prompts. Round 1's mistake was
+exactly a missing control --- three fine-tunes were ranked against each
+other, and the tallest dwarf won. Every round since is judged against the
+baseline first (the \emph{absolute floor}) and only then against its
+siblings.
 
 \section{Quantization: from gigabytes to grams}
 
@@ -532,17 +619,12 @@ this by hand is an SDK installation plus per-device tuning. \textbf{Qualcomm AI
 Hub} replaces that with a cloud API:
 
 \begin{codebox}
-job = hub.submit\_compile\_job(\\
-\ \ \ \ model='unet.fp32.onnx', device=hub.Device('Samsung Galaxy S24 (Family)'),\\
-\ \ \ \ input\_specs=dict(sample=(1,4,112,64), timestep=(1,),\\
-\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ encoder\_hidden\_states=(1,77,1024)),\\
-\ \ \ \ options='--target\_runtime onnx')\\
-qjob = hub.submit\_quantize\_job(model=job.get\_target\_model(),\\
-\ \ \ \ calibration\_data=calibration\_batches,\\
-\ \ \ \ weights\_dtype=hub.QuantizeDtype.INT8,\\
-\ \ \ \ activations\_dtype=hub.QuantizeDtype.INT8)\\
-qnn\_job = hub.submit\_compile\_job(model=qjob.get\_target\_model(), device=device,\\
-\ \ \ \ options='--target\_runtime qnn\_context\_binary --quantize\_io')
+\# local first (Section 6.3): merge + fp32 export + int8 quantize,\\
+\# producing the single-file unet.int8.onnx (no sidecar)\\
+job = hub.submit\_compile\_job(model='unet.int8.onnx',\\
+\ \ \ \ device=hub.Device('Samsung Galaxy S24 (Family)'),\\
+\ \ \ \ options='--target\_runtime precompiled\_qnn\_onnx --quantize\_io')\\
+job.get\_target\_model() \# downloads unet\_qnn\_context.bin.onnx.zip
 \end{codebox}
 
 Three steps take the merged UNet to the NPU. First the weights are quantized
@@ -581,11 +663,13 @@ die and be replaced.
 \item A \textbf{quota-aware dispatcher} picks the worker with the most remaining
 GPU hours and submits the next stage: data preparation, a training chunk, an
 evaluation, a quantization pass.
-\item \textbf{Checkpoint chaining}: every training chunk saves its state, and
-the next worker resumes from it --- a 12-hour training job is really four 3-hour
-stitches across three GPUs.
-\item An \textbf{automatic gate}: after training, each candidate is scored
-(CLIP, Section 5) against the incumbent; only improvements ship.
+\item \textbf{Checkpoint chaining} (superseded): early rounds stitched long
+jobs across workers through saved chunk state; production rounds now run as
+single bounded jobs with an in-run checkpoint ladder (Section 9.2).
+\item An \textbf{automatic gate}: after training, each candidate must beat the
+\emph{untouched base model} on CLIP \emph{and} pass the composition
+(edge-density) check --- the absolute floor and the automated eyes of
+Section 9. Only a double pass moves the phone-model pointer.
 \item The \textbf{README renders itself}: status, per-worker quota, metrics,
 preview grids and download links are committed by the automation on every cycle.
 \end{itemize}
@@ -595,12 +679,278 @@ build (universal), the TFLite build for GPU-delegate devices, and the QNN
 context binary for Snapdragon NPUs --- one trained model, three
 device-optimised packages.
 
+\section{Rounds: post-training the shipped model}
+
+Shipping round 1 was the beginning, not the end. The same machinery that
+produced it now runs \emph{quality rounds} --- each one a stronger fine-tuning
+recipe, judged by a gate that itself gets stricter as we learn, and published
+as \textbf{new versioned artifacts} so that nothing ever replaces anything:
+round $n$'s datasets keep their own names (and the dataset store keeps every
+version of every dataset automatically), the README renders a rounds table with all links,
+and the ``phone model'' pointer only moves forward when a round actually beats
+its predecessor.
+
+\subsection{The course concepts, translated}
+
+\begin{center}
+\begin{tabular}{lp{8.2cm}}
+\toprule
+Text-model concept & Our diffusion equivalent \\
+\midrule
+Instruction tuning & \textbf{Prompt-schema post-training}: every caption is wrapped into a structured instruction --- \texttt{phone wallpaper, \{caption\}, \{style$_1$\}, \{style$_2$\}, highly detailed, clean composition} --- so the model learns to \emph{obey} style tokens (pastel, night neon, ghibli-esque, \dots) instead of ignoring them \\
+QLoRA (4-bit frozen base + fp32 adapters) & The same trick frees memory for a \textbf{doubled rank} ($r{=}128$) on the same T4; round 2 trains from the \textbf{clean base} --- the round-1 winner is quarantined (Section 9.2), so rank doubles without inheriting its collapse \\
+Adapter stacking & \textbf{Refinement} (from round 3 on): the reigning champion merges, then a fresh LoRA trains on top at half the learning rate --- polishing, not reshaping \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The round-1 post-mortem: three fixes to the gate}
+
+Round 1's winner scored highest of three candidates and failed the only review
+that matters --- looking at it. The autopsy generalises into round 2's design:
+
+\begin{enumerate}
+\item \textbf{An absolute floor, not a relative podium.} Comparing candidates
+only to each other crowns the tallest dwarf: when all three runs drift into
+texture, the best smear still wins. Round 2 scores every checkpoint against
+the \emph{untouched base model} on the same twelve prompts --- the gate
+question is ``better than doing nothing?'' \emph{before} ``best of the three?''
+\item \textbf{A checkpoint ladder, not a single finish line.} Twenty thousand
+steps at $10^{-4}$ destroyed composition; a gentle five thousand
+($5{\times}10^{-5}$) might undershoot. Saving and judging at 2{,}000, 3{,}500
+and 5{,}000 steps turns the step-count gamble into a multiple-choice question:
+the best \emph{point} on the curve ships, not the last one.
+\item \textbf{Eyes are a gate.} Every checkpoint renders a preview grid on
+fixed prompts, and a human looks at it before the champion pointer moves.
+CLIP can rank; it cannot see.
+\end{enumerate}
+
+\subsection{Round 2 in one flow}
+
+\begin{center}
+\fbox{clean base $v0$}\;$\rightarrow$\;
+\fbox{schema-wrapped pairs}\;$\rightarrow$\;
+\fbox{QLoRA $r{=}128$, lr $5{\times}10^{-5}$, 5{,}000 steps}\\[6pt]
+\fbox{ladder: 2k / 3.5k / 5k}\;$\rightarrow$\;
+\fbox{per-checkpoint CLIP vs \textbf{base} floor}\;$\rightarrow$\;
+\fbox{visual pass}\;$\rightarrow$\;
+\colorbox{greenok}{\fbox{$v2$ slugs}}\;/\;
+\fbox{base stays champion}
+\end{center}
+
+\noindent\textbf{Figure 6:} A quality round after the post-mortem. The gate is
+now two-stage --- a checkpoint must beat the \emph{base} on CLIP and survive a
+visual pass --- and it decides the pointer, not the publication: round-2
+artifacts ship either way (marked experimental if they lose), and the rounds
+table in the README shows both generations side by side. The style pool
+includes \emph{ghibli-esque} --- a watercolor instruction the model learns to
+answer, with zero scraped-artwork risk.
+
+\begin{callout}{navy}{Pitfall: \texttt{strict=False} can lie}
+Loading LoRA weights with \texttt{load\_state\_dict(..., strict=False)}
+silently ignores every key the model does not have. If the evaluation pipe
+forgot to \texttt{add\_adapter} first, the ``checkpoint evaluation'' quietly
+runs the plain base model, scores identically to the baseline, and looks
+green. A harness that cannot crash is not necessarily a harness that is right
+--- check the loader's \texttt{unexpected\_keys}, or better, assert the adapter
+actually changed the output.
+\end{callout}
+
+\subsection{Round 2, for real: the gate catches the recipe}
+
+Round 2 ran end to end. Every checkpoint, on all three seeds, failed both
+halves of the gate: CLIP \emph{below} the untouched base (best 0.2279 vs
+0.3086) and composition collapsed into the same abstract texture as round 1
+(the automated edge-density check scored 0.09--0.13 against the 0.7 floor).
+The ladder told the story in one line: 2{,}000 steps was the \emph{best}
+point and 5{,}000 was worse --- more standard training, more destruction.
+
+\medskip
+\noindent\textbf{Why standard fine-tuning breaks a distilled model.}
+A vanilla diffusion model is a \emph{walker}: it reaches the clean image in
+fifty small, forgiving steps, so each step only has to be roughly right.
+SD-Turbo is a distilled \emph{jumper}: adversarial distillation (ADD)
+re-trained it to land the same result in four enormous leaps. Those leaps
+are only possible because every weight participates in a finely balanced
+shortcut --- the first step alone must do a quarter of the whole trajectory's
+work. That solution is a \emph{sharp} optimum: nudge the machinery and the
+leap misses. Classic fine-tuning applies exactly such a nudge, three ways at
+once. First, the \emph{objective} is wrong for a jumper: epsilon-mse at
+random timesteps rewards being a good many-step walker everywhere, which
+actively un-teaches the four-leap shortcut. Second, the \emph{timesteps} are
+wrong: gradients drawn uniformly from $[0, 1000]$ spend $\approx 99.6\%$ of
+their pressure on timesteps the phone never visits, eroding the four that
+matter. Third --- and we suspect this was the dominant factor --- the
+\emph{resolution} is wrong: the distillation was calibrated at
+$512 \times 512$, where object scale and edge frequency per latent cell are
+baked into the shortcut; training at $512 \times 896$ asks the model to
+adapt its spatial statistics, and the calibration breaks. Community
+experience agrees: LoRAs that succeed on Turbo-class models train at the
+native resolution and only \emph{infer} at other sizes.
+
+\medskip
+\noindent\textbf{Why the composition check sees what CLIP cannot.} CLIP
+compares an image to its prompt; a smear of smoky browns still contains
+``mountain-ish'' textures, so it scores 0.22 while being worthless as a
+wallpaper. Edge density is the opposite kind of probe: it ignores content
+entirely and measures how much \emph{structure} an image has. Coherent
+scenes are full of crisp boundaries (ratio $\approx 1$); smudges are
+low-frequency mush (0.09--0.13). One numpy line --- mean $|$gradient$|$ of
+the checkpoint grid divided by the baseline grid's --- became the automated
+pair of eyes the pipeline was missing.
+
+\medskip
+\noindent\textbf{Edge density, measured and calibrated.} An \emph{edge} is
+simply a place where pixel intensity changes fast --- object boundaries,
+textures, text. To measure it: grayscale the preview grid, difference
+neighbouring pixels horizontally and vertically, and average the absolute
+value --- one number, $\mathrm{mean}\,|\nabla I|$. The
+\textbf{composition ratio} divides the checkpoint grid's number by the
+baseline grid's, so a coherent checkpoint scores $\approx 1$ by construction.
+Where did the 0.7 floor come from? From measurement, not theory: round 2's
+real grids showed coherent baselines at $\approx 1$ and every smudged
+checkpoint at 0.09--0.13 --- a wide empty band in between. The 0.7 threshold
+sits in that band: far above mush, lenient toward style shifts that keep
+structure. If a future style \emph{legitimately} softens edges (watercolour
+is softer than neon), the threshold can be revisited --- a threshold is a
+policy, not a law of nature.
+
+\subsection{Round 3: the distill-aware recipe}
+
+Each fix answers one failure mode from the autopsy, and the guiding idea is
+\emph{disturb the shortcut as little as possible}:
+
+\begin{enumerate}
+\item \textbf{Train at the native resolution.} $512 \times 512$ centre-crops
+for training; the phone still infers tall. Distilled models tolerate tall
+\emph{inference} but not tall \emph{training}.
+\item \textbf{Train only at the phone's timesteps.} The 4-step UniPC grid
+$\{999, 749, 499, 249\}$ --- the adapter learns corrections exactly where the
+phone operates, instead of being dragged across the full thousand-step range.
+\item \textbf{A micro-LoRA.} Rank 16 at $10^{-5}$ with a short warmup and a
+500/1000/1500 ladder --- the smallest update that can still move style.
+\item \textbf{The gate runs inside the kernel now.} Each checkpoint's preview
+grid is scored for edge density against the baseline grid; the verdict
+(\texttt{composition\_ratio}, \texttt{visual\_ok}) ships in
+\texttt{stats.json}, and the README's pointer moves only on CLIP \emph{and}
+composition together.
+\end{enumerate}
+
+Whether it works is an empirical question --- Section 9.6 has the answer.
+
+\subsection{Round 3, for real: the first pass}
+
+Round 3 ran end to end on all three seeds --- about one hour each, the
+shortest round yet. Two of the three beat the untouched base on CLIP at
+checkpoint 500 (0.3176 and 0.3160 against base 0.3111), and the human visual
+pass found all three 500-grids \emph{coherent}: the same twelve scenes as the
+baseline, composition intact, only the finest texture softly painted. The
+ladder's later checkpoints (1000, 1500) slid into a milky haze. Seed 166,
+checkpoint 500, is the new phone model --- the first fine-tune in the project
+to beat the base honestly.
+
+\textbf{Why it worked.} Each ingredient answered one measured failure. The
+native $512 \times 512$ crop kept the distillation's spatial calibration
+intact --- object scale and edge frequency per latent cell are baked into the
+shortcut, and tall training had forced the model to relearn both at once. The
+four-timestep grid moved 100\% of the gradient pressure onto the phone's
+operating points, where random sampling had spent 0.4\%. And the micro-LoRA
+nudged the sharp optimum instead of bulldozing it: rank 16 at $10^{-5}$ moves
+style without un-teaching the leap. \emph{Disturb the shortcut as little as
+possible} stopped being a slogan and became a measured result.
+
+\textbf{Why it was fast.} Pure arithmetic. A $512 \times 896$ image is a
+$64 \times 112$ latent (7{,}168 cells); a $512 \times 512$ crop is
+$64 \times 64$ (4{,}096) --- 1.75$\times$ cheaper per step, and attention,
+which scales quadratically in the cell count, saves nearly 3$\times$ on its
+layers. Combined with 1{,}500 steps instead of 5{,}000: 6.1M cell-steps
+against round 2's 35.8M, about 5.9$\times$ less training work. Wall-clock fell
+2.5 hours to 61 minutes rather than 5.9$\times$ because every round pays a
+fixed $\approx$25 minutes of model loading, QA grids and export. The same
+calibration respect that fixed the quality also made the round cheap.
+
+\textbf{The haze, and CLIP's second blindness.} The round's \emph{highest}
+CLIP score (0.3230) belonged to seed 144's checkpoint 1000 --- a grid of
+milky, fog-shrouded scenes. For the second time in the project, CLIP ranked
+the worst-looking checkpoint the best: the smear still contains the prompt's
+objects, so a metric that compares content but cannot see structure is fooled.
+The composition probe and the human pass both rejected it. A metric that
+cannot see must never be the only gate.
+
+\textbf{The threshold moved --- on purpose.} The 0.7 composition floor,
+calibrated on round 2's smudges, flagged round 3's coherent 500-grids
+(0.39--0.44) as failures: edge density cannot tell ``texture softly painted''
+from ``structure destroyed''. Three rounds give measured bands --- smudge
+0.09--0.13, haze 0.12--0.14, soft-coherent 0.39--0.44, untouched base
+$\approx$ 1.0 --- and the floor moved to 0.3, inside the empty band. This is
+the calibration note from Section 9.4 doing its job: a threshold is a policy,
+and policy follows measurement.
+
+\subsection{Round 4: champion-stacked refinement}
+
+Round 4 does not start from the clean base --- it starts from the round-3
+champion. Its LoRA is \emph{merged} into the base weights first
+($W \leftarrow W + \frac{\alpha}{r}BA$ per layer, 128 layers, verified
+numerically before launch), and a \emph{fresh} micro-LoRA (rank 16,
+$5{\times}10^{-6}$ --- half of round 3's rate) trains on top with a
+250/500/750 ladder. Three ideas stack here. \textbf{Refinement, not
+remodelling}: round 3's images were coherent but slightly soft, so the second
+pass polishes with a lighter hand. \textbf{The ladder moves earlier}: round
+3's best point was its first checkpoint, so round 4 probes the unexplored
+region below 500 steps. \textbf{The floor rises}: the gate is no longer the
+clean base but the champion itself --- its CLIP is the baseline and its grid
+is the composition reference, because a refinement that does not beat what it
+refines is worthless.
+
+The answer came back no, and the way the gate said no is the deepest lesson
+in this report. All three runs trained cleanly in about fifty minutes and
+cleared their floors on paper: seed 244 reached $0.3121$ at checkpoint 500
+against a floor of $0.3107$, seed 266 $0.3261$ at checkpoint 250 against
+$0.3255$, seed 255 $0.3188$ at checkpoint 750 against $0.3158$. But every
+margin is smaller than the measurement itself. The same champion, merged and
+evaluated unchanged inside the three kernels, scored $0.3107$, $0.3255$ and
+$0.3158$ --- a spread of $0.015$ produced by nothing but a different
+evaluation seed. Nor is that spread only a number: the champion's grid came
+back crisp in one kernel, vivid in another and hazed in a third, same weights
+each time. A gate that cannot tell a $+0.003$ refinement from a re-roll of
+the dice must not move the crown; the paired floor exists precisely so that
+only a delta larger than seed noise can, and no delta was. The grids agreed
+--- within each kernel the winner is visually indistinguishable from its own
+floor --- and the composition probe agreed from its side: every round-4
+winner sits closer to the base ($0.53$--$0.89$) than the champion itself
+($0.42$), the signature of a model nudged back toward where it started, not
+forward. The champion keeps the phone. Round 4's deliverable is the negative
+result the design was built to catch honestly: the distill-aware recipe is a
+local optimum, refinement on top of it is saturated, and the gate held its
+ground against noise --- which is what a gate is for.
+
+\begin{callout}{orange}{Pitfall: generated code is code}
+Round 4's first deployment crashed before training: an automation script
+patched a generated notebook by inserting a block after the \emph{first line}
+of a multi-line \texttt{add\_adapter(...)} call --- one unclosed parenthesis,
+a \texttt{SyntaxError}, two workers down. String surgery does not know
+grammar; a parser does. The pipeline now parses every generated cell with
+\texttt{ast.parse} before shipping, and the merge was smoke-tested on the real
+model (128/128 layers, zero misses). Generated code is code: parse it, run it
+small, then run it big.
+\end{callout}
+
 \section{Glossary}
 
-\begin{description}[leftmargin=2em, style=nextline]
+\begin{description}[leftmargin=2em, style=nextline, itemsep=1pt, topsep=3pt, parsep=2pt]
+\item[Baseline floor] The gate design that scores candidates against the
+\emph{untouched base model} on identical prompts, so a round must beat doing
+nothing before it may beat its siblings (Section 9.2).
 \item[Checkpoint] A saved snapshot of trained weights. Here it means the
 $B$ and $A$ matrices of one LoRA run (about 45\,M parameters, $\approx$50\,MB)
 --- tiny because the 860M-parameter base is frozen and never saved.
+\item[Checkpoint ladder] Saving and judging at several step counts (2{,}000,
+3{,}500, 5{,}000) instead of only at the end, so the best point on the
+training curve ships rather than the last (Section 9.2).
+\item[Distillation] Compressing a model's \emph{behaviour} into a cheaper
+student: SD-Turbo learned in 1--4 steps what its teacher (SD 2.1) needs
+20--50 steps for, by training against the teacher's outputs rather than its
+data (Section 2.4).
 \item[CLIP] A dual-encoder model that maps images and sentences into one shared
 embedding space, trained on image--caption pairs; the plumbing behind the
 automatic judge (Section 5.2).
@@ -649,5 +999,129 @@ fixed canvas without distortion.
 \item[CLIP score] Mean cosine similarity between CLIP image and text embeddings,
 $\times 100$; higher means the image matches the prompt.
 \end{description}
+
+\section{Interview questions}
+
+Asked the way a viva asks them --- answer aloud first, then check.
+
+\begin{enumerate}[itemsep=1pt, topsep=3pt, parsep=2pt]
+\item \textbf{Why generate wallpapers on the phone at all?} Server generation
+costs money per image, needs internet, and sees your prompts. On-device is
+free, offline and private; the price is fitting the model into $\approx$1\,GB
+and a few seconds --- the subject of Sections 6--7.
+\item \textbf{Why a distilled model as the base?} SD-Turbo generates in 4
+single passes what classic SD needs 20--50 guided steps for --- roughly a
+$10\times$ compute head start, the difference between seconds and minutes on
+a phone.
+\item \textbf{What is distillation?} Training a student to match a teacher's
+\emph{behaviour} (outputs) rather than its data. SD-Turbo used adversarial
+distillation: a discriminator pushes its few-step outputs toward the
+teacher's distribution (Section 2.4).
+\item \textbf{What is the latent, and why work there?} The VAE compresses
+$512{\times}896$ pixels to a $4{\times}64{\times}112$ latent --- $48\times$
+fewer numbers. The UNet runs entirely in latent space; that is why diffusion
+fits on a phone at all.
+\item \textbf{What does the UNet actually predict?} The noise $\epsilon$ that
+was added to the clean latent at timestep $t$; the loss is plain MSE,
+$\mathcal{L} = \mathbb{E}\,\lVert\epsilon_\theta(x_t,t,c)-\epsilon\rVert^2$.
+\item \textbf{Why LoRA instead of full fine-tuning?} Only $\approx$45M
+adapter parameters train (5\%), the frozen base keeps its general knowledge,
+and adapters merge into the base at export --- zero runtime overhead
+(Section 4).
+\item \textbf{Explain rank, learning rate, steps.} Rank = the width of the
+correction bottleneck (capacity to change, and to break). Learning rate = the
+size of each update step. Steps = how many updates; more is not better ---
+our ladder found 2{,}000 best and 5{,}000 worse (Section 4.4).
+\item \textbf{Why keep LoRA weights in fp32 on an fp16 base?} The optimizer's
+second-moment state ($\sim10^{-10}$) underflows to zero in fp16, the update
+divides by $\approx\epsilon$, and training explodes on step one. We hit
+exactly this; the fp32 cast is the fix.
+\item \textbf{What is the difference between training and testing?} Training
+adjusts weights on training pairs; testing freezes everything and measures on
+unseen prompts. Only the second tells the truth.
+\item \textbf{What is a control arm, and why did round 1 need one?} The
+``do-nothing'' group every experiment is compared against. Round 1 ranked
+three fine-tunes only against each other --- all three had collapsed, and the
+best smear still ``won''. The control (the untouched base) would have caught
+it instantly.
+\item \textbf{What is CLIP score, and what can it not see?} Cosine similarity
+between image and text embeddings, $\times100$ --- a cheap prompt-fidelity
+proxy. It cannot see composition: smudges scored 0.22 while being worthless,
+because a smear still contains ``mountain-ish'' texture.
+\item \textbf{What is edge density, and where did the 0.7 floor come from?}
+Mean $|$pixel difference$|$ across an image --- structure, ignoring content.
+Coherent grids score $\approx1$; round 2's smudges measured 0.09--0.13. The
+0.7 threshold sits in the empty band between, calibrated on real failures
+(Section 9.4).
+\item \textbf{Why did standard fine-tuning destroy SD-Turbo twice?} Three
+reasons: the epsilon-mse objective rewards many-step walking (un-teaching the
+few-step shortcut); random timesteps spend $\approx$99.6\% of gradient
+pressure away from the phone's four operating points; and training at
+$512{\times}896$ fights the $512^2$ spatial calibration the distillation was
+built at (Section 9.4).
+\item \textbf{So what does round 3 change?} Train at the native $512^2$,
+train only at the phone's four timesteps $\{999,749,499,249\}$, and use a
+micro-LoRA (rank 16, lr $10^{-5}$, $\le$1500 steps with a ladder) --- disturb
+the distilled shortcut as little as possible (Section 9.5).
+\item \textbf{Why quantize, and how?} The fp32 UNet is 3.4\,GB; per-32-weight
+int4 blocks with an fp16 scale shrink it to $\approx$0.55\,GB ($7\times$),
+with error controlled block-wise (Section 6).
+\item \textbf{Why does each chipset need its own artifact?} NPUs only run
+vendor-compiled graphs: Hexagon needs a QNN context binary, Tensor/Exynos are
+closed (TFLite on the GPU delegate), everything else falls back to CPU int4
+ONNX (Section 7.2).
+\item \textbf{What is a context binary?} A model compiled for one exact
+Hexagon NPU version --- fastest possible execution, but not portable across
+chipset generations.
+\item \textbf{Why publish every round, even failures?} Versioned artifacts
+are the lab notebook: a failure stays reproducible, the next round learns
+from it, and nothing is ever silently replaced. The pointer --- not the
+publication --- is what the gate controls.
+\end{enumerate}
+
+\subsection*{Android \& product (the Glance lock-screen angle)}
+
+\begin{enumerate}[itemsep=1pt, topsep=3pt, parsep=2pt]
+\item \textbf{Fine-tuning vs instruction tuning vs post-training?}
+Fine-tuning is any further training of a base model. Instruction tuning is
+the instruction-following flavour: examples wrapped in a command format so
+the model learns to \emph{obey} tokens, not just continue text. Our
+equivalent is prompt-schema post-training ---
+\texttt{phone wallpaper, \{caption\}, \{style\}} --- the wallpaper learns to
+obey style tokens (Section 9.1).
+\item \textbf{LoRA vs QLoRA?} LoRA freezes the base and trains low-rank
+corrections; QLoRA additionally keeps the frozen base in 4-bit and the
+adapters in fp32 --- same quality, a fraction of the training memory, which
+is what lets rank double on the same GPU.
+\item \textbf{w8a8 vs weight-only quantization?} w8a8 quantizes weights
+\emph{and} activations to int8 --- what NPU integer engines execute natively.
+Weight-only (int4 weights, fp16 compute) is smaller and easier on CPU
+accuracy, but activations stay float, so the NPU path prefers w8a8.
+\item \textbf{Per-tensor vs per-block scales?} One scale per tensor is
+smallest but crushes outlier channels; per-block (32 weights) tracks local
+magnitude at a tiny metadata cost --- the accuracy/size sweet spot we shipped
+(Section 6.2).
+\item \textbf{How does the app pick a runtime on an unknown phone?} Read the
+chipset (\texttt{ro.soc.model} and friends), then walk the fallback ladder:
+QNN context binary on Snapdragon $\rightarrow$ TFLite GPU delegate on
+Tensor/Exynos/MediaTek $\rightarrow$ CPU int4 ONNX everywhere else. The CPU
+build guarantees no device is left behind (Section 7.2).
+\item \textbf{Bundle the model in the APK or download it?} Download.
+Hundreds of MB don't belong in the binary; the app fetches the right variant
+once, caches it with the dataset version as the cache key, and updates
+out-of-band --- the same reason the artifacts are versioned datasets.
+\item \textbf{What breaks first on a low-end device?} Memory before speed:
+3.4\,GB fp32 never loads, hence the int4 build; then thermals --- a 4-step
+generation is scheduled on \textbf{charging + idle} constraints (WorkManager),
+never while the user watches the clock.
+\item \textbf{Wallpaper freshness on a lock screen?} Pre-generate a small
+pool in the background (constraints above), rotate per unlock or per day, and
+evict the oldest --- the user sees instant swaps, and generation cost is
+amortised and invisible.
+\item \textbf{Diffusion vs GAN/VAE for on-device generation?} GANs are fast
+but mode-collapse and are painful to condition; VAEs are fast but blurry.
+Diffusion wins on prompt-faithful quality, and distillation + int4 is what
+makes its cost acceptable on a phone.
+\end{enumerate}
 
 \end{document}
