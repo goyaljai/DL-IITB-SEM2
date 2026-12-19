@@ -138,7 +138,7 @@ three components:
 \toprule
 Component & Size & Role \\
 \midrule
-CLIP text encoder & $\approx$123M & Turns the prompt into 77 embedding vectors of length 1024 \\
+CLIP text encoder & $\approx$354M & Turns the prompt into 77 embedding vectors of length 1024 \\
 UNet & $\approx$860M & Removes noise from a latent, step by step, guided by those embeddings \\
 VAE (decoder) & $\approx$84M & Converts a $64 \times 112$ latent into a $512 \times 896$ image \\
 \bottomrule
@@ -586,10 +586,10 @@ The merged model ships three components:
 Component & fp32 & after quantization \\
 \midrule
 UNet (860M) & 3.4\,GB & $\approx$0.55\,GB (int4) \\
-Text encoder (123M) & 0.5\,GB & $\approx$0.12\,GB (int8) \\
+Text encoder (354M) & 1.4\,GB & $\approx$0.34\,GB (int8) \\
 VAE decoder & 0.34\,GB & fp16/fp32 (kept, it is small) \\
 \midrule
-\textbf{Total} & $\approx$4.2\,GB & $\approx$\textbf{1.0\,GB} \\
+\textbf{Total} & $\approx$5.2\,GB & $\approx$\textbf{1.3\,GB} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -621,11 +621,11 @@ values against the fp16 scale at runtime; 860M parameters shrink to roughly
 \begin{callout}{amber}{Why int4 and not int8?}
 int8 would be safer but doubles the size ($\approx$0.9\,GB for the UNet) and
 buys little speed on CPU. int4 block-wise quantization cuts the UNet to
-$\approx$0.55\,GB --- the difference between a 2\,GB download and a 1\,GB one,
+$\approx$0.55\,GB --- the difference between a 1.6\,GB bundle and a 1.25\,GB one,
 and between fitting and not fitting on a 4\,GB device. Diffusion UNets tolerate
 int4 well because each block's weights are locally similar; the fallback to
 int8 is one flag away if a device misbehaves. The first production round
-shipped the int8 build (total $\approx$1.2\,GB with text encoder and VAE); the
+shipped the int8 build (UNet $\approx$1.1\,GB; $\approx$1.8\,GB with text encoder and VAE); the
 int4 path slots in as the toolchain lands.
 \end{callout}
 
@@ -1268,7 +1268,7 @@ Asked the way a viva asks them --- answer aloud first, then check.
 \begin{enumerate}[itemsep=0pt, topsep=2pt, parsep=1pt]
 \item \textbf{Why generate wallpapers on the phone at all?} Server generation
 costs money per image, needs internet, and sees your prompts. On-device is
-free, offline and private; the price is fitting the model into $\approx$1\,GB
+free, offline and private; the price is fitting the model into $\approx$1.3\,GB
 and a few seconds --- the subject of Sections 6--7.
 \item \textbf{Why a distilled model as the base?} SD-Turbo generates in 4
 single passes what classic SD needs 20--50 guided steps for --- roughly a
