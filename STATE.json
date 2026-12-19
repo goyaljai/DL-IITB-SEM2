@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T04:14:59Z",
-  "cycle": 439,
+  "updated_at": "2026-12-19T04:31:32Z",
+  "cycle": 440,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -252,7 +252,9 @@
     "pw-qlora3-a",
     "pw-qlora3-b",
     "pw-qlora3-c",
-    "pw-qlora4-a"
+    "pw-qlora4-a",
+    "pw-qlora4-c",
+    "pw-qlora4-b"
   ],
   "artifacts": {
     "pw-toy": {
@@ -374,6 +376,22 @@
         "harvest_dir": "/root/pocketwall/harvest/pw-qlora4-a-1797653096",
         "dataset": "priyankabaiiiii/pocketwall-r4-ckpt-a",
         "artifact": "priyankabaiiiii/pocketwall-r4-artifact-a"
+      }
+    },
+    "pw-qlora4-c": {
+      "kitanshhhh": {
+        "harvested_at": "2026-12-19T04:28:41Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-qlora4-c-1797654299",
+        "dataset": "kitanshhhh/pocketwall-r4-ckpt-c",
+        "artifact": "kitanshhhh/pocketwall-r4-artifact-c"
+      }
+    },
+    "pw-qlora4-b": {
+      "jaigoyalbaiiiii": {
+        "harvested_at": "2026-12-19T04:28:44Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-qlora4-b-1797654300",
+        "dataset": "jaigoyalbaiiiii/pocketwall-r4-ckpt-b",
+        "artifact": "jaigoyalbaiiiii/pocketwall-r4-artifact-b"
       }
     }
   },
@@ -1047,6 +1065,16 @@
       "ts": "2026-12-19T04:11:29Z",
       "event": "harvest",
       "detail": "qlora priyankabaiiiii steps=750 clip=0.3121"
+    },
+    {
+      "ts": "2026-12-19T04:31:26Z",
+      "event": "harvest",
+      "detail": "qlora kitanshhhh steps=750 clip=0.3188"
+    },
+    {
+      "ts": "2026-12-19T04:31:32Z",
+      "event": "harvest",
+      "detail": "qlora jaigoyalbaiiiii steps=750 clip=0.3261"
     }
   ],
   "accounts": {
@@ -1054,7 +1082,7 @@
       "tag": "A",
       "job": null,
       "quota_gpu_remaining": 27.23,
-      "quota_checked_at": "2026-12-19T04:14:57Z",
+      "quota_checked_at": "2026-12-19T04:24:58Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1066,12 +1094,12 @@
       "job": {
         "kernel": "pw-qlora4-b",
         "phase": "R4_REFINE",
-        "action": "poll",
+        "action": "idle",
         "retries": 0,
         "dispatched_at": "2026-12-19T03:25:06Z"
       },
-      "quota_gpu_remaining": 27.08,
-      "quota_checked_at": "2026-12-19T04:14:57Z",
+      "quota_gpu_remaining": 27.06,
+      "quota_checked_at": "2026-12-19T04:24:59Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1083,12 +1111,12 @@
       "job": {
         "kernel": "pw-qlora4-c",
         "phase": "R4_REFINE",
-        "action": "poll",
+        "action": "idle",
         "retries": 0,
         "dispatched_at": "2026-12-19T03:25:04Z"
       },
-      "quota_gpu_remaining": 27.15,
-      "quota_checked_at": "2026-12-19T04:14:58Z",
+      "quota_gpu_remaining": 27.13,
+      "quota_checked_at": "2026-12-19T04:24:58Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",

@@ -3,7 +3,7 @@
 > **This page updates itself.** A babysitter on a $5 VPS drives three free Kaggle GPU
 > accounts around the clock: it dispatches training kernels, harvests results, and
 > commits the status you are reading — even while everyone is asleep. Last refresh:
-> **2026-12-19T04:14:59Z** (cycle 439).
+> **2026-12-19T04:31:32Z** (cycle 440).
 
 **Goal:** distill SD-Turbo into a phone-sized int4 wallpaper generator — recognizable
 scenes at 512×896, themed LoRAs on top — deployed to a mid-range Android via ONNX
@@ -13,13 +13,13 @@ Runtime, with every model release gated by an automatic metric evaluation.
 
 | Phase | Cycle | Updated (UTC) |
 |---|---|---|
-| P3_QUANT_EXPORT | 439 | 2026-12-19T04:14:59Z |
+| P3_QUANT_EXPORT | 440 | 2026-12-19T04:31:32Z |
 
 | Account | GPU quota left | Current job | Status |
 |---|---|---|---|
 | priyankabaiiiii (A) | 27.23 h | - (idle) | ok |
-| jaigoyalbaiiiii (B) | 27.08 h | pw-qlora4-b (poll) | ok |
-| kitanshhhh (C) | 27.15 h | pw-qlora4-c (poll) | ok |
+| jaigoyalbaiiiii (B) | 27.06 h | pw-qlora4-b (idle) | ok |
+| kitanshhhh (C) | 27.13 h | pw-qlora4-c (idle) | ok |
 
 ## Pipeline
 
@@ -43,6 +43,8 @@ chronological story of this project: what ran, what broke, what fixed it._
 
 | Date (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-19T04:31 | harvest | qlora jaigoyalbaiiiii steps=750 clip=0.3261 |
+| 2026-12-19T04:31 | harvest | qlora kitanshhhh steps=750 clip=0.3188 |
 | 2026-12-19T04:11 | harvest | qlora priyankabaiiiii steps=750 clip=0.3121 |
 | 2026-12-19T03:25 | dispatch | jaigoyalbaiiiii/pw-qlora4-b |
 | 2026-12-19T03:25 | dispatch | kitanshhhh/pw-qlora4-c |
@@ -81,8 +83,6 @@ chronological story of this project: what ran, what broke, what fixed it._
 | 2026-12-17T17:11 | fail | jaigoyalbaiiiii/pw-qlora-b |
 | 2026-12-17T15:18 | dispatch | kitanshhhh/pw-qlora-c |
 | 2026-12-17T15:18 | dispatch | priyankabaiiiii/pw-qlora-a |
-| 2026-12-17T15:18 | dispatch | jaigoyalbaiiiii/pw-qlora-b |
-| 2026-12-17T11:31 | requeue | kitanshhhh/pw-qlora-c |
 
 ## Lessons — the bugs that shaped this system
 
@@ -116,6 +116,8 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 
 | When (UTC) | Event | Detail |
 |---|---|---|
+| 2026-12-19T04:31:32Z | harvest | qlora jaigoyalbaiiiii steps=750 clip=0.3261 |
+| 2026-12-19T04:31:26Z | harvest | qlora kitanshhhh steps=750 clip=0.3188 |
 | 2026-12-19T04:11:29Z | harvest | qlora priyankabaiiiii steps=750 clip=0.3121 |
 | 2026-12-19T03:25:06Z | dispatch | jaigoyalbaiiiii/pw-qlora4-b |
 | 2026-12-19T03:25:04Z | dispatch | kitanshhhh/pw-qlora4-c |
@@ -126,8 +128,6 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 | 2026-12-19T03:05:04Z | dispatch | priyankabaiiiii/pw-qlora4-a |
 | 2026-12-19T02:54:53Z | requeue | priyankabaiiiii/pw-qlora4-a |
 | 2026-12-19T02:54:53Z | fail | priyankabaiiiii/pw-qlora4-a |
-| 2026-12-19T02:34:58Z | dispatch | jaigoyalbaiiiii/pw-qlora4-b |
-| 2026-12-19T02:34:58Z | dispatch | kitanshhhh/pw-qlora4-c |
 
 ## Artifacts
 
@@ -147,6 +147,8 @@ lives in the code. Read them as a field guide to autonomous ML on free GPUs.
 - `pw-qlora3-c` on kitanshhhh: harvested 2026-12-18T04:36:30Z → dataset `kitanshhhh/pocketwall-r3-ckpt-c`
 - `pw-qlora3-b` on jaigoyalbaiiiii: harvested 2026-12-18T04:36:31Z → dataset `jaigoyalbaiiiii/pocketwall-r3-ckpt-b`
 - `pw-qlora4-a` on priyankabaiiiii: harvested 2026-12-19T04:08:38Z → dataset `priyankabaiiiii/pocketwall-r4-ckpt-a`
+- `pw-qlora4-c` on kitanshhhh: harvested 2026-12-19T04:28:41Z → dataset `kitanshhhh/pocketwall-r4-ckpt-c`
+- `pw-qlora4-b` on jaigoyalbaiiiii: harvested 2026-12-19T04:28:44Z → dataset `jaigoyalbaiiiii/pocketwall-r4-ckpt-b`
 
 ## Latest samples
 
@@ -208,9 +210,11 @@ _r2 has not passed the gate (CLIP floor + composition); the clean base remains t
 
 | Account (seed) | CLIP mean | vs base | Composition | Artifact |
 |---|---|---|---|---|
+| jaigoyalbaiiiii (seed 266) | 0.3261 | beats base (0.3261 > 0.3255) | 0.89 (ok) | [pocketwall-r4-artifact-b](https://www.kaggle.com/datasets/jaigoyalbaiiiii/pocketwall-r4-artifact-b/) |
+| kitanshhhh (seed 255) | 0.3188 | beats base (0.3188 > 0.3158) | 0.53 (ok) | [pocketwall-r4-artifact-c](https://www.kaggle.com/datasets/kitanshhhh/pocketwall-r4-artifact-c/) |
 | priyankabaiiiii (seed 244) | 0.3121 | beats base (0.3121 > 0.3107) | 0.70 (ok) | [pocketwall-r4-artifact-a](https://www.kaggle.com/datasets/priyankabaiiiii/pocketwall-r4-artifact-a/) |
 
-🏆 **New phone model: r4** (priyankabaiiiii, CLIP 0.3121 vs base 0.3107, composition ok). All earlier rounds stay published; nothing is ever removed.
+🏆 **New phone model: r4** (jaigoyalbaiiiii, CLIP 0.3261 vs base 0.3255, composition ok). All earlier rounds stay published; nothing is ever removed.
 
 ## Variant roadmap
 
