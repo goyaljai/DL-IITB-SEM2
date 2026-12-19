@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T01:14:45Z",
-  "cycle": 421,
+  "updated_at": "2026-12-19T01:24:52Z",
+  "cycle": 422,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -224,7 +224,7 @@
       "when": "now",
       "not_before": "2026-12-19T00:30:00Z",
       "done": true,
-      "attempts": 1
+      "attempts": 2
     },
     {
       "account": "kitanshhhh",
@@ -233,7 +233,7 @@
       "when": "now",
       "not_before": "2026-12-19T00:30:00Z",
       "done": true,
-      "attempts": 1
+      "attempts": 2
     }
   ],
   "done_kernels": [
@@ -958,6 +958,11 @@
       "ts": "2026-12-19T00:34:51Z",
       "event": "dispatch",
       "detail": "priyankabaiiiii/pw-qlora4-a"
+    },
+    {
+      "ts": "2026-12-19T01:24:52Z",
+      "event": "dispatch",
+      "detail": "priyankabaiiiii/pw-qlora4-a"
     }
   ],
   "accounts": {
@@ -966,16 +971,16 @@
       "job": {
         "kernel": "pw-qlora4-a",
         "phase": "R4_REFINE",
-        "action": "dispatch",
+        "action": "poll",
         "retries": 1,
-        "dispatched_at": "2026-12-19T00:34:51Z"
+        "dispatched_at": "2026-12-19T01:24:52Z"
       },
       "quota_gpu_remaining": 29.37,
-      "quota_checked_at": "2026-12-19T01:14:41Z",
+      "quota_checked_at": "2026-12-19T01:24:41Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
-        "count": 1
+        "count": 2
       }
     },
     "jaigoyalbaiiiii": {
@@ -983,12 +988,12 @@
       "job": {
         "kernel": "pw-qlora4-b",
         "phase": "R4_REFINE",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-19T00:34:50Z"
       },
-      "quota_gpu_remaining": 29.34,
-      "quota_checked_at": "2026-12-19T01:14:42Z",
+      "quota_gpu_remaining": 29.29,
+      "quota_checked_at": "2026-12-19T01:24:42Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1000,12 +1005,12 @@
       "job": {
         "kernel": "pw-qlora4-c",
         "phase": "R4_REFINE",
-        "action": "poll",
-        "retries": 0,
+        "action": "dispatch",
+        "retries": 1,
         "dispatched_at": "2026-12-19T00:34:48Z"
       },
-      "quota_gpu_remaining": 29.34,
-      "quota_checked_at": "2026-12-19T01:14:41Z",
+      "quota_gpu_remaining": 29.31,
+      "quota_checked_at": "2026-12-19T01:24:42Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
