@@ -7,6 +7,8 @@
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 
 % ---------- theme colors (sampled from MLP.pdf) ----------
 \definecolor{navy}{RGB}{20,20,120}
@@ -215,6 +217,45 @@ twin, which is how fine detail survives the trip down and back. Each stage
 is built from two kinds of blocks, and their division of labour explains
 almost every engineering decision later in this report.
 
+\begin{center}
+\begin{tikzpicture}[
+  stage/.style={draw=navy, fill=navylight, rounded corners=2pt, minimum width=2.7cm,
+                minimum height=0.8cm, align=center, font=\footnotesize},
+  lbl/.style={font=\scriptsize\itshape, text=black!60},
+  skip/.style={draw=black!50, densely dashed, -{Stealth}},
+  flow/.style={draw=navy, -{Stealth}, thick}
+]
+\node[stage] (in) {latent\\ $4{\times}64{\times}112$};
+\node[stage, below=0.42 of in] (d1) {Down 1\\ $320$ ch};
+\node[stage, below=0.42 of d1] (d2) {Down 2\\ $640$ ch};
+\node[stage, below=0.42 of d2] (d3) {Down 3\\ $1280$ ch};
+\node[stage, below=0.42 of d3, fill=graybody] (bot) {bottleneck\\ $8{\times}14$};
+\node[stage, right=2.5 of bot] (u3) {Up 3\\ $1280$ ch};
+\node[stage, above=0.42 of u3] (u2) {Up 2\\ $640$ ch};
+\node[stage, above=0.42 of u2] (u1) {Up 1\\ $320$ ch};
+\node[stage, above=0.42 of u1, fill=greenok] (out) {predict $\epsilon$\\ $4{\times}64{\times}112$};
+\draw[flow] (in) -- (d1);
+\draw[flow] (d1) -- (d2);
+\draw[flow] (d2) -- (d3);
+\draw[flow] (d3) -- (bot);
+\draw[flow] (bot) -- (u3);
+\draw[flow] (u3) -- (u2);
+\draw[flow] (u2) -- (u1);
+\draw[flow] (u1) -- (out);
+\draw[skip] (d3) -- (u3) node[midway, above, lbl] {skip};
+\draw[skip] (d2) -- (u2) node[midway, above, lbl] {skip};
+\draw[skip] (d1) -- (u1) node[midway, above, lbl] {skip};
+\node[lbl, left=0.05 of d1] {$32{\times}56$};
+\node[lbl, left=0.05 of d2] {$16{\times}28$};
+\node[lbl, left=0.05 of d3] {$8{\times}14$};
+\end{tikzpicture}
+
+\noindent\textbf{Figure 3:} The UNet's U. Every stage on both arms is a stack
+of residual conv blocks and attention blocks, and every stage also receives
+the timestep embedding and --- through cross-attention --- the prompt
+embedding. The phone runs this whole U four times per wallpaper.
+\end{center}
+
 \textbf{Residual conv blocks} own spatial structure --- edges, texture,
 local geometry. Convolutions are modest in parameters and cache-friendly,
 and they carry most of the \emph{compute} at high resolutions, where the
@@ -230,6 +271,38 @@ through $W_o$; a feed-forward MLP adds two more large matmuls per block.
 These dense weight matrices --- not the convolutions --- hold most of the
 860 million parameters, because a matmul's weight is a full matrix no matter
 how often it runs.
+
+\begin{center}
+\begin{tikzpicture}[
+  op/.style={draw=navy, fill=navylight, rounded corners=2pt, minimum height=0.72cm,
+             inner sep=4pt, font=\footnotesize},
+  w/.style={draw=amber, fill=amberlight, rounded corners=2pt, minimum height=0.72cm,
+            inner sep=4pt, font=\footnotesize},
+  ar/.style={-{Stealth}, draw=black!60}
+]
+\node[op] (x) {$x$};
+\node[w, right=0.5 of x] (w) {$W_q\ W_k\ W_v$};
+\node[op, right=0.5 of w] (qkv) {$Q,\ K,\ V$};
+\node[op, right=0.5 of qkv] (qk) {$QK^{\!\top}$};
+\node[op, right=0.5 of qk] (sv) {softmax $\cdot\, V$};
+\node[w, right=0.5 of sv] (wo) {$W_o$};
+\node[op, right=0.5 of wo] (y) {out};
+\draw[ar] (x) -- (w);
+\draw[ar] (w) -- (qkv);
+\draw[ar] (qkv) -- (qk);
+\draw[ar] (qk) -- (sv);
+\draw[ar] (sv) -- (wo);
+\draw[ar] (wo) -- (y);
+\node[op, densely dashed, above=0.5 of qkv] (txt) {prompt embedding};
+\draw[ar, densely dashed] (txt.south) to[out=-90, in=90] (qk.north west);
+\end{tikzpicture}
+
+\noindent\textbf{Figure 4:} One attention block as dataflow. Amber boxes are
+the learned weight matrices --- in the phone artifact, exactly the ones that
+become int4 nibble-packed codes; everything else is fp32 arithmetic. In
+cross-attention the keys and values are projected from the prompt embedding
+(dashed), which is how words steer pixels.
+\end{center}
 
 ``Matmul'' is worth pausing on, because it is the atom of everything that
 follows. A matrix multiply takes an activation matrix and a weight matrix
@@ -324,7 +397,7 @@ so a merged LoRA costs \textbf{zero} extra latency.
 \fbox{$W'$ --- the shipped matrix}
 \end{center}
 
-\noindent\textbf{Figure 3:} Only $B$ and $A$ ever receive gradients. After
+\noindent\textbf{Figure 5:} Only $B$ and $A$ ever receive gradients. After
 training they are folded into $W$ ($W' = W + \tfrac{\alpha}{r}BA$), so the
 deployed model is a plain UNet with no adapter overhead.
 
@@ -541,7 +614,7 @@ stores one fp16 scale plus 32 four-bit integers --- that is the entire artifact.
 \fbox{7$\times$ smaller}
 \end{center}
 
-\noindent\textbf{Figure 4:} One quantization block. The phone multiplies int4
+\noindent\textbf{Figure 6:} One quantization block. The phone multiplies int4
 values against the fp16 scale at runtime; 860M parameters shrink to roughly
 0.55\,GB.
 
@@ -583,6 +656,33 @@ The VAE deliberately stays in floating point: at 84M parameters it is too
 small to be worth squeezing, and it is the last op before pixels --- a
 rounding error there is not an abstract logit, it is banding a user can see.
 
+\begin{center}
+\begin{tikzpicture}[
+  mem/.style={draw=amber, fill=amberlight, rounded corners=2pt, minimum height=0.85cm,
+              inner sep=5pt, font=\footnotesize, align=center},
+  rt/.style={draw=navy, fill=navylight, rounded corners=2pt, minimum height=0.85cm,
+             inner sep=5pt, font=\footnotesize, align=center},
+  ar/.style={-{Stealth}, draw=black!60}
+]
+\node[mem] (codes) {int4 codes\\ 32 nibbles (16 B)};
+\node[mem, below=0.4 of codes] (scales) {fp16 scale $s_j$\\ (2 B)};
+\node[rt, right=1.0 of scales, yshift=0.6cm] (dq) {unpack + dequant\\ $w \approx s_j \cdot q$};
+\node[mem, below=0.55 of dq, draw=black!40, fill=graybody] (act) {activation $x$ (fp32)};
+\node[rt, right=1.0 of dq] (mm) {matmul + accumulate\\ in fp32};
+\node[mem, right=1.0 of mm] (out) {output (fp32)};
+\draw[ar] (codes.east) -- (dq.west);
+\draw[ar] (scales.east) -- (dq.west);
+\draw[ar] (act.east) -- (mm.west);
+\draw[ar] (dq.east) -- (mm.west);
+\draw[ar] (mm.east) -- (out.west);
+\end{tikzpicture}
+
+\noindent\textbf{Figure 7:} One int4 matmul at runtime (weight-only
+quantization). Only the amber memory shrinks to 4 bits; the arithmetic stays
+fp32, so the network's function changes by each block's rounding error
+alone.
+\end{center}
+
 The whole journey, in the order a wallpaper experiences it:
 
 \begin{center}
@@ -598,7 +698,7 @@ VAE decoder & fp32/fp16 & fp32 & 84M; errors here are visible pixels \\
 \end{tabular}
 \end{center}
 
-\noindent\textbf{Figure 5:} The precision chronology of one phone
+\noindent\textbf{Figure 8:} The precision chronology of one phone
 generation. Each stage's numeric treatment follows from the same two
 questions: how many parameters, and how close to the visible pixels.
 
@@ -667,7 +767,7 @@ NPU binary (Snapdragon-class) around one to three seconds.
 \fbox{wallpaper}
 \end{center}
 
-\noindent\textbf{Figure 6:} The on-device chain. Each box is an artifact file;
+\noindent\textbf{Figure 9:} The on-device chain. Each box is an artifact file;
 the runtime (ONNX Runtime, TFLite or QNN) is chosen per chipset (Section 7.2).
 
 \subsection{The chipset matrix}
@@ -823,7 +923,7 @@ CLIP can rank; it cannot see.
 \fbox{base stays champion}
 \end{center}
 
-\noindent\textbf{Figure 7:} A quality round after the post-mortem. The gate is
+\noindent\textbf{Figure 10:} A quality round after the post-mortem. The gate is
 now two-stage --- a checkpoint must beat the \emph{base} on CLIP and survive a
 visual pass --- and it decides the pointer, not the publication: round-2
 artifacts ship either way (marked experimental if they lose), and the rounds
@@ -1037,6 +1137,40 @@ repair is structural: compare only within a kernel (candidate against its
 own re-measured floor), and require the paired margin to clear a policy
 floor ($0.005$) before the pointer moves. The pointer exists to point at
 the best model, not at the best-measured one.
+
+\begin{center}
+\begin{tikzpicture}[
+  st/.style={draw=navy, fill=navylight, rounded corners=2pt, minimum height=0.75cm,
+             inner sep=5pt, font=\footnotesize, align=center},
+  dec/.style={draw=amber, fill=amberlight, rounded corners=2pt, minimum height=0.75cm,
+              inner sep=5pt, font=\footnotesize, align=center},
+  ok/.style={draw=black!45, fill=greenok, rounded corners=2pt, minimum height=0.75cm,
+             inner sep=5pt, font=\footnotesize, align=center},
+  ar/.style={-{Stealth}, draw=black!60},
+  no/.style={font=\scriptsize, text=amber}
+]
+\node[st] (cand) {candidate ckpt};
+\node[st, right=0.75 of cand] (ev) {paired eval\\ (fixed seed)};
+\node[dec, below=0.5 of ev] (m) {margin $> 0.005$?};
+\node[dec, below=0.42 of m] (comp) {composition $\geq 0.3$?};
+\node[dec, below=0.42 of comp] (vis) {grid pass?};
+\node[ok, below=0.42 of vis] (crown) {pointer moves};
+\node[st, right=1.15 of comp, fill=graybody] (keep) {champion keeps\\ the crown};
+\draw[ar] (cand) -- (ev);
+\draw[ar] (ev.south) -- (m.north);
+\draw[ar] (m) -- node[right, no] {yes} (comp);
+\draw[ar] (comp) -- node[right, no] {yes} (vis);
+\draw[ar] (vis) -- node[right, no] {yes} (crown);
+\draw[ar, densely dashed] (m.east) -| node[above, no, pos=0.3] {no} (keep.north);
+\draw[ar, densely dashed] (comp.east) -- node[above, no] {no} (keep.west);
+\draw[ar, densely dashed] (vis.east) -| node[above, no, pos=0.2] {no} (keep.south);
+\end{tikzpicture}
+
+\noindent\textbf{Figure 11:} The gate as a flowchart. Every rejection path
+lands in the same place --- the incumbent keeps the crown --- which is why a
+null round costs nothing but compute, and why the burden of proof sits on
+the challenger.
+\end{center}
 
 \textbf{Judge the thing you ship.} Every round so far selected its champion
 in full precision and quantized \emph{after} the verdict; the phone has
