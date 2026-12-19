@@ -207,6 +207,30 @@
       "when": "now",
       "done": true,
       "attempts": 1
+    },
+    {
+      "account": "priyankabaiiiii",
+      "kernel": "pw-qlora4-a",
+      "phase": "R4_REFINE",
+      "when": "now",
+      "not_before": "2026-12-19T00:30:00Z",
+      "done": false
+    },
+    {
+      "account": "jaigoyalbaiiiii",
+      "kernel": "pw-qlora4-b",
+      "phase": "R4_REFINE",
+      "when": "now",
+      "not_before": "2026-12-19T00:30:00Z",
+      "done": false
+    },
+    {
+      "account": "kitanshhhh",
+      "kernel": "pw-qlora4-c",
+      "phase": "R4_REFINE",
+      "when": "now",
+      "not_before": "2026-12-19T00:30:00Z",
+      "done": false
     }
   ],
   "done_kernels": [

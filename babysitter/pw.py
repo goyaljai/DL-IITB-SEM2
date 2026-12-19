@@ -31,7 +31,8 @@ ACCOUNTS = {
 }
 
 GPU_NEED_HOURS = {
-    "pw-qlora-*": 4.0, "pw-qlora3-*": 1.8,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
+    "pw-qlora-*": 4.0, "pw-qlora3-*": 1.8,
+    "pw-qlora4-*": 1.0,"pw-dataprep-a": 4.0, "pw-dataprep-b": 4.0, "pw-dataprep-c": 4.0,
                   "pw-toy": 0.0, "pw-lora-*": 6.0, "pw-lora-full-*": 9.0, "pw-quant-*": 3.0, "pw-tflite*": 3.0}
 MAX_RETRIES = 2
 MAX_TOTAL_ATTEMPTS = 4  # hard ceiling per plan item across pool re-claims (unattended burn guard)
@@ -347,7 +348,8 @@ def harvest(acc, job, st):
         return
 
     if job["kernel"].startswith("pw-qlora"):
-        rnd = "r3" if job["kernel"].startswith("pw-qlora3") else "r2"
+        rnd = ("r4" if job["kernel"].startswith("pw-qlora4") else
+               "r3" if job["kernel"].startswith("pw-qlora3") else "r2")
         stats_p = next(iter(outdir.rglob("stats.json")), None)
         if not stats_p:
             raise RuntimeError("no stats.json in qlora output")
@@ -904,7 +906,8 @@ def render_readme(st):
               "composition check (edge-density vs the base grid; smudge collapse fails). "
               "All rounds stay published; the pointer only moves on a double pass._")
             for _rnd, _label in (("r2", "Round 2 — QLoRA r128, full-range timesteps (recipe retired)"),
-                                 ("r3", "Round 3 — distill-aware micro-LoRA (native few-step grid)")):
+                                 ("r3", "Round 3 — distill-aware micro-LoRA (native few-step grid)"),
+                                 ("r4", "Round 4 — champion-stacked refinement (micro-LoRA on r3 winner)")):
                 _rs = [s for s in _rounds if s.get("round", "r2") == _rnd]
                 if not _rs:
                     continue
