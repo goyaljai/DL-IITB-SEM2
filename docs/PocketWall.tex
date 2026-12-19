@@ -924,6 +924,62 @@ result the design was built to catch honestly: the distill-aware recipe is a
 local optimum, refinement on top of it is saturated, and the gate held its
 ground against noise --- which is what a gate is for.
 
+\subsection{The theory of the gate: noise, pairing, and the thing you ship}
+
+Round 4's null result was not the end of the story --- it was the end of one
+\emph{assumption}, and auditing that assumption sharpened the whole
+measurement philosophy. Three principles fell out, each earned by a specific
+failure.
+
+\textbf{The judge is an instrument, and instruments drift.} The round-4
+kernels drew their evaluation seed from their training seed, so each kernel
+judged its candidate under a different roll of the sampler. The consequence
+was not subtle: the \emph{same} champion model measured $0.3107$, $0.3255$
+and $0.3158$ across the three kernels --- a $0.015$ spread that no recipe
+could have produced, because the weights never changed. A gate that re-rolls
+its own dice between measurements cannot see $0.003$ effects; the variance
+it fails to control becomes the effect it thinks it found. The fix cost one
+line --- a fixed evaluation seed shared by baseline and candidate --- and it
+is worth stating generally: in any paired comparison, control the judge
+before trusting its verdict.
+
+\textbf{Selection over maxima selects for luck.} Left to itself, the
+automation crowned the round's highest absolute CLIP score. But the highest
+candidate and the highest floor came from the same kernel --- the same lucky
+draw --- so the ``win'' of $+0.0006$ was the noise speaking twice. Choosing
+$\max(x_i)$ when the $x_i$ carry different noise is choosing noise. The
+repair is structural: compare only within a kernel (candidate against its
+own re-measured floor), and require the paired margin to clear a policy
+floor ($0.005$) before the pointer moves. The pointer exists to point at
+the best model, not at the best-measured one.
+
+\textbf{Judge the thing you ship.} Every round so far selected its champion
+in full precision and quantized \emph{after} the verdict; the phone has
+always run the int8 artifact, and no int8 artifact was ever itself judged.
+The selection target and the deployed object differed by an entire
+processing stage --- the quantizer --- whose error was invisible to every
+gate that ever fired. Closing that loop is a probe before round 5: the
+champion evaluated twice, fp16 against its shipped int8 self, same prompts,
+same fixed seed. The measured gap is simultaneously a fact (what the phone
+actually loses to quantization) and a ceiling (the most any
+quantization-aware adapter could recover). If the gap is small, precision is
+not the bottleneck and round 5 would saturate like round 4 --- a result
+worth having before spending the compute, not after.
+
+\textbf{Domain matching is the one law so far.} Round 3's recipe worked
+because it trained where the distilled model lives --- native $512^2$, the
+few-step timestep grid --- after tall training broke the four-step shortcut.
+Round 5 applies the same law one layer down: train where the model
+\emph{ships}. A fresh rank-16 adapter on a fake-quantized int8 base absorbs
+the quantizer's error into its correction instead of being quantized on top
+of it --- the same instinct as QLoRA and QA-LoRA in the literature, aimed
+here at a deployment artifact rather than a training budget. Its gate is
+already honest: floor = the champion as int8, judge = the paired fixed-seed
+harness, pointer moves only if the margin clears the noise floor. Negative
+results compound: round 4's null, the noise floor, and the quantization gap
+together draw a map of where the remaining error can and cannot live --- and
+a report that knows where \emph{not} to look next is the useful kind.
+
 \begin{callout}{orange}{Pitfall: generated code is code}
 Round 4's first deployment crashed before training: an automation script
 patched a generated notebook by inserting a block after the \emph{first line}
@@ -944,9 +1000,6 @@ nothing before it may beat its siblings (Section 9.2).
 \item[Checkpoint] A saved snapshot of trained weights. Here it means the
 $B$ and $A$ matrices of one LoRA run (about 45\,M parameters, $\approx$50\,MB)
 --- tiny because the 860M-parameter base is frozen and never saved.
-\item[Checkpoint ladder] Saving and judging at several step counts (2{,}000,
-3{,}500, 5{,}000) instead of only at the end, so the best point on the
-training curve ships rather than the last (Section 9.2).
 \item[Distillation] Compressing a model's \emph{behaviour} into a cheaper
 student: SD-Turbo learned in 1--4 steps what its teacher (SD 2.1) needs
 20--50 steps for, by training against the teacher's outputs rather than its
@@ -973,38 +1026,27 @@ raw weights when it exceeds the 2\,GB protobuf limit (Section 6.3).
 \item[VAE (Variational Autoencoder)] The compress/decompress pair around the
 UNet: its encoder squeezes a $512 \times 896$ image into a
 $4 \times 64 \times 112$ latent; its decoder turns a latent back into pixels.
-\item[Latent] The $4 \times 64 \times 112$ compressed representation of an
-image inside the VAE's space; the UNet works entirely here.
 \item[LoRA rank ($r$)] The width of the low-rank correction; higher $r$ means
 more capacity and more parameters.
 \item[int8 / int4] Integer weight formats: int8 stores each weight in one byte,
 int4 in half a nibble-packed byte, both through per-block scales
 (Section 6.2). Fewer bits, smaller file, faster integer math --- at a small,
 block-wise-controlled accuracy cost.
-\item[w8a8] ``Weights int8, activations int8'': the quantization recipe where
-both the stored weights and the intermediate activations are 8-bit, which is
-what NPU execute engines are built around.
 \item[Quantization] Mapping fp32 weights (and activations) to low-bit integers
 through per-block scales --- the shrink from gigabytes to phone size
 (Section 6).
-\item[Guidance scale] How strongly the text condition steers generation;
-$0$ for SD-Turbo (distilled in), $>1$ for classic SD.
-\item[QDQ] The ONNX quantization pattern: fp32 weights wrapped in
-QuantizeLinear/DequantizeLinear ops at the quantization boundaries.
 \item[Context binary] A QNN-compiled model for one exact Hexagon NPU version;
 not portable across chipset generations.
 \item[Cover-scale crop] Resize so the image fully covers the target, then
 centre-crop the overflow --- the standard way to make arbitrary photos fit a
 fixed canvas without distortion.
-\item[CLIP score] Mean cosine similarity between CLIP image and text embeddings,
-$\times 100$; higher means the image matches the prompt.
 \end{description}
 
 \section{Interview questions}
 
 Asked the way a viva asks them --- answer aloud first, then check.
 
-\begin{enumerate}[itemsep=1pt, topsep=3pt, parsep=2pt]
+\begin{enumerate}[itemsep=0pt, topsep=2pt, parsep=1pt]
 \item \textbf{Why generate wallpapers on the phone at all?} Server generation
 costs money per image, needs internet, and sees your prompts. On-device is
 free, offline and private; the price is fitting the model into $\approx$1\,GB
@@ -1013,10 +1055,6 @@ and a few seconds --- the subject of Sections 6--7.
 single passes what classic SD needs 20--50 guided steps for --- roughly a
 $10\times$ compute head start, the difference between seconds and minutes on
 a phone.
-\item \textbf{What is distillation?} Training a student to match a teacher's
-\emph{behaviour} (outputs) rather than its data. SD-Turbo used adversarial
-distillation: a discriminator pushes its few-step outputs toward the
-teacher's distribution (Section 2.4).
 \item \textbf{What is the latent, and why work there?} The VAE compresses
 $512{\times}896$ pixels to a $4{\times}64{\times}112$ latent --- $48\times$
 fewer numbers. The UNet runs entirely in latent space; that is why diffusion
@@ -1028,10 +1066,6 @@ $\mathcal{L} = \mathbb{E}\,\lVert\epsilon_\theta(x_t,t,c)-\epsilon\rVert^2$.
 adapter parameters train (5\%), the frozen base keeps its general knowledge,
 and adapters merge into the base at export --- zero runtime overhead
 (Section 4).
-\item \textbf{Explain rank, learning rate, steps.} Rank = the width of the
-correction bottleneck (capacity to change, and to break). Learning rate = the
-size of each update step. Steps = how many updates; more is not better ---
-our ladder found 2{,}000 best and 5{,}000 worse (Section 4.4).
 \item \textbf{Why keep LoRA weights in fp32 on an fp16 base?} The optimizer's
 second-moment state ($\sim10^{-10}$) underflows to zero in fp16, the update
 divides by $\approx\epsilon$, and training explodes on step one. We hit
@@ -1070,9 +1104,6 @@ with error controlled block-wise (Section 6).
 vendor-compiled graphs: Hexagon needs a QNN context binary, Tensor/Exynos are
 closed (TFLite on the GPU delegate), everything else falls back to CPU int4
 ONNX (Section 7.2).
-\item \textbf{What is a context binary?} A model compiled for one exact
-Hexagon NPU version --- fastest possible execution, but not portable across
-chipset generations.
 \item \textbf{Why publish every round, even failures?} Versioned artifacts
 are the lab notebook: a failure stays reproducible, the next round learns
 from it, and nothing is ever silently replaced. The pointer --- not the
@@ -1081,7 +1112,7 @@ publication --- is what the gate controls.
 
 \subsection*{Android \& product (the Glance lock-screen angle)}
 
-\begin{enumerate}[itemsep=1pt, topsep=3pt, parsep=2pt]
+\begin{enumerate}[itemsep=0pt, topsep=2pt, parsep=1pt]
 \item \textbf{Fine-tuning vs instruction tuning vs post-training?}
 Fine-tuning is any further training of a base model. Instruction tuning is
 the instruction-following flavour: examples wrapped in a command format so
@@ -1089,18 +1120,6 @@ the model learns to \emph{obey} tokens, not just continue text. Our
 equivalent is prompt-schema post-training ---
 \texttt{phone wallpaper, \{caption\}, \{style\}} --- the wallpaper learns to
 obey style tokens (Section 9.1).
-\item \textbf{LoRA vs QLoRA?} LoRA freezes the base and trains low-rank
-corrections; QLoRA additionally keeps the frozen base in 4-bit and the
-adapters in fp32 --- same quality, a fraction of the training memory, which
-is what lets rank double on the same GPU.
-\item \textbf{w8a8 vs weight-only quantization?} w8a8 quantizes weights
-\emph{and} activations to int8 --- what NPU integer engines execute natively.
-Weight-only (int4 weights, fp16 compute) is smaller and easier on CPU
-accuracy, but activations stay float, so the NPU path prefers w8a8.
-\item \textbf{Per-tensor vs per-block scales?} One scale per tensor is
-smallest but crushes outlier channels; per-block (32 weights) tracks local
-magnitude at a tiny metadata cost --- the accuracy/size sweet spot we shipped
-(Section 6.2).
 \item \textbf{How does the app pick a runtime on an unknown phone?} Read the
 chipset (\texttt{ro.soc.model} and friends), then walk the fallback ladder:
 QNN context binary on Snapdragon $\rightarrow$ TFLite GPU delegate on
