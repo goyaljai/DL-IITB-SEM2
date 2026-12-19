@@ -1,0 +1,71 @@
+{
+  "account": "priyankabaiiiii",
+  "kind": "qlora-r4",
+  "seed": 244,
+  "steps": 750,
+  "baseline_clip": 0.3107,
+  "checkpoints": {
+    "250": {
+      "clip_mean": 0.3104,
+      "scores": [
+        0.3029,
+        0.3248,
+        0.3312,
+        0.3003,
+        0.3288,
+        0.312,
+        0.3275,
+        0.2714,
+        0.2554,
+        0.2905,
+        0.3444,
+        0.3352
+      ],
+      "composition_ratio": 0.9038
+    },
+    "500": {
+      "clip_mean": 0.3121,
+      "scores": [
+        0.2984,
+        0.3228,
+        0.3282,
+        0.3028,
+        0.3274,
+        0.3147,
+        0.3224,
+        0.2791,
+        0.2577,
+        0.2864,
+        0.3641,
+        0.3409
+      ],
+      "composition_ratio": 0.703
+    },
+    "750": {
+      "clip_mean": 0.3104,
+      "scores": [
+        0.2989,
+        0.3204,
+        0.3254,
+        0.3097,
+        0.3174,
+        0.3219,
+        0.3179,
+        0.2805,
+        0.2646,
+        0.2891,
+        0.3361,
+        0.3427
+      ],
+      "composition_ratio": 0.5251
+    }
+  },
+  "best_checkpoint": 500,
+  "clip_mean": 0.3121,
+  "beats_baseline": true,
+  "composition_ratio": 0.703,
+  "visual_ok": true,
+  "artifact_mb": 830,
+  "dur_s": 2999,
+  "round": "r4"
+}

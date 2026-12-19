@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T03:54:57Z",
-  "cycle": 437,
+  "updated_at": "2026-12-19T04:11:29Z",
+  "cycle": 438,
   "phase": "P3_QUANT_EXPORT",
   "plan": [
     {
@@ -251,7 +251,8 @@
     "pw-qlora-b",
     "pw-qlora3-a",
     "pw-qlora3-b",
-    "pw-qlora3-c"
+    "pw-qlora3-c",
+    "pw-qlora4-a"
   ],
   "artifacts": {
     "pw-toy": {
@@ -365,6 +366,14 @@
         "harvest_dir": "/root/pocketwall/harvest/pw-qlora3-b-1797568382",
         "dataset": "jaigoyalbaiiiii/pocketwall-r3-ckpt-b",
         "artifact": "jaigoyalbaiiiii/pocketwall-r3-artifact-b"
+      }
+    },
+    "pw-qlora4-a": {
+      "priyankabaiiiii": {
+        "harvested_at": "2026-12-19T04:08:38Z",
+        "harvest_dir": "/root/pocketwall/harvest/pw-qlora4-a-1797653096",
+        "dataset": "priyankabaiiiii/pocketwall-r4-ckpt-a",
+        "artifact": "priyankabaiiiii/pocketwall-r4-artifact-a"
       }
     }
   },
@@ -1033,6 +1042,11 @@
       "ts": "2026-12-19T03:25:06Z",
       "event": "dispatch",
       "detail": "jaigoyalbaiiiii/pw-qlora4-b"
+    },
+    {
+      "ts": "2026-12-19T04:11:29Z",
+      "event": "harvest",
+      "detail": "qlora priyankabaiiiii steps=750 clip=0.3121"
     }
   ],
   "accounts": {
@@ -1041,12 +1055,12 @@
       "job": {
         "kernel": "pw-qlora4-a",
         "phase": "R4_REFINE",
-        "action": "poll",
+        "action": "idle",
         "retries": 0,
         "dispatched_at": "2026-12-19T03:05:04Z"
       },
-      "quota_gpu_remaining": 27.24,
-      "quota_checked_at": "2026-12-19T03:54:55Z",
+      "quota_gpu_remaining": 27.23,
+      "quota_checked_at": "2026-12-19T04:04:55Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1062,8 +1076,8 @@
         "retries": 0,
         "dispatched_at": "2026-12-19T03:25:06Z"
       },
-      "quota_gpu_remaining": 27.41,
-      "quota_checked_at": "2026-12-19T03:54:55Z",
+      "quota_gpu_remaining": 27.25,
+      "quota_checked_at": "2026-12-19T04:04:56Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
@@ -1079,8 +1093,8 @@
         "retries": 0,
         "dispatched_at": "2026-12-19T03:25:04Z"
       },
-      "quota_gpu_remaining": 27.48,
-      "quota_checked_at": "2026-12-19T03:54:56Z",
+      "quota_gpu_remaining": 27.31,
+      "quota_checked_at": "2026-12-19T04:04:57Z",
       "last_error": null,
       "dispatched_today": {
         "date": "2026-12-19",
