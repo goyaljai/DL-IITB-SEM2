@@ -2,6 +2,8 @@
 
 IIT Bombay · Deep Learning and GenAI · Semester 2
 
+[Test scores](#results) · [Run records](results/runs.jsonl) · [Rebuild the tables](5_results.ipynb) · [Experiment setup](#setup)
+
 We compared 14 fine-tuning configurations on four tasks to see how closely small updates can match full fine-tuning. The backbone is FLAN-T5-small (76,961,152 weights).
 
 **LoRA + Adapter** is the best parameter-efficient technique on all four tasks. It trains 877,056 weights (1.13% of the model) and keeps 94% of full fine-tuning's gain over zero-shot. It is within 1.3 points of full fine-tuning on SEntFiN, Dolly and DialogSum, and trails by 3.7 points on ChEBI-20 (molecular descriptions).
@@ -10,7 +12,7 @@ On Dolly-IE, LoRA + Adapter peaks at 7,097 MB of GPU memory against 8,128 MB for
 
 ## Results
 
-Test scores, mean ± sample standard deviation over seeds 42, 43 and 44 (higher is better). Metrics: Macro-F1 (SEntFiN), Token-F1 (Dolly-IE), ROUGE-L (DialogSum, best of three references, and ChEBI-20). These values come from `results/runs.jsonl`, which is also what notebook 5 uses. The full matrix, including speed, memory and forgetting, is in `results-matrix-v10.pdf`.
+Test scores, mean ± sample standard deviation over seeds 42, 43 and 44 (higher is better). Metrics: Macro-F1 (SEntFiN), Token-F1 (Dolly-IE), ROUGE-L (DialogSum, best of three references, and ChEBI-20). These values come from `results/runs.jsonl`, which is also what notebook 5 uses. Use the [report script](make_report.py) and [results notebook](5_results.ipynb) to inspect speed, memory and forgetting.
 
 | Method | SEntFiN | Dolly | DialogSum | ChEBI-20 |
 |---|---:|---:|---:|---:|
@@ -30,7 +32,7 @@ Test scores, mean ± sample standard deviation over seeds 42, 43 and 44 (higher 
 | LoRA (AdapterHub control) | 83.2 ± 0.7 | 44.2 ± 1.3 | 39.2 ± 0.7 | 28.8 ± 2.5 |
 | Prefix (AdapterHub control) | 64.9 ± 8.5 | 17.9 ± 1.3 | 33.2 ± 0.3 | 31.0 ± 3.1 |
 
-Every number here matches the results matrix and the presentation. `published_runs.jsonl` holds the original authors' runs; the reproduction check in the report compares the two.
+The [results notebook](5_results.ipynb) reconstructs the table from the run records. The reproduction check compares those records with the original authors’ published runs. The reported improvements are specific to this model and evaluation setup.
 
 ## Repository layout
 
